@@ -375,6 +375,10 @@ p { margin: 0; text-wrap: pretty; }
   .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity 500ms var(--ease), transform 500ms var(--ease); }
   .js .reveal.is-in { opacity: 1; transform: none; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in { animation: fadein 240ms var(--ease); }
+}
+@keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }

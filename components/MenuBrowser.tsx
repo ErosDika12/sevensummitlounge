@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useDeferredValue, useMemo, useState } from "react";
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { LayoutGrid, Search, SearchX, X } from "lucide-react";
 import { CategoryIcon, STROKE } from "./Icon";
 import { formatPrice, tr } from "@/lib/i18n";
@@ -20,7 +19,6 @@ export function MenuBrowser({ categories, items, lang, t }: { categories: Catego
   const [cat, setCat] = useState<number | "all">("all");
   const [filters, setFilters] = useState<ItemTag[]>([]);
   const dq = useDeferredValue(q);
-  const reduce = useReducedMotion();
   const tagLabel = (tag: ItemTag) => t[`tag_${tag}` as keyof T];
 
   const matches = useMemo(() => {
@@ -40,16 +38,8 @@ export function MenuBrowser({ categories, items, lang, t }: { categories: Catego
   const groups = usedCats.map((c) => ({ c, list: matches.filter((i) => i.category_id === c.id) })).filter((g) => g.list.length);
   const hasFilters = !!(q || filters.length || cat !== "all");
 
-  if (!items.length) {
-    return (
-      <div className="wrap empty">
-        <LayoutGrid size={32} strokeWidth={STROKE} aria-hidden="true" />
-        <p className="lead">{t.menuComing}</p>
-      </div>
-    );
-  }
-
-  const fade = reduce ? {} : { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.2 } };
+  // Changing tab or filter replays a short CSS fade (not on every keystroke; off for reduced motion).
+  const viewKey = `${cat}|${filters.join(",")}`;
 
   return (
     <>
@@ -107,19 +97,17 @@ export function MenuBrowser({ categories, items, lang, t }: { categories: Catego
         <p className="sr-only" aria-live="polite">
           {matches.length} {t.results}
         </p>
-        <LayoutGroup>
-          <AnimatePresence mode="popLayout" initial={false}>
+        <div key={viewKey} className="fade-in">
             {groups.length ? (
               groups.map(({ c, list }) => (
-                <motion.section key={c.id} className="menucat" layout={!reduce} {...fade} aria-labelledby={`cat-${c.id}`}>
+                <section key={c.id} className="menucat" aria-labelledby={`cat-${c.id}`}>
                   <h2 id={`cat-${c.id}`}>
                     <CategoryIcon name={c.icon} size={24} />
                     {tr(c.name, lang)}
                   </h2>
                   <ul className="mitems">
-                    <AnimatePresence initial={false}>
                       {list.map((i) => (
-                        <motion.li key={i.id} className="mitem" data-out={i.sold_out} layout={!reduce} {...fade}>
+                        <li key={i.id} className="mitem" data-out={i.sold_out}>
                           {i.image ? (
                             <div className="mitem__img">
                               <Image src={i.image.url} alt="" width={i.image.width} height={i.image.height} sizes="(min-width: 900px) 40vw, 100vw" />
@@ -140,14 +128,13 @@ export function MenuBrowser({ categories, items, lang, t }: { categories: Catego
                                 ))}
                             </div>
                           ) : null}
-                        </motion.li>
+                        </li>
                       ))}
-                    </AnimatePresence>
                   </ul>
-                </motion.section>
+                </section>
               ))
             ) : (
-              <motion.div key="empty" className="empty" {...fade}>
+              <div className="empty">
                 <SearchX size={32} strokeWidth={STROKE} aria-hidden="true" />
                 <p className="h3">{t.noResults}</p>
                 <p className="muted">{t.noResultsHint}</p>
@@ -164,10 +151,9 @@ export function MenuBrowser({ categories, items, lang, t }: { categories: Catego
                     {t.clearFilters}
                   </button>
                 ) : null}
-              </motion.div>
+              </div>
             )}
-          </AnimatePresence>
-        </LayoutGroup>
+        </div>
       </div>
     </>
   );

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { LayoutGrid } from "lucide-react";
 import { MenuBrowser } from "@/components/MenuBrowser";
 import { FindYourTableLazy as FindYourTable } from "@/components/FindYourTableLazy";
 import { hasTaggedItems } from "@/lib/fyt";
@@ -27,7 +28,14 @@ export default async function MenuPage({ params }: PageProps<"/[lang]/menu">) {
         <h1 className="h1">{t.navMenu}</h1>
         <p className="lead">{tr(d.settings.home.menuIntro, lang)}</p>
       </header>
-      <MenuBrowser categories={d.categories} items={d.items} lang={lang} t={t} />
+      {d.items.length ? (
+        <MenuBrowser categories={d.categories} items={d.items} lang={lang} t={t} />
+      ) : (
+        <div className="wrap empty" style={{ paddingBottom: 120 }}>
+          <LayoutGrid size={32} strokeWidth={1.5} aria-hidden="true" />
+          <p className="lead">{t.menuComing}</p>
+        </div>
+      )}
       {hasTaggedItems(d.items) ? (
         <section className="section section--paper" aria-label={t.fytTitle}>
           <div className="wrap">
