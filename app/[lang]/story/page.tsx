@@ -35,7 +35,7 @@ export default async function StoryPage({ params }: PageProps<"/[lang]/story">) 
           <p className="lead" style={{ marginTop: 24 }}>
             {tr(s.intro, lang)}
           </p>
-          <Peaks d={d} lang={lang} t={t} />
+          <Peaks d={d} lang={lang} t={t} level={2} />
         </div>
       </section>
       <section className="section">

@@ -5,8 +5,9 @@ import { usePathname } from "next/navigation";
 import type { Lang } from "@/lib/types";
 
 export function LangSwitch({ lang, label }: { lang: Lang; label: string }) {
+  // usePathname can return the internal /sq/... path after the proxy rewrite.
   const pathname = usePathname() || "/";
-  const sqPath = pathname.replace(/^\/en(?=\/|$)/, "") || "/";
+  const sqPath = pathname.replace(/^\/(en|sq)(?=\/|$)/, "") || "/";
   const enPath = sqPath === "/" ? "/en" : `/en${sqPath}`;
   return (
     <div className="langsw" role="group" aria-label={label}>

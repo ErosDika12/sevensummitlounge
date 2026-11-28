@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, MapPin, X } from "lucide-react";
 import { STROKE } from "./Icon";
-import { kosovoNow } from "@/lib/hours";
+import { useKosovoStamp } from "@/lib/use-client";
 import { tr } from "@/lib/i18n";
 import { DAYS, MONTHS } from "@/lib/ui-strings";
 import type { EventItem, GalleryItem, Lang } from "@/lib/types";
@@ -148,13 +148,7 @@ export function Gallery({ items, lang, t }: { items: GalleryItem[]; lang: Lang; 
 
 /** Events list. Past events disappear automatically, even on a cached page. */
 export function EventsList({ events, lang, t, title, label }: { events: EventItem[]; lang: Lang; t: T; title: string; label: string }) {
-  const [now, setNow] = useState<string | null>(null);
-  useEffect(() => {
-    const k = kosovoNow();
-    const hh = String(Math.floor(k.minutes / 60)).padStart(2, "0");
-    const mm = String(k.minutes % 60).padStart(2, "0");
-    setNow(`${k.date}T${hh}:${mm}`);
-  }, []);
+  const now = useKosovoStamp();
   // Keep an event listed until 6 hours after it starts (the night is still on).
   const upcoming = events.filter((e) => {
     if (!now) return true;

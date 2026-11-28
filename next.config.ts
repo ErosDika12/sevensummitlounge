@@ -10,8 +10,12 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  // Local builds use the embedded single-process database, so render pages in one worker.
-  ...(process.env.DATABASE_URL ? {} : { experimental: { cpus: 1 } }),
+  experimental: {
+    // The stylesheet is small (about 8 KB), so inline it and skip a render-blocking request.
+    inlineCss: true,
+    // Local builds use the embedded single-process database, so render pages in one worker.
+    ...(process.env.DATABASE_URL ? {} : { cpus: 1 }),
+  },
   serverExternalPackages: ["@electric-sql/pglite", "sharp"],
   images: {
     formats: ["image/avif", "image/webp"],

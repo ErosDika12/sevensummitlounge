@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { Phone } from "lucide-react";
 import { SummitFlag } from "./Logo";
 import { STROKE } from "./Icon";
-import { isOpenAt, kosovoNow, toMin } from "@/lib/hours";
+import { isOpenAt, toMin } from "@/lib/hours";
+import { useKosovoStamp, useQueryParam } from "@/lib/use-client";
 import type { Closure, Hours, Lang } from "@/lib/types";
 import type { T } from "@/lib/site";
 
@@ -37,18 +38,17 @@ export function ReserveForm({
   const [touched, setTouched] = useState<Partial<Record<keyof Fields, boolean>>>({});
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
-  const [today, setToday] = useState("");
+  const today = useKosovoStamp()?.slice(0, 10) ?? "";
+  const qTime = useQueryParam("time");
+  // Date defaults to today and time to the one picked in "Find your table", until the guest changes them.
+  const v: Fields = { ...f, date: f.date || today, time: f.time || (qTime && /^\d{2}:\d{2}$/.test(qTime) ? qTime : "") };
   const doneRef = useRef<HTMLDivElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const k = kosovoNow();
-    setToday(k.date);
-    const qTime = new URLSearchParams(window.location.search).get("time");
-    setF((v) => ({ ...v, date: v.date || k.date, time: qTime && /^\d{2}:\d{2}$/.test(qTime) ? qTime : v.time }));
     const onPrefill = (e: Event) => {
       const time = (e as CustomEvent<{ time?: string }>).detail?.time;
-      if (time) setF((v) => ({ ...v, time, date: v.date || k.date }));
+      if (time) setF((old) => ({ ...old, time }));
       setTimeout(() => nameRef.current?.focus({ preventScroll: true }), 600);
     };
     window.addEventListener(PREFILL_EVENT, onPrefill);
@@ -59,31 +59,31 @@ export function ReserveForm({
     if (state === "done") doneRef.current?.focus();
   }, [state]);
 
-  function validate(v: Fields): Errors {
+  function validate(x: Fields): Errors {
     const e: Errors = {};
-    if (v.name.trim().length < 2) e.name = t.errName;
-    if (!/^\+?[0-9 ()-]{6,20}$/.test(v.phone.trim())) e.phone = t.errPhone;
-    if (!v.date || (today && v.date < today)) e.date = t.errDate;
-    if (!/^\d{2}:\d{2}$/.test(v.time)) e.time = t.errTime;
-    else if (v.date && !isOpenAt(v.date, toMin(v.time), hours, closures)) e.time = t.errTimeClosed;
-    const g = Number(v.guests);
+    if (x.name.trim().length < 2) e.name = t.errName;
+    if (!/^\+?[0-9 ()-]{6,20}$/.test(x.phone.trim())) e.phone = t.errPhone;
+    if (!x.date || (today && x.date < today)) e.date = t.errDate;
+    if (!/^\d{2}:\d{2}$/.test(x.time)) e.time = t.errTime;
+    else if (x.date && !isOpenAt(x.date, toMin(x.time), hours, closures)) e.time = t.errTimeClosed;
+    const g = Number(x.guests);
     if (!Number.isInteger(g) || g < 1 || g > 40) e.guests = t.errGuests;
     return e;
   }
 
   const set = (k: keyof Fields) => (ev: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    const next = { ...f, [k]: ev.target.value };
+    const next = { ...v, [k]: ev.target.value };
     setF(next);
     if (touched[k]) setErrors((old) => ({ ...validate(next), form: old.form }));
   };
   const blur = (k: keyof Fields) => () => {
     setTouched((x) => ({ ...x, [k]: true }));
-    setErrors((old) => ({ ...old, [k]: validate(f)[k] }));
+    setErrors((old) => ({ ...old, [k]: validate(v)[k] }));
   };
 
   async function submit(ev: { preventDefault(): void }) {
     ev.preventDefault();
-    const e = validate(f);
+    const e = validate(v);
     setTouched({ name: true, phone: true, date: true, time: true, guests: true });
     setErrors(e);
     if (Object.keys(e).length) {
@@ -96,7 +96,7 @@ export function ReserveForm({
       const res = await fetch("/api/reserve", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...f, guests: Number(f.guests), lang }),
+        body: JSON.stringify({ ...v, guests: Number(v.guests), lang }),
       });
       if (res.ok) {
         setState("done");
@@ -112,15 +112,15 @@ export function ReserveForm({
 
   // Time slots every 30 minutes within the opening window of the chosen day.
   const slots: string[] = [];
-  if (f.date) {
+  if (v.date) {
     for (let m = 0; m < 24 * 60; m += 30) {
       const hh = String(Math.floor(m / 60)).padStart(2, "0");
       const mm = String(m % 60).padStart(2, "0");
       // last seating 30 minutes before closing
-      if (isOpenAt(f.date, m, hours, closures) && isOpenAt(f.date, m + 30, hours, closures)) slots.push(`${hh}:${mm}`);
+      if (isOpenAt(v.date, m, hours, closures) && isOpenAt(v.date, m + 30, hours, closures)) slots.push(`${hh}:${mm}`);
     }
   }
-  if (f.time && !slots.includes(f.time)) slots.unshift(f.time);
+  if (v.time && !slots.includes(v.time)) slots.unshift(v.time);
 
   if (state === "done") {
     return (
@@ -148,7 +148,7 @@ export function ReserveForm({
   const field = (k: keyof Fields) => ({
     id: `r-${k}`,
     name: k,
-    value: f[k],
+    value: v[k],
     onChange: set(k),
     onBlur: blur(k),
     "aria-invalid": !!errors[k],

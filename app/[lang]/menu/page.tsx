@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MenuBrowser } from "@/components/MenuBrowser";
-import { FindYourTable } from "@/components/FindYourTable";
+import { FindYourTableLazy as FindYourTable } from "@/components/FindYourTableLazy";
 import { hasTaggedItems } from "@/lib/fyt";
 import { href, isLang, tr } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";

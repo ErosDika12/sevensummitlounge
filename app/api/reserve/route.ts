@@ -3,7 +3,7 @@ import { json } from "@/lib/api";
 import { clientKey, sameOrigin } from "@/lib/auth";
 import { getSettings } from "@/lib/content";
 import { queryOne } from "@/lib/db";
-import { hit, isLimited } from "@/lib/ratelimit";
+import { hit } from "@/lib/ratelimit";
 import { filled } from "@/lib/types";
 
 const HOUR = 60 * 60 * 1000;
@@ -21,7 +21,6 @@ export async function POST(req: Request) {
   if (typeof body.company === "string" && body.company.trim() !== "") return json({ ok: true });
 
   const key = `reserve:${clientKey(await headers())}`;
-  if (await isLimited(key, 5, HOUR)) return json({ error: "rate" }, 429);
 
   const name = String(body.name ?? "").trim();
   const phone = String(body.phone ?? "").trim();
@@ -41,7 +40,7 @@ export async function POST(req: Request) {
   if (!Number.isInteger(guests) || guests < 1 || guests > 40) return bad("guests");
   if (note.length > 500) return bad("note");
 
-  await hit(key, HOUR);
+  if ((await hit(key, HOUR)) > 5) return json({ error: "rate" }, 429);
   const row = await queryOne<{ id: number }>(
     "INSERT INTO reservations (name, phone, res_date, res_time, guests, note, lang) VALUES ($1,$2,$3::date,$4,$5,$6,$7) RETURNING id",
     [name, phone, date, time, guests, note, lang]

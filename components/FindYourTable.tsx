@@ -1,17 +1,31 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, Coffee, Leaf, Moon, Soup, Sprout, Sun, Sunrise, UtensilsCrossed, Wine, Check } from "lucide-react";
 import { SummitFlag } from "./Logo";
 import { STROKE } from "./Icon";
 import { prefillReservation } from "./ReserveForm";
-import { isOpenAt, kosovoNow, toMin } from "@/lib/hours";
+import { isOpenAt, toMin } from "@/lib/hours";
+import { useKosovoStamp } from "@/lib/use-client";
 import { formatPrice, tr } from "@/lib/i18n";
 import type { Closure, Hours, Lang, MenuItem } from "@/lib/types";
 import type { T } from "@/lib/site";
-
 import { TIMES, pickItems, type Diet, type Mood, type When } from "@/lib/fyt";
+
+function Opt({ active, onClick, icon, label, hint, hintOpen }: { active: boolean; onClick: () => void; icon: React.ReactNode; label: string; hint?: string; hintOpen?: boolean }) {
+  return (
+    <button type="button" className="opt" aria-pressed={active} onClick={onClick}>
+      {icon}
+      <span className="opt__label">{label}</span>
+      {hint ? (
+        <span className="opt__hint" data-open={hintOpen}>
+          {hint}
+        </span>
+      ) : null}
+    </button>
+  );
+}
 
 export function FindYourTable({
   items,
@@ -33,9 +47,8 @@ export function FindYourTable({
   const [when, setWhen] = useState<When | null>(null);
   const [mood, setMood] = useState<Mood | null>(null);
   const [diet, setDiet] = useState<Diet | null>(null);
-  const [today, setToday] = useState<string | null>(null);
+  const today = useKosovoStamp()?.slice(0, 10) ?? null;
   const reduce = useReducedMotion();
-  useEffect(() => setToday(kosovoNow().date), []);
 
   const openAt = (w: When) => (today ? isOpenAt(today, toMin(TIMES[w]), hours, closures) : null);
   const advance = (fn: () => void) => {
@@ -43,18 +56,6 @@ export function FindYourTable({
     // Short pause so the tap feedback is visible before moving on.
     setTimeout(() => setStep((s) => s + 1), reduce ? 0 : 220);
   };
-
-  const Opt = ({ active, onClick, icon, label, hint, hintOpen }: { active: boolean; onClick: () => void; icon: React.ReactNode; label: string; hint?: string; hintOpen?: boolean }) => (
-    <button type="button" className="opt" aria-pressed={active} onClick={onClick}>
-      {icon}
-      <span className="opt__label">{label}</span>
-      {hint ? (
-        <span className="opt__hint" data-open={hintOpen}>
-          {hint}
-        </span>
-      ) : null}
-    </button>
-  );
 
   const ic = (C: typeof Sun) => <C size={24} strokeWidth={STROKE} aria-hidden="true" />;
   const picks = when && mood && diet ? pickItems(items, when, mood, diet) : [];

@@ -11,8 +11,11 @@ import { isLang } from "@/lib/i18n";
 import { restaurantJsonLd } from "@/lib/seo";
 import { loadSite, uiFor } from "@/lib/site";
 
-const fraunces = Fraunces({ subsets: ["latin", "latin-ext"], variable: "--font-fraunces", display: "swap", axes: ["opsz"] });
-const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter", display: "swap" });
+// The "latin" subset covers every Albanian letter (ë, ç are in Latin-1), so latin-ext is not needed.
+// "optional": the headline paints at once (good LCP); the font is cached for every later page view.
+const fraunces = Fraunces({ subsets: ["latin"], weight: "400", variable: "--font-fraunces", display: "optional" });
+// Body text font is not on the critical path for the headline, so it is not preloaded.
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   icons: {
@@ -56,12 +59,13 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
         {preview ? (
           <div className="previewbar" role="status">
             {t.previewOn}
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- API route, needs a full navigation */}
             <a className="btn btn--light" style={{ minHeight: 36 }} href="/api/admin/preview?off=1">
               {t.previewExit}
             </a>
           </div>
         ) : null}
-        <Analytics />
+        {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>
   );

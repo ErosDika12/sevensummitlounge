@@ -14,13 +14,19 @@ type Props = { lang: Lang; t: T; phone: string; phoneE164: string };
 
 export function Header({ lang, t, phone, phoneE164 }: Props) {
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
+  // Normalise the internal /sq/... path (proxy rewrite) to the public URL.
+  const rawPath = usePathname() || "/";
+  const pathname = rawPath.replace(/^\/sq(?=\/|$)/, "") || "/";
   const home = lang === "en" ? "/en" : "/";
   const menu = lang === "en" ? "/en/menu" : "/menu";
   const onHome = pathname === home;
   const a = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
 
-  useEffect(() => setOpen(false), [pathname]);
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);

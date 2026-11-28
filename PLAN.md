@@ -1,6 +1,6 @@
 # PLAN: Seven Summits Lounge website
 
-Status: **waiting for Eros's OK** (master prompt, section 0, step 2). No code is built until this plan is approved.
+Status: **approved by Eros on 28 Nov 2026, built.** Changes made during the build are listed in section 11.
 
 ---
 
@@ -125,3 +125,15 @@ After each stage: `next build`, Lighthouse (mobile), 375 px check, fix every con
 - Resend API key for owner emails.
 
 Full list in `MISSING_CONTENT.md`.
+
+## 11. Changes during the build
+
+- **Next.js 16** (current stable) instead of 15. Middleware is now : it serves Albanian at  (internally ) and English at .
+- **Bilingual fields are JSONB**  instead of / column pairs. Same data, simpler admin code.
+- **Styling** is one global token-based stylesheet () plus , instead of CSS Modules. No Tailwind.
+- **Preview and publish** use Next draft mode instead of a  table: edits save instantly, the signed-in owner previews them with **Shiko**, and **Publiko** revalidates the static pages for everyone.
+- **Interface text** (buttons, labels, messages) is also editable, in Admin > Tekstet e butonave.
+- **Local development** uses embedded Postgres (PGlite) when  is empty, so no database server is needed to run it.
+- **Fonts:** Fraunces 400 (display,  so the headline paints at once) and Inter (text). The Latin subset covers every Albanian letter.
+- **Accent colour** on buttons is , a slightly darker alpenglow than , because white text on  is only 3.6:1 (fails WCAG AA).  is kept for the summit flag and the Everest dot.
+- The header's  button is navy, so the accent  in the hero stays the only accent element on screen (Von Restorff).

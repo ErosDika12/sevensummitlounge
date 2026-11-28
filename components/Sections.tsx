@@ -4,7 +4,7 @@ import { ArrowRight, AtSign, Camera, ExternalLink, MessageCircle, Phone, Star } 
 import { STROKE } from "./Icon";
 import { Ridge } from "./Logo";
 import { AltitudeIndicator, OpenBadge } from "./client";
-import { FindYourTable } from "./FindYourTable";
+import { FindYourTableLazy as FindYourTable } from "./FindYourTableLazy";
 import { hasTaggedItems } from "@/lib/fyt";
 import { addressLines, HoursRows } from "./Footer";
 import { ReserveForm } from "./ReserveForm";
@@ -131,12 +131,13 @@ export function Story({ d, lang, t }: P) {
   );
 }
 
-export function Peaks({ d, lang, t }: P) {
+export function Peaks({ d, lang, t, level = 3 }: P & { level?: 2 | 3 }) {
+  const H = level === 2 ? "h2" : "h3";
   return (
     <div className="peaks reveal">
-      <h3 className="label" style={{ fontFamily: "var(--font-text)" }}>
+      <H className="label" style={{ fontFamily: "var(--font-text)" }}>
         {t.peaksTitle}
-      </h3>
+      </H>
       <ol className="peaks__list">
         {d.peaks.map((p) => (
           <li key={p.id} className="peaks__item">

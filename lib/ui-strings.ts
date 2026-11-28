@@ -35,7 +35,7 @@ export const UI_DEFAULTS = {
   readStory: { sq: "Lexo historinë e plotë", en: "Read the full story" },
   ratingSource: { sq: "Burimi", en: "Source" },
   reviewsCount: { sq: "vlerësime", en: "reviews" },
-  checked: { sq: "kontrolluar", en: "checked" },
+  checked: { sq: "Kontrolluar", en: "Checked" },
   readOn: { sq: "Lexo te", en: "Read on" },
   formName: { sq: "Emri", en: "Name" },
   formPhone: { sq: "Telefoni", en: "Phone" },

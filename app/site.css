@@ -69,7 +69,7 @@ p { margin: 0; text-wrap: pretty; }
   color: var(--stone-3); margin-bottom: 24px;
 }
 .section--dark .label { color: var(--stone-2); }
-.label__alt { font-variant-numeric: tabular-nums; letter-spacing: 0.04em; font-weight: 500; }
+.label__alt { font-variant-numeric: tabular-nums; letter-spacing: 0.04em; font-weight: 500; text-transform: none; }
 .label::after { content: ""; flex: 0 0 32px; height: 1px; background: currentColor; opacity: 0.5; order: 1; }
 .label__alt { order: 2; }
 
@@ -298,8 +298,8 @@ p { margin: 0; text-wrap: pretty; }
 .info a { text-decoration: none; }
 .info a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.hours td { padding: 6px 0; border-bottom: 1px solid rgba(245,242,236,0.12); }
-.hours td:last-child { text-align: right; }
+.hours td { white-space: nowrap; padding: 6px 0; border-bottom: 1px solid rgba(245,242,236,0.12); }
+.hours td:last-child { text-align: right; padding-left: 16px; }
 .hours tr[data-today="true"] td { font-weight: 600; }
 .contactrow { display: flex; flex-wrap: wrap; gap: 8px; }
 .map { position: relative; aspect-ratio: 4 / 3; border-radius: 2px; overflow: hidden; background: var(--navy-2); border: 1px solid rgba(245,242,236,0.2); }
@@ -311,7 +311,8 @@ p { margin: 0; text-wrap: pretty; }
 /* Footer */
 .footer { background: var(--navy-ink); color: var(--stone-1); padding: 64px 0 32px; font-size: 0.9375rem; }
 .footer__grid { display: grid; gap: 40px; }
-@media (min-width: 768px) { .footer__grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
+@media (min-width: 640px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .footer__grid { grid-template-columns: 1.2fr 1.3fr 1fr 1fr; } }
 .footer h2 { font-family: var(--font-text); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--stone-2); margin-bottom: 14px; }
 .footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .footer a { text-decoration: none; }
