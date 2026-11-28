@@ -151,6 +151,7 @@ export async function sameOrigin(): Promise<boolean> {
 
 export function clientKey(h: Headers): string {
   // On Vercel, x-forwarded-for is set by the platform edge and can be trusted.
-  const ip = (process.env.VERCEL ? h.get("x-forwarded-for")?.split(",")[0]?.trim() : null) || h.get("x-real-ip") || "local";
+  // Only trusted on Vercel, where the edge sets it. Elsewhere (local dev) every request shares one key.
+  const ip = (process.env.VERCEL ? h.get("x-forwarded-for")?.split(",")[0]?.trim() : null) || "local";
   return crypto.createHash("sha256").update(ip).digest("hex").slice(0, 32);
 }

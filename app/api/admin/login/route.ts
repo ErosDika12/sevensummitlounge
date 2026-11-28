@@ -15,10 +15,12 @@ export async function POST(req: Request) {
   const ipKey = `login:ip:${ip}`;
   // Keyed on email + IP so an attacker elsewhere can't lock the owner out.
   const emailKey = `login:email:${email}:${ip}`;
+  // Global per-account ceiling, so a distributed attack is capped too (high enough that the owner rarely hits it).
+  const accountKey = `login:account:${email}`;
 
   // Count first (atomic), then check, so parallel guesses can't slip past the limit.
-  const [ipCount, emailCount] = [await hit(ipKey, WINDOW), await hit(emailKey, WINDOW)];
-  if (ipCount > 10 || emailCount > 5) {
+  const [ipCount, emailCount, accountCount] = [await hit(ipKey, WINDOW), await hit(emailKey, WINDOW), await hit(accountKey, WINDOW)];
+  if (ipCount > 10 || emailCount > 5 || accountCount > 50) {
     return json({ error: "Too many attempts. Try again in 15 minutes." }, 429);
   }
 
@@ -32,6 +34,7 @@ export async function POST(req: Request) {
   }
   await clear(emailKey);
   await clear(ipKey);
+  await clear(accountKey);
   await setSessionCookie(createToken(row.id, row.token_version));
   return json({ ok: true });
 }
