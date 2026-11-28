@@ -156,31 +156,36 @@ export function clientKey(h: Headers): string {
   return crypto.createHash("sha256").update(ip).digest("hex").slice(0, 32);
 }
 
-/* Trusted device: set after a successful login, lets that browser skip the account-wide attempt ceiling. */
+/* Trusted device: set after a successful login, lets that browser skip the account-wide attempt ceiling.
+   Bound to the admin id and to the current password hash, so changing the password revokes every device. */
 export const DEVICE_COOKIE = "ssl_device";
 const DEVICE_DAYS = 180;
 
-export function createDeviceToken(adminId: number): string {
-  const body = Buffer.from(JSON.stringify({ d: adminId, exp: Date.now() + DEVICE_DAYS * 864e5 })).toString("base64url");
-  return `${body}.${crypto.createHmac("sha256", secret()).update(`device:${body}`).digest("base64url")}`;
+const passwordTag = (passwordHash: string) => crypto.createHash("sha256").update(passwordHash).digest("base64url").slice(0, 16);
+const deviceSig = (body: string) => crypto.createHmac("sha256", secret()).update(`device:${body}`).digest("base64url");
+
+export function createDeviceToken(adminId: number, passwordHash: string): string {
+  const body = Buffer.from(JSON.stringify({ d: adminId, p: passwordTag(passwordHash), exp: Date.now() + DEVICE_DAYS * 864e5 })).toString("base64url");
+  return `${body}.${deviceSig(body)}`;
 }
 
-export function isTrustedDevice(token: string | undefined): boolean {
-  if (!token) return false;
+export function isTrustedDevice(token: string | undefined, admin: { id: number; password_hash: string } | null): boolean {
+  if (!token || !admin) return false;
   const [body, sig] = token.split(".");
   if (!body || !sig) return false;
-  const expected = Buffer.from(crypto.createHmac("sha256", secret()).update(`device:${body}`).digest("base64url"));
+  const expected = Buffer.from(deviceSig(body));
   const given = Buffer.from(sig);
   if (expected.length !== given.length || !crypto.timingSafeEqual(expected, given)) return false;
   try {
-    return Date.now() < (JSON.parse(Buffer.from(body, "base64url").toString()) as { exp: number }).exp;
+    const t = JSON.parse(Buffer.from(body, "base64url").toString()) as { d: number; p: string; exp: number };
+    return t.d === admin.id && t.p === passwordTag(admin.password_hash) && Date.now() < t.exp;
   } catch {
     return false;
   }
 }
 
-export async function setDeviceCookie(adminId: number) {
-  (await cookies()).set(DEVICE_COOKIE, createDeviceToken(adminId), {
+export async function setDeviceCookie(adminId: number, passwordHash: string) {
+  (await cookies()).set(DEVICE_COOKIE, createDeviceToken(adminId, passwordHash), {
     httpOnly: true,
     secure: isProd,
     sameSite: "strict",

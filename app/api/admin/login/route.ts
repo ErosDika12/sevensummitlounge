@@ -29,7 +29,13 @@ export async function POST(req: Request) {
   // Account-wide ceiling caps distributed guessing. Browsers that logged in before (trusted device) skip it,
   // so an attacker can't lock the owner out.
   const accountKey = `login:account:${email}`;
-  const trusted = isTrustedDevice((await cookies()).get(DEVICE_COOKIE)?.value);
+
+  await ensureAdmin();
+  const row = await queryOne<{ id: number; password_hash: string; token_version: number }>(
+    "SELECT id, password_hash, token_version FROM admins WHERE email = $1",
+    [email || adminEmail() + "-never"]
+  );
+  const trusted = isTrustedDevice((await cookies()).get(DEVICE_COOKIE)?.value, row);
 
   // Count first (atomic), then check, so parallel guesses can't slip past the limit.
   const ipCount = await hit(ipKey, WINDOW);
@@ -39,17 +45,12 @@ export async function POST(req: Request) {
     return json({ error: "Too many attempts. Try again in 15 minutes." }, 429);
   }
 
-  await ensureAdmin();
-  const row = await queryOne<{ id: number; password_hash: string; token_version: number }>(
-    "SELECT id, password_hash, token_version FROM admins WHERE email = $1",
-    [email || adminEmail() + "-never"]
-  );
   if (!row || !verifyPassword(password, row.password_hash)) {
     return json({ error: "Wrong email or password." }, 401);
   }
   await clear(emailKey);
   await clear(ipKey);
   await setSessionCookie(createToken(row.id, row.token_version));
-  await setDeviceCookie(row.id);
+  await setDeviceCookie(row.id, row.password_hash);
   return json({ ok: true });
 }
