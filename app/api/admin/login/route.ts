@@ -1,5 +1,16 @@
-import { headers } from "next/headers";
-import { adminEmail, clientKey, createToken, ensureAdmin, sameOrigin, setSessionCookie, verifyPassword } from "@/lib/auth";
+import { cookies, headers } from "next/headers";
+import {
+  DEVICE_COOKIE,
+  adminEmail,
+  clientKey,
+  createToken,
+  ensureAdmin,
+  isTrustedDevice,
+  sameOrigin,
+  setDeviceCookie,
+  setSessionCookie,
+  verifyPassword,
+} from "@/lib/auth";
 import { json } from "@/lib/api";
 import { queryOne } from "@/lib/db";
 import { clear, hit } from "@/lib/ratelimit";
@@ -15,11 +26,15 @@ export async function POST(req: Request) {
   const ipKey = `login:ip:${ip}`;
   // Keyed on email + IP so an attacker elsewhere can't lock the owner out.
   const emailKey = `login:email:${email}:${ip}`;
-  // Global per-account ceiling, so a distributed attack is capped too (high enough that the owner rarely hits it).
+  // Account-wide ceiling caps distributed guessing. Browsers that logged in before (trusted device) skip it,
+  // so an attacker can't lock the owner out.
   const accountKey = `login:account:${email}`;
+  const trusted = isTrustedDevice((await cookies()).get(DEVICE_COOKIE)?.value);
 
   // Count first (atomic), then check, so parallel guesses can't slip past the limit.
-  const [ipCount, emailCount, accountCount] = [await hit(ipKey, WINDOW), await hit(emailKey, WINDOW), await hit(accountKey, WINDOW)];
+  const ipCount = await hit(ipKey, WINDOW);
+  const emailCount = await hit(emailKey, WINDOW);
+  const accountCount = trusted ? 0 : await hit(accountKey, WINDOW);
   if (ipCount > 10 || emailCount > 5 || accountCount > 50) {
     return json({ error: "Too many attempts. Try again in 15 minutes." }, 429);
   }
@@ -34,7 +49,7 @@ export async function POST(req: Request) {
   }
   await clear(emailKey);
   await clear(ipKey);
-  await clear(accountKey);
   await setSessionCookie(createToken(row.id, row.token_version));
+  await setDeviceCookie(row.id);
   return json({ ok: true });
 }

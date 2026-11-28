@@ -155,3 +155,36 @@ export function clientKey(h: Headers): string {
   const ip = (process.env.VERCEL ? h.get("x-forwarded-for")?.split(",")[0]?.trim() : null) || "local";
   return crypto.createHash("sha256").update(ip).digest("hex").slice(0, 32);
 }
+
+/* Trusted device: set after a successful login, lets that browser skip the account-wide attempt ceiling. */
+export const DEVICE_COOKIE = "ssl_device";
+const DEVICE_DAYS = 180;
+
+export function createDeviceToken(adminId: number): string {
+  const body = Buffer.from(JSON.stringify({ d: adminId, exp: Date.now() + DEVICE_DAYS * 864e5 })).toString("base64url");
+  return `${body}.${crypto.createHmac("sha256", secret()).update(`device:${body}`).digest("base64url")}`;
+}
+
+export function isTrustedDevice(token: string | undefined): boolean {
+  if (!token) return false;
+  const [body, sig] = token.split(".");
+  if (!body || !sig) return false;
+  const expected = Buffer.from(crypto.createHmac("sha256", secret()).update(`device:${body}`).digest("base64url"));
+  const given = Buffer.from(sig);
+  if (expected.length !== given.length || !crypto.timingSafeEqual(expected, given)) return false;
+  try {
+    return Date.now() < (JSON.parse(Buffer.from(body, "base64url").toString()) as { exp: number }).exp;
+  } catch {
+    return false;
+  }
+}
+
+export async function setDeviceCookie(adminId: number) {
+  (await cookies()).set(DEVICE_COOKIE, createDeviceToken(adminId), {
+    httpOnly: true,
+    secure: isProd,
+    sameSite: "strict",
+    path: "/api/admin/login",
+    maxAge: DEVICE_DAYS * 86400,
+  });
+}
