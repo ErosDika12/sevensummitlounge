@@ -65,7 +65,8 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
             </a>
           </div>
         ) : null}
-        {process.env.VERCEL ? <Analytics /> : null}
+        {/* Turn on after enabling Web Analytics in the Vercel project, otherwise the script 404s. */}
+        {process.env.ENABLE_VERCEL_ANALYTICS === "1" ? <Analytics /> : null}
       </body>
     </html>
   );

@@ -48,7 +48,7 @@ node --env-file=.env.local scripts/e2e-api.mjs   # 40 checks: auth, every admin 
 1. Import the GitHub repo in Vercel (framework: Next.js).
 2. Add Neon Postgres and Vercel Blob from the Storage tab (sets `DATABASE_URL` and `BLOB_READ_WRITE_TOKEN`).
 3. Set `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_SECRET`, `SITE_URL`, and optionally `RESEND_API_KEY`, `RESEND_FROM`, `OWNER_NOTIFY_EMAIL`.
-4. Enable Web Analytics in the project.
+4. Enable Web Analytics in the project, then set `ENABLE_VERCEL_ANALYTICS=1` and redeploy.
 5. Add the custom domain and redirect `www` to the apex (or the reverse) in Project Settings > Domains.
 
 ## Favicons
