@@ -1,0 +1,68 @@
+import type { Metadata, Viewport } from "next";
+import { Fraunces, Inter } from "next/font/google";
+import { draftMode } from "next/headers";
+import { notFound } from "next/navigation";
+import { Analytics } from "@vercel/analytics/next";
+import "../site.css";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { RevealObserver } from "@/components/client";
+import { isLang } from "@/lib/i18n";
+import { restaurantJsonLd } from "@/lib/seo";
+import { loadSite, uiFor } from "@/lib/site";
+
+const fraunces = Fraunces({ subsets: ["latin", "latin-ext"], variable: "--font-fraunces", display: "swap", axes: ["opsz"] });
+const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter", display: "swap" });
+
+export const metadata: Metadata = {
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
+  manifest: "/site.webmanifest",
+};
+
+export const viewport: Viewport = { themeColor: "#0E2A47", width: "device-width", initialScale: 1 };
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return [{ lang: "sq" }, { lang: "en" }];
+}
+
+export default async function LangLayout({ children, params }: LayoutProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!isLang(lang)) notFound();
+  const { settings, hours } = await loadSite();
+  const t = uiFor(settings.ui, lang);
+  const preview = (await draftMode()).isEnabled;
+  const jsonLd = JSON.stringify(restaurantJsonLd(settings, hours, lang)).replace(/</g, "\\u003c");
+
+  return (
+    <html lang={lang} className={`${fraunces.variable} ${inter.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
+      </head>
+      <body>
+        <a href="#main" className="skip">
+          {t.skipToContent}
+        </a>
+        <Header lang={lang} t={t} phone={settings.business.phone} phoneE164={settings.business.phoneE164} />
+        <main id="main">{children}</main>
+        <Footer b={settings.business} hours={hours} lang={lang} t={t} />
+        <RevealObserver />
+        {preview ? (
+          <div className="previewbar" role="status">
+            {t.previewOn}
+            <a className="btn btn--light" style={{ minHeight: 36 }} href="/api/admin/preview?off=1">
+              {t.previewExit}
+            </a>
+          </div>
+        ) : null}
+        <Analytics />
+      </body>
+    </html>
+  );
+}
