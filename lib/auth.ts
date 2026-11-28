@@ -77,7 +77,10 @@ export function adminEmail(): string {
 }
 
 /** Creates the admin account from ADMIN_PASSWORD on first login attempt (never overwrites a password changed in the UI). */
+let adminEnsured = false;
 export async function ensureAdmin(): Promise<void> {
+  // Runs once per server instance: the scrypt check below is deliberately slow.
+  if (adminEnsured) return;
   const email = adminEmail();
   const envPw = process.env.ADMIN_PASSWORD;
   if (isProd && (!envPw || envPw.length < 12)) {
@@ -92,6 +95,7 @@ export async function ensureAdmin(): Promise<void> {
       email,
       hashPassword(password),
     ]);
+    adminEnsured = true;
     return;
   }
   if (row.password_source === "env" && !verifyPassword(password, row.password_hash)) {
@@ -102,6 +106,7 @@ export async function ensureAdmin(): Promise<void> {
       row.id,
     ]);
   }
+  adminEnsured = true;
 }
 
 export async function setSessionCookie(token: string) {

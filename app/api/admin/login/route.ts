@@ -30,18 +30,18 @@ export async function POST(req: Request) {
   // so an attacker can't lock the owner out.
   const accountKey = `login:account:${email}`;
 
+  // Cheap per-IP and per-email+IP limits first (atomic count, then check), before any DB lookup or scrypt.
+  const ipCount = await hit(ipKey, WINDOW);
+  const emailCount = await hit(emailKey, WINDOW);
+  if (ipCount > 10 || emailCount > 5) return json({ error: "Too many attempts. Try again in 15 minutes." }, 429);
+
   await ensureAdmin();
   const row = await queryOne<{ id: number; password_hash: string; token_version: number }>(
     "SELECT id, password_hash, token_version FROM admins WHERE email = $1",
     [email || adminEmail() + "-never"]
   );
   const trusted = isTrustedDevice((await cookies()).get(DEVICE_COOKIE)?.value, row);
-
-  // Count first (atomic), then check, so parallel guesses can't slip past the limit.
-  const ipCount = await hit(ipKey, WINDOW);
-  const emailCount = await hit(emailKey, WINDOW);
-  const accountCount = trusted ? 0 : await hit(accountKey, WINDOW);
-  if (ipCount > 10 || emailCount > 5 || accountCount > 50) {
+  if (!trusted && (await hit(accountKey, WINDOW)) > 50) {
     return json({ error: "Too many attempts. Try again in 15 minutes." }, 429);
   }
 
