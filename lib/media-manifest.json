@@ -154,6 +154,23 @@
       }
     },
     {
+      "file": "food-risotto-served.jpg",
+      "slot": "food",
+      "src": "/media/web/food-risotto-served",
+      "widths": [
+        640,
+        1280,
+        2000
+      ],
+      "width": 2274,
+      "height": 2560,
+      "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABwBACdASoQABIAPu1iqU2ppaOiMAgBMB2JbACdMoRwACAy7FKtt1efgdHeAAD+Xtju1cYSIR17zeEK0WcQWfVB5MV4XYpd9T7f6EGbJ5Bo0TLo300DpOILBqCV0GgN/7MdgK7OTKemUv9ndeQCKdp2EAbFdDH66AAAAA==",
+      "alt": {
+        "sq": "Rizoto që sapo vjen në tryezën prej druri",
+        "en": "Risotto just arriving at the wooden table"
+      }
+    },
+    {
       "file": "food-risotto.jpg",
       "slot": "food",
       "src": "/media/web/food-risotto",
@@ -253,6 +270,23 @@
       "alt": {
         "sq": "Banaku prej druri masiv në dritë të ulët",
         "en": "The solid wood counter in low light"
+      }
+    },
+    {
+      "file": "interior-wood-detail.jpg",
+      "slot": "interior",
+      "src": "/media/web/interior-wood-detail",
+      "widths": [
+        640,
+        1280,
+        2000
+      ],
+      "width": 2213,
+      "height": 2560,
+      "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBACdASoQABMAPu1iqU2ppaQiMAgBMB2JaACdACPYL7a5osEqe5KRu/QA/tlnN6mYMhZ7oZqv3mVeK7hEXYqc1YEVrC1AxvMwqFSXPCeVmzDJhJnZZu1kVTbDoQf7o4nkv+96rcwSPzKLMzCo01LboEH72z4fukAAAA==",
+      "alt": {
+        "sq": "Banaku prej druri masiv në dritën e pasdites",
+        "en": "The solid wood counter in afternoon light"
       }
     },
     {
