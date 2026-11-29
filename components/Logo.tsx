@@ -6,11 +6,11 @@ export function LogoMark({ className, title }: { className?: string; title?: str
   return (
     <svg viewBox="0 0 64 64" className={className} role={title ? "img" : undefined} aria-hidden={title ? undefined : true}>
       {title ? <title>{title}</title> : null}
-      <circle cx="32" cy="32" r="32" fill="#0E2A47" />
+      <circle cx="32" cy="32" r="32" fill="#1E3B39" />
       <path
         d="M10 40 L19 30 L23 34 L30 24 L35 30 L40 21 L46 31 L50 27 L55 36"
         fill="none"
-        stroke="#F5F2EC"
+        stroke="#F4EEE3"
         strokeWidth="1.6"
         strokeLinecap="round"
         strokeLinejoin="round"

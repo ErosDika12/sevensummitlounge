@@ -8,7 +8,7 @@ import { useKosovoStamp } from "@/lib/use-client";
 import { tr } from "@/lib/i18n";
 import { FACTS } from "@/lib/facts";
 import { DAYS, MONTHS } from "@/lib/ui-strings";
-import type { EventItem, GalleryItem, Lang } from "@/lib/types";
+import { EVENT_KIND_LABEL, type EventItem, type GalleryItem, type Lang } from "@/lib/types";
 import type { T } from "@/lib/site";
 
 /** Google map that only loads after a click (no third-party cookies before consent). */
@@ -211,6 +211,7 @@ export function EventsList({ events, lang, t, title, label }: { events: EventIte
                   </div>
                 </div>
                 <div>
+                  <p className="tagline">{EVENT_KIND_LABEL[e.kind ?? "evening"][lang]}</p>
                   <h3 className="h3">{tr(e.title, lang)}</h3>
                   {tr(e.description, lang) ? (
                     <p className="muted" style={{ marginTop: 12, maxWidth: "38em" }}>
@@ -218,8 +219,8 @@ export function EventsList({ events, lang, t, title, label }: { events: EventIte
                     </p>
                   ) : null}
                   <p className="event__links">
-                    <a href={`?date=${d}#reserve`} className="textlink">
-                      {lang === "sq" ? "Rezervo për këtë mbrëmje" : "Book for this night"}
+                    <a href={`?date=${d}#reserve`} className="btn btn--reserve">
+                      {lang === "sq" ? "Rezervo" : "Book"}
                     </a>
                     <a href={icsHref(e, lang)} download={`seven-summits-${d}.ics`} className="textlink">
                       {lang === "sq" ? "Shto në kalendar" : "Add to calendar"}

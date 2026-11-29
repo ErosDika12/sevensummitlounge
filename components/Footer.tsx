@@ -45,6 +45,11 @@ export function Footer({ b, hours, lang, t }: { b: Business; hours: Hours[]; lan
                 </>
               ) : null}
             </p>
+            <p style={{ marginTop: 8 }}>
+              <a href={b.mapUrl} rel="noopener" target="_blank">
+                {t.directions}
+              </a>
+            </p>
           </div>
           <div>
             <h2>{t.hours}</h2>
@@ -55,37 +60,14 @@ export function Footer({ b, hours, lang, t }: { b: Business; hours: Hours[]; lan
             </table>
           </div>
           <div>
-            <h2>Seven Summits</h2>
-            <ul>
-              <li>
-                <Link href={href(lang, "/menu")}>{t.navMenu}</Link>
-              </li>
-              <li>
-                <Link href={href(lang, "/story")}>{t.navStory}</Link>
-              </li>
+            <h2>{t.language}</h2>
+            <LangSwitch lang={lang} label={t.language} />
+            <ul style={{ marginTop: 20 }}>
               <li>
                 <a href={b.instagram} rel="noopener" target="_blank">
                   {t.instagram}
                 </a>
               </li>
-              {filled(b.toursUrl) ? (
-                <li>
-                  <a href={b.toursUrl} rel="noopener" target="_blank">
-                    {t.tours}
-                  </a>
-                </li>
-              ) : null}
-              <li>
-                <a href={b.mapUrl} rel="noopener" target="_blank">
-                  {t.directions}
-                </a>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h2>{t.language}</h2>
-            <LangSwitch lang={lang} label={t.language} />
-            <ul style={{ marginTop: 20 }}>
               <li>
                 <Link href={href(lang, "/privacy")}>{t.privacy}</Link>
               </li>

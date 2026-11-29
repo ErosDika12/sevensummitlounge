@@ -10,3 +10,5 @@
 - Instagram and Google Maps need a login; use Claude in Chrome (user's session) or ask the user for files.
 - `rm -rf` is blocked by permissions; avoid deletes. Escaping in heredoc/node -e scripts gets mangled: use Edit for code with regex or backslashes.
 - Lighthouse home TBT varies run to run (82-96); measure 3 times, alone, never while other heavy jobs run.
+- v4 photo slots: hero-, terrace-, riverside-, interior-, food-, summit-<slug> (slugs in lib/climb.ts), event-. Spelling: TARACA (one R).
+- Screenshot script must force content-visibility:visible and a static header, or sections render blank/overlapped.

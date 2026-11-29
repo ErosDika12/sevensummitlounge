@@ -1,12 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, AtSign, ExternalLink, MessageCircle, Navigation, Phone } from "lucide-react";
+import { ArrowRight, ExternalLink, MessageCircle, Navigation, Phone } from "lucide-react";
 import { directionsUrl, whatsappUrl } from "./ActionBar";
-import { PhotoSlot } from "./PhotoSlot";
+import { PhotoCaption, PhotoSlot } from "./PhotoSlot";
 import { FACTS } from "@/lib/facts";
 import { photosFor, videoFor } from "@/lib/media";
 import { STROKE } from "./Icon";
-import { Ridge } from "./Logo";
 import { AltitudeIndicator, OpenBadge } from "./client";
 import { HeroMedia } from "./HeroMedia";
 import { PeakProfile } from "./PeakProfile";
@@ -14,7 +13,7 @@ import { FindYourTableLazy as FindYourTable } from "./FindYourTableLazy";
 import { hasTaggedItems } from "@/lib/fyt";
 import { addressLines, HoursRows } from "./Footer";
 import { ReserveForm } from "./ReserveForm";
-import { EventsList, Gallery, MapEmbed } from "./Widgets";
+import { EventsList, MapEmbed } from "./Widgets";
 import { formatDate, formatMeters, formatPrice, href, tr } from "@/lib/i18n";
 import { filled, type Lang } from "@/lib/types";
 import type { SiteData } from "@/lib/content";
@@ -44,6 +43,7 @@ const Label = ({ children, alt }: { children: React.ReactNode; alt?: string }) =
 
 export function Hero({ d, lang, t }: P) {
   const h = d.settings.home;
+  const b = d.settings.business;
   const media = d.settings.hero;
   // Admin upload first, then photos/clips processed by `npm run media` (hero-*).
   const hp = photosFor("hero")[0];
@@ -52,41 +52,42 @@ export function Hero({ d, lang, t }: P) {
   const image = media.image ?? asRef(hp);
   const poster = media.poster ?? (hv ? { url: hv.poster, width: 2000, height: 1125 } : null);
   const alt = filled(tr(media.alt, lang)) ? tr(media.alt, lang) : hp?.alt[lang] ?? "";
+  const empty = !image && !poster;
   return (
-    <section className="hero on-dark" aria-labelledby="hero-title">
+    <section className="hero hero--full on-dark" aria-labelledby="hero-title">
       <HeroMedia image={image} poster={poster} mp4={media.videoMp4 || hv?.mp4 || ""} webm={media.videoWebm || hv?.webm || ""} alt={alt} />
+      {empty ? <span className="slot__label hero__ph">{lang === "sq" ? "Video ose foto: taraca dhe lumi" : "Video or photo: the terrace and the river"}</span> : null}
       <div className="hero__scrim" aria-hidden="true" />
-      <Ridge className="hero__ridge" />
       <div className="wrap hero__in">
         <p className="hero__eyebrow">{tr(h.heroEyebrow, lang)}</p>
-        <h1 className="h1" id="hero-title">
+        <h1 className="h1 hero__title" id="hero-title">
           {tr(h.heroTitle, lang)}
         </h1>
-        <p className="hero__sub">{tr(h.heroSubtitle, lang)}</p>
         <div className="hero__actions">
-          <a href="#reserve" className="btn btn--reserve">
-            {t.reserve}
-          </a>
-          <Link href={href(lang, "/menu")} className="btn btn--light">
+          <Link href={href(lang, "/menu")} className="btn btn--reserve">
             {t.seeMenu}
           </Link>
+          <a href={`tel:${b.phoneE164}`} className="btn btn--light">
+            <Phone size={18} strokeWidth={STROKE} aria-hidden="true" /> {lang === "sq" ? "Na telefono" : "Call us"}
+          </a>
         </div>
-        <OpenBadge hours={d.hours} closures={d.closures} t={t} />
+        <OpenBadge hours={d.hours} closures={d.closures} t={t} lang={lang} closes={FACTS.closes} />
       </div>
-      <p className="hero__coords" aria-hidden="true">42.6579° N, 20.2932° E · 511 m</p>
     </section>
   );
 }
 
 export function Story({ d, lang, t }: P) {
   const h = d.settings.home;
-  const photos = d.storyPhotos;
+  const db = d.storyPhotos[0];
+  const wall = photosFor("interior").find((p) => p.file.includes("expedition")) ?? photosFor("story")[0];
+  const caption = db ? tr(db.caption, lang) || tr(db.alt, lang) : wall?.alt[lang] ?? "";
   return (
     <section className="section section--dark on-dark" id="story" aria-labelledby="story-title">
       <div className="wrap">
         <div className="story">
-          <div className="reveal story__sticky">
-            <Label alt={formatMeters(1200, lang)}>{tr(h.storyLabel, lang)}</Label>
+          <div className="reveal story__text">
+            <Label>{tr(h.storyLabel, lang)}</Label>
             <h2 className="h2" id="story-title">
               {tr(h.storyTitle, lang)}
             </h2>
@@ -98,37 +99,32 @@ export function Story({ d, lang, t }: P) {
                 {t.readStory} <ArrowRight size={18} strokeWidth={STROKE} aria-hidden="true" />
               </Link>
             </p>
+            <div className="story__capdesk">
+              <PhotoCaption lang={lang} text={caption} beside />
+            </div>
           </div>
-          <div className="story__media reveal">
-            {photos.length ? (
-              photos.slice(0, 2).map((p, i) => (
-                <figure key={p.id} className="story__fig">
-                  <div className="frame reveal-img" style={{ aspectRatio: i === 0 ? "4 / 5" : "3 / 2" }}>
-                    <Image
-                      src={p.image.url}
-                      alt={tr(p.alt, lang)}
-                      width={p.image.width}
-                      height={p.image.height}
-                      sizes="(min-width: 1024px) 50vw, 100vw"
-                    />
-                  </div>
-                  {tr(p.caption, lang) ? <figcaption>{tr(p.caption, lang)}</figcaption> : null}
-                </figure>
-              ))
+          <figure className="story__fig">
+            {db ? (
+              <div className="slot reveal-img" style={{ aspectRatio: "4 / 5" }}>
+                <Image src={db.image.url} alt={tr(db.alt, lang)} width={db.image.width} height={db.image.height} sizes="(min-width: 1024px) 45vw, 100vw" />
+              </div>
             ) : (
               <PhotoSlot
-                photo={photosFor("story")[0]}
+                photo={wall}
                 ratio="4 / 5"
                 tone="river"
                 lang={lang}
-                alt={lang === "sq" ? "Mrika në një nga ekspeditat" : "Mrika on one of the expeditions"}
-                sizes="(min-width: 1024px) 50vw, 100vw"
+                alt={lang === "sq" ? "Pajisjet e ekspeditave" : "The expedition gear"}
+                label={lang === "sq" ? "Foto: pajisjet e ekspeditave" : "Photo: the expedition gear"}
+                sizes="(min-width: 1024px) 45vw, 100vw"
               />
             )}
-          </div>
+            <figcaption className="story__capmob">
+              <PhotoCaption lang={lang} text={caption} />
+            </figcaption>
+          </figure>
         </div>
         <Facts lang={lang} t={t} />
-        <Peaks d={d} lang={lang} t={t} />
       </div>
     </section>
   );
@@ -201,8 +197,22 @@ export function MenuPreview({ d, lang, t }: P) {
   const h = d.settings.home;
   if (!menuIsPublic(d))
     return (
-      <section className="section section--tight" id="menu" aria-label={t.navMenu}>
-        <div className="wrap reveal">
+      <section className="section" id="menu" aria-labelledby="menu-title">
+        <div className="wrap">
+          <div className="reveal">
+            <Label>{t.navMenu}</Label>
+            <h2 className="h2" id="menu-title">
+              {lang === "sq" ? "Nga kuzhina jonë" : "From our kitchen"}
+            </h2>
+            <p className="lead">
+              {lang === "sq"
+                ? "Mëngjes në tigan, krepa, pica, rizoto. Kafe e mëngjesit dhe koktej në mbrëmje."
+                : "Breakfast in the pan, crêpes, pizza, risotto. Coffee in the morning and a cocktail at night."}
+            </p>
+          </div>
+        </div>
+        <FoodStrip lang={lang} />
+        <div className="wrap reveal" style={{ marginTop: 32 }}>
           <MenuQuestions d={d} lang={lang} />
         </div>
       </section>
@@ -265,42 +275,95 @@ export function FindYourTableSection({ d, lang, t }: P) {
   );
 }
 
-const GALLERY_SETS: [string, string, string, "wood" | "navy" | "snow" | "river"][] = [
-  ["terrace", "Tarraca buzë lumit", "The river terrace", "river"],
-  ["interior", "Brenda, mes pajisjeve të ekspeditave", "Inside, among the expedition gear", "wood"],
-  ["food", "Kuzhina", "The kitchen", "snow"],
-  ["evenings", "Mbrëmjet", "Evenings", "navy"],
-];
-
-export function Place({ d, lang, t }: P) {
-  const h = d.settings.home;
+/** Spaces: each part of the venue as its own destination (admin: Faqja > Hapësirat). */
+export function Spaces({ d, lang }: P) {
+  const items = d.settings.spaces?.items ?? [];
+  if (!items.length) return null;
+  const pick = (slot: string) => photosFor(slot).find((p) => !p.file.includes("expedition")) ?? null;
   return (
-    <section className="section" id="place" aria-labelledby="place-title">
+    <section className="spaces" id="spaces" aria-labelledby="spaces-title">
+      <h2 className="sr-only" id="spaces-title">
+        {lang === "sq" ? "Hapësirat" : "The spaces"}
+      </h2>
+      {items.map((s, i) => (
+        <article key={s.slot} className={`space${i % 2 ? " space--flip" : ""}`} aria-labelledby={`space-${s.slot}`}>
+          <div className="space__bg" aria-hidden="true" />
+          <div className="space__media">
+            <PhotoSlot photo={pick(s.slot)} ratio="4 / 5" tone={i === 1 ? "river" : i === 2 ? "wood" : "navy"} lang={lang} alt={tr(s.name, lang)} label={tr(s.placeholder, lang)} sizes="(min-width: 1024px) 50vw, 100vw" />
+          </div>
+          <div className="space__text reveal">
+            <h3 className="space__name" id={`space-${s.slot}`}>
+              {tr(s.name, lang)}
+            </h3>
+            <p>{tr(s.text, lang)}</p>
+          </div>
+        </article>
+      ))}
+    </section>
+  );
+}
+
+/** Real dishes from the kitchen, shown while the full menu is still hidden. */
+const STRIP = ["food-breakfast-pan", "food-crepes", "food-pizza", "food-risotto", "food-coffee", "food-cocktail"];
+function FoodStrip({ lang }: { lang: Lang }) {
+  const photos = photosFor("food");
+  const list = STRIP.map((n) => photos.find((p) => p.file.startsWith(n))).filter((p): p is NonNullable<typeof p> => !!p);
+  if (!list.length) return null;
+  return (
+    <ul className="strip">
+      {list.map((p) => (
+        <li key={p.file}>
+          <PhotoSlot photo={p} ratio="4 / 5" lang={lang} alt="" decorative sizes="(min-width: 1024px) 30vw, 70vw" />
+          <p className="strip__cap">{p.alt[lang]}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Weekly rituals: real recurring offers from the admin (Ofertat). Hidden until at least one exists. */
+export function Rituals({ d, lang }: P) {
+  if (!d.rituals.length) return null;
+  return (
+    <section className="section" id="rituals" aria-labelledby="rituals-title">
       <div className="wrap">
-        <div className="head reveal">
-          <div>
-            <Label alt={formatMeters(5000, lang)}>{t.navGallery}</Label>
-            <h2 className="h2" id="place-title">
-              {tr(h.placeTitle, lang)}
-            </h2>
-            <p className="lead">{tr(h.placeIntro, lang)}</p>
-          </div>
-          <a href={d.settings.business.instagram} className="arrowlink" rel="noopener" target="_blank">
-            <AtSign size={18} strokeWidth={STROKE} aria-hidden="true" /> @sevensummits.lounge
-          </a>
+        <Label>{lang === "sq" ? "Çdo javë" : "Every week"}</Label>
+        <h2 className="h2" id="rituals-title">
+          {lang === "sq" ? "Ritualet e javës" : "Weekly rituals"}
+        </h2>
+        <ul className="rituals">
+          {d.rituals.map((r) => (
+            <li key={r.id} className="ritual reveal">
+              {tr(r.schedule, lang) ? <p className="ritual__when">{tr(r.schedule, lang)}</p> : null}
+              <h3 className="h3">{tr(r.title, lang)}</h3>
+              {tr(r.description, lang) ? <p className="muted">{tr(r.description, lang)}</p> : null}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/** One seasonal highlight the owners switch on in the admin (Ofertat). */
+export function Seasonal({ d, lang }: P) {
+  const s = d.settings.seasonal;
+  if (!s?.active || !filled(tr(s.title, lang))) return null;
+  return (
+    <section className="section section--dark on-dark seasonal" aria-labelledby="seasonal-title">
+      <div className="wrap seasonal__in">
+        <div className="reveal">
+          {tr(s.label, lang) ? <p className="tagline">{tr(s.label, lang)}</p> : null}
+          <h2 className="h2" id="seasonal-title">
+            {tr(s.title, lang)}
+          </h2>
+          {tr(s.text, lang) ? <p className="lead">{tr(s.text, lang)}</p> : null}
         </div>
-        {d.gallery.length ? (
-          <Gallery items={d.gallery} lang={lang} t={t} />
-        ) : (
-          <div className="sets reveal">
-            {GALLERY_SETS.map(([slot, sq, en, tone]) => (
-              <figure key={slot} className="set">
-                <PhotoSlot photo={photosFor(slot)[0]} ratio="4 / 5" tone={tone} lang={lang} alt={lang === "sq" ? sq : en} sizes="(min-width: 1024px) 25vw, 50vw" />
-                <figcaption>{lang === "sq" ? sq : en}</figcaption>
-              </figure>
-            ))}
+        {s.image ? (
+          <div className="slot reveal-img" style={{ aspectRatio: "4 / 5" }}>
+            <Image src={s.image.url} alt={tr(s.title, lang)} width={s.image.width} height={s.image.height} sizes="(min-width: 1024px) 40vw, 100vw" />
           </div>
-        )}
+        ) : null}
       </div>
     </section>
   );

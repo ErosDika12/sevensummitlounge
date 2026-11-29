@@ -3,18 +3,18 @@
    4/8 px grid, 1 px borders, 6 px radius. No gradients except the hero photo scrim. */
 
 :root {
-  --snow: #f5f2ec;
-  --snow-2: #ece7de;
-  --paper: #fbfaf7;
-  --navy: #0e2a47;
-  --navy-2: #163a5f;
-  --navy-ink: #0a1f35;
-  --accent: #b9502a; /* alpenglow, darkened from #D9653B so white text passes WCAG AA (4.9:1) */
-  --accent-hover: #a34522;
-  --accent-soft: #d9653b;
-  --stone-1: #e4ded4;
-  --stone-2: #b9b1a4;
-  --stone-3: #6b655c;
+  --snow: #f4eee3;
+  --snow-2: #e9e1d3;
+  --paper: #faf6ef;
+  --navy: #1e3b39;
+  --navy-2: #2f5a57;
+  --navy-ink: #152b29;
+  --accent: #9e5526; /* warm wood; white text passes WCAG AA */
+  --accent-hover: #87461d;
+  --accent-soft: #c0773f;
+  --stone-1: #d9d5cc;
+  --stone-2: #a9a59d;
+  --stone-3: #5e5b55;
   --ok: #2f6b4f;
   --err: #a3321f;
 
@@ -295,7 +295,7 @@ p { margin: 0; text-wrap: pretty; }
 .footer { background: var(--navy-ink); color: var(--stone-1); padding: 64px 0 32px; font-size: 0.9375rem; }
 .footer__grid { display: grid; gap: 40px; }
 @media (min-width: 640px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 1100px) { .footer__grid { grid-template-columns: 1.2fr 1.3fr 1fr 1fr; } }
+@media (min-width: 1100px) { .footer__grid { grid-template-columns: 1.2fr 1.3fr 1fr; } }
 .footer h2 { font-family: var(--font-text); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--stone-2); margin-bottom: 14px; }
 .footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .footer a { text-decoration: none; }
@@ -395,9 +395,9 @@ body { background-image: url("/grain.png"); background-size: 160px 160px; }
 @media (max-width: 640px) { .hero__coords { display: none; } }
 
 /* Big numbers from the climb (static, never counted up). */
-.facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 24px; margin-top: 72px; padding-top: 40px; border-top: 1px solid rgba(245,242,236,0.2); }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; margin-top: 72px; padding-top: 40px; border-top: 1px solid rgba(245,242,236,0.2); }
 @media (min-width: 900px) { .facts { grid-template-columns: 0.7fr 1fr 1.5fr 1.2fr; gap: 32px 40px; } }
-.fact__n { font-family: var(--font-display); font-size: clamp(2.5rem, 4.6vw, 4.25rem); white-space: nowrap; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; }
+.fact__n { font-family: var(--font-display); font-size: clamp(1.75rem, 7.4vw, 4.25rem); white-space: nowrap; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; }
 .fact__n small { font-size: 0.4em; letter-spacing: 0; margin-left: 4px; color: var(--stone-2); }
 .fact__l { margin-top: 10px; font-size: 0.875rem; color: var(--stone-2); max-width: 18em; }
 
@@ -495,3 +495,79 @@ body { background-image: url("/grain.png"); background-size: 160px 160px; }
   .actionbar a:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: -4px; }
   body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
 }
+
+/* ===== v4: river, stone, wood ===== */
+.hero--full { min-height: 100svh; }
+.hero--full .hero__scrim { background: linear-gradient(to top, rgba(21,43,41,0.86) 0%, rgba(21,43,41,0.4) 50%, rgba(21,43,41,0.1) 100%); z-index: 1; }
+.hero--full .hero__in { z-index: 2; padding-bottom: 72px; }
+.hero__title { max-width: 16ch; text-wrap: balance; }
+.hero__ph { position: absolute; top: calc(var(--header-h) + 24px); right: 16px; z-index: 2; }
+.hero .badge { font-weight: 500; }
+
+/* Photo labels (LART: / DJATHTAS:) */
+.pcap { margin: 12px 0 0; font-size: 0.8125rem; line-height: 1.5; color: var(--stone-3); max-width: 42ch; }
+.on-dark .pcap { color: var(--stone-2); }
+.pcap__dir { font-weight: 600; letter-spacing: 0.08em; color: inherit; margin-right: 2px; }
+.pcap--beside .pcap__dir--up { display: none; }
+.story__capdesk, .tl__capdesk { display: none; }
+@media (min-width: 1024px) {
+  .story__capdesk, .tl__capdesk { display: block; margin-top: 32px; }
+  .story__capmob, .tl__capmob { display: none; }
+}
+.slot__label { position: absolute; left: 12px; bottom: 12px; padding: 4px 8px; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--snow); background: rgba(21,43,41,0.55); border-radius: 2px; }
+.slot--snow .slot__label { color: var(--navy); background: rgba(244,238,227,0.8); }
+.story__fig { margin: 0; }
+.story__text { align-self: center; }
+
+/* Spaces */
+.spaces { background: var(--snow); }
+.space { position: relative; overflow: hidden; display: grid; gap: 24px; padding: 0 0 56px; }
+.space__bg { position: absolute; inset: auto 0 8px; display: flex; flex-direction: column; align-items: flex-start; pointer-events: none; user-select: none; font-family: var(--font-display); font-size: clamp(4rem, 16vw, 12rem); line-height: 0.85; color: var(--navy-2); opacity: 0.06; white-space: nowrap; }
+.space__media { position: relative; }
+.space__media .slot { border-radius: 0; }
+.space__text { position: relative; padding: 0 var(--gutter); max-width: 34rem; }
+.space__name { margin: 0 0 12px; font-family: var(--font-text); font-weight: 700; font-size: clamp(1.75rem, 6vw, 3rem); letter-spacing: 0.08em; line-height: 1.05; color: var(--navy); }
+.space__text p { margin: 0; font-size: 1.125rem; }
+@media (min-width: 900px) {
+  .space { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 64px; padding: 96px max(var(--gutter), calc((100vw - var(--max)) / 2)); }
+  .space--flip .space__media { order: 2; }
+  .space__media .slot { border-radius: 2px; }
+  .space__text { padding: 0; }
+}
+
+/* Food strip */
+.strip { list-style: none; margin: 32px 0 0; padding: 0 var(--gutter); display: grid; grid-auto-flow: column; grid-auto-columns: 72%; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.strip::-webkit-scrollbar { display: none; }
+.strip li { scroll-snap-align: start; }
+.strip__cap { margin: 10px 0 0; font-size: 0.875rem; color: var(--stone-3); }
+@media (min-width: 900px) { .strip { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); max-width: var(--max); margin-inline: auto; overflow: visible; } }
+
+/* Rituals, seasonal, events */
+.tagline { display: inline-block; margin: 0 0 12px; padding: 4px 8px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--snow); background: var(--navy-2); border-radius: 2px; }
+.on-dark .tagline { background: var(--accent); }
+.rituals { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 16px; }
+@media (min-width: 768px) { .rituals { grid-template-columns: repeat(2, 1fr); } }
+.ritual { padding: 24px; background: var(--paper); border: 1px solid var(--stone-1); border-radius: 4px; }
+.ritual__when { margin: 0 0 8px; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.04em; color: var(--accent); }
+.seasonal__in { display: grid; gap: 32px; align-items: center; }
+@media (min-width: 900px) { .seasonal__in { grid-template-columns: 1.2fr 1fr; } }
+.event__links { align-items: center; }
+
+/* Story timeline */
+.timeline { list-style: none; margin: 48px 0 0; padding: 0; display: grid; gap: 56px; }
+.tl { display: grid; gap: 16px; }
+.tl__no { margin: 0; font-family: var(--font-display); font-size: 2.5rem; line-height: 1; color: var(--stone-2); }
+.tl__peak { margin: 8px 0 4px; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.75rem, 4vw, 2.5rem); }
+.tl__meta { margin: 0; color: var(--stone-3); }
+.tl__fig { margin: 0; }
+@media (min-width: 1024px) {
+  .tl { grid-template-columns: 1fr 1.2fr; align-items: center; gap: 64px; }
+  .tl--flip .tl__fig { order: -1; }
+}
+.hero--full::after { display: none; }
+.space__bg::before { content: "Seven Summits\A Seven Summits\A Seven Summits"; white-space: pre; }
+/* v4: photos carry the mood; the contour overlay stays only behind the reservation section */
+.section--dark::before { display: none; }
+#reserve.section--dark::before { display: block; }
+/* Below-the-fold sections skip layout and paint until they approach the viewport (faster first render). */
+.spaces .space, #menu, #rituals, .seasonal, #evenings, #reserve, .footer, .timeline .tl, .chapters { content-visibility: auto; contain-intrinsic-block-size: auto 800px; }

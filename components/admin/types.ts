@@ -11,6 +11,7 @@ import type {
   Review,
   Settings,
   StoryPhoto,
+  Ritual,
 } from "@/lib/types";
 
 export type AdminData = {
@@ -27,6 +28,7 @@ export type AdminData = {
   reviews: Review[];
   ratings: Rating[];
   reservations: Reservation[];
+  rituals: Ritual[];
 };
 
 export type SectionProps = {

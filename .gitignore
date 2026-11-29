@@ -47,3 +47,13 @@ next-env.d.ts
 
 .vercel
 .env*
+
+# Original photos and clips stay local; only web versions (public/media/web) are committed
+/assets/photos/raw/*
+!/assets/photos/raw/.gitkeep
+/assets/video/*
+!/assets/video/.gitkeep
+/public/media/originals/
+# Never commit credentials
+ADMIN_CREDENTIALS*
+*credentials*.txt

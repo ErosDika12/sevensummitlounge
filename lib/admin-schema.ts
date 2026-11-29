@@ -1,5 +1,5 @@
 import "server-only";
-import { ALLERGENS, ITEM_TAGS, MEAL_TIMES } from "./types";
+import { ALLERGENS, EVENT_KINDS, ITEM_TAGS, MEAL_TIMES } from "./types";
 
 /**
  * Whitelist of every table and column the admin may write. Generic CRUD
@@ -18,6 +18,7 @@ type Kind =
   | "imagenull"
   | "tags"
   | "allergens"
+  | "eventkind"
   | "meals"
   | "date"
   | "localts"
@@ -75,9 +76,16 @@ export const TABLES: Record<string, TableDef> = {
     insertable: true,
   },
   events: {
-    columns: { starts_at: "localts", title: "bireq", description: "bi", poster: "imagenull", alt: "bi" },
+    columns: { starts_at: "localts", title: "bireq", description: "bi", poster: "imagenull", alt: "bi", kind: "eventkind" },
     required: ["starts_at", "title"],
     sortable: false,
+    trash: true,
+    insertable: true,
+  },
+  rituals: {
+    columns: { title: "bireq", schedule: "bi", description: "bi", visible: "bool", sort: "int" },
+    required: ["title"],
+    sortable: true,
     trash: true,
     insertable: true,
   },
@@ -177,6 +185,9 @@ export function castValue(column: string, kind: Kind, v: unknown, n: number): [s
     case "tags":
       if (!Array.isArray(v) || !v.every((t) => (ITEM_TAGS as readonly string[]).includes(t))) fail("unknown tag");
       return [`$${n}::text[]`, v];
+    case "eventkind":
+      if (typeof v !== "string" || !(EVENT_KINDS as readonly string[]).includes(v)) fail("unknown event type");
+      return [`$${n}`, v];
     case "allergens":
       if (!Array.isArray(v) || !v.every((t) => (ALLERGENS as readonly string[]).includes(t))) fail("unknown allergen");
       return [`$${n}::text[]`, v];

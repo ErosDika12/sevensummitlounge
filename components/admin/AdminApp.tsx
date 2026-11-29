@@ -24,6 +24,8 @@ import {
   KeyRound,
   Rocket,
   Eye,
+  Tag,
+  LayoutTemplate,
 } from "lucide-react";
 import { LogoMark } from "@/components/Logo";
 import { S, ToastHost, api, useToast } from "./kit";
@@ -37,7 +39,9 @@ import {
   HoursSection,
   LegalSection,
   MenuSection,
+  OffersSection,
   OverviewSection,
+  PageSection,
   RatingsSection,
   ReservationsSection,
   ReviewsSection,
@@ -47,23 +51,26 @@ import {
 } from "./sections";
 import type { AdminData } from "./types";
 
+/** "main" items are the five always-visible tabs; "more" items sit under the smaller "Më shumë" group. */
 export const SECTIONS = [
-  { id: "overview", label: "Përmbledhja", icon: LayoutDashboard, group: "" },
-  { id: "reservations", label: "Rezervimet", icon: Inbox, group: "" },
-  { id: "menu", label: "Menyja", icon: UtensilsCrossed, group: "Përmbajtja" },
-  { id: "home", label: "Faqja kryesore", icon: Home, group: "Përmbajtja" },
-  { id: "hero", label: "Foto ose video kryesore", icon: Film, group: "Përmbajtja" },
-  { id: "story", label: "Historia", icon: Mountain, group: "Përmbajtja" },
-  { id: "gallery", label: "Galeria", icon: ImageIcon, group: "Përmbajtja" },
-  { id: "events", label: "Mbrëmjet", icon: CalendarClock, group: "Përmbajtja" },
-  { id: "reviews", label: "Vlerësimet", icon: Quote, group: "Përmbajtja" },
-  { id: "ratings", label: "Notat", icon: Star, group: "Përmbajtja" },
-  { id: "business", label: "Kontakti dhe adresa", icon: Store, group: "Biznesi" },
-  { id: "hours", label: "Orari dhe pushimet", icon: Clock, group: "Biznesi" },
-  { id: "seo", label: "SEO", icon: Search, group: "Cilësimet" },
-  { id: "legal", label: "Privatësia dhe kushtet", icon: FileText, group: "Cilësimet" },
-  { id: "ui", label: "Tekstet e butonave", icon: Languages, group: "Cilësimet" },
-  { id: "account", label: "Llogaria", icon: KeyRound, group: "Cilësimet" },
+  { id: "reservations", label: "Rezervimet", icon: Inbox, group: "main" },
+  { id: "menu", label: "Menyja", icon: UtensilsCrossed, group: "main" },
+  { id: "offers", label: "Ofertat", icon: Tag, group: "main" },
+  { id: "events", label: "Ngjarjet", icon: CalendarClock, group: "main" },
+  { id: "page", label: "Faqja", icon: LayoutTemplate, group: "main" },
+  { id: "overview", label: "Përmbledhja", icon: LayoutDashboard, group: "more" },
+  { id: "home", label: "Faqja kryesore", icon: Home, group: "more" },
+  { id: "hero", label: "Foto ose video kryesore", icon: Film, group: "more" },
+  { id: "story", label: "Historia", icon: Mountain, group: "more" },
+  { id: "gallery", label: "Galeria", icon: ImageIcon, group: "more" },
+  { id: "business", label: "Kontakti dhe adresa", icon: Store, group: "more" },
+  { id: "hours", label: "Orari dhe pushimet", icon: Clock, group: "more" },
+  { id: "reviews", label: "Vlerësimet", icon: Quote, group: "more" },
+  { id: "ratings", label: "Notat", icon: Star, group: "more" },
+  { id: "seo", label: "SEO", icon: Search, group: "more" },
+  { id: "legal", label: "Privatësia dhe kushtet", icon: FileText, group: "more" },
+  { id: "ui", label: "Tekstet e butonave", icon: Languages, group: "more" },
+  { id: "account", label: "Llogaria", icon: KeyRound, group: "more" },
 ] as const;
 
 export function AdminApp({ initialSection }: { initialSection: string }) {
@@ -137,6 +144,17 @@ function Shell({ initialSection }: { initialSection: string }) {
   const current = SECTIONS.find((s) => s.id === section)!;
   const newCount = data?.reservations.filter((r) => r.status === "new").length ?? 0;
 
+  const navButton = (s: (typeof SECTIONS)[number], className: string) => {
+    const Icon = s.icon;
+    return (
+      <button key={s.id} type="button" className={className} aria-current={section === s.id ? "page" : undefined} onClick={() => go(s.id)}>
+        <Icon size={16} strokeWidth={S} aria-hidden="true" />
+        {s.label}
+        {s.id === "reservations" && newCount ? <span className="a-nav__count">{newCount}</span> : null}
+      </button>
+    );
+  };
+
   return (
     <div className="a-shell">
       <aside className="a-side" data-open={navOpen} aria-label="Seksionet">
@@ -144,20 +162,9 @@ function Shell({ initialSection }: { initialSection: string }) {
           <LogoMark />
           <span>Seven Summits</span>
         </div>
-        {SECTIONS.map((s, i) => {
-          const header = s.group && s.group !== SECTIONS[i - 1]?.group ? <div className="a-group">{s.group}</div> : null;
-          const Icon = s.icon;
-          return (
-            <div key={s.id}>
-              {header}
-              <button type="button" className="a-nav" aria-current={section === s.id ? "page" : undefined} onClick={() => go(s.id)}>
-                <Icon size={16} strokeWidth={S} aria-hidden="true" />
-                {s.label}
-                {s.id === "reservations" && newCount ? <span className="a-nav__count">{newCount}</span> : null}
-              </button>
-            </div>
-          );
-        })}
+        {SECTIONS.filter((s) => s.group === "main").map((s) => navButton(s, "a-nav a-nav--main"))}
+        <div className="a-group">Më shumë</div>
+        {SECTIONS.filter((s) => s.group === "more").map((s) => navButton(s, "a-nav a-nav--more"))}
         <div style={{ marginTop: "auto", paddingTop: 16, display: "grid", gap: 2 }}>
           <a className="a-nav" href="/" target="_blank" rel="noopener">
             <Globe size={16} strokeWidth={S} aria-hidden="true" /> Hap faqen <ExternalLink size={12} strokeWidth={S} aria-hidden="true" />
@@ -225,6 +232,10 @@ function SectionView(props: { id: string; data: AdminData; setData: (d: AdminDat
       return <GallerySection {...props} />;
     case "events":
       return <EventsSection {...props} />;
+    case "offers":
+      return <OffersSection {...props} />;
+    case "page":
+      return <PageSection {...props} />;
     case "reviews":
       return <ReviewsSection {...props} />;
     case "ratings":

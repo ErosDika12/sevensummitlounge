@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Inter, Young_Serif } from "next/font/google";
 import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 import { Analytics } from "@vercel/analytics/next";
@@ -12,9 +12,9 @@ import { isLang } from "@/lib/i18n";
 import { restaurantJsonLd } from "@/lib/seo";
 import { loadSite, uiFor } from "@/lib/site";
 
-// The "latin" subset covers every Albanian letter (ë, ç are in Latin-1), so latin-ext is not needed.
+// Young Serif: one weight, warm and a little old-fashioned, like a painted sign. "latin" covers ë and ç.
 // "optional": the headline paints at once (good LCP); the font is cached for every later page view.
-const fraunces = Fraunces({ subsets: ["latin"], weight: "400", variable: "--font-fraunces", display: "optional" });
+const display = Young_Serif({ subsets: ["latin"], weight: "400", variable: "--font-fraunces", display: "optional" });
 // Body text font is not on the critical path for the headline, so it is not preloaded.
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap", preload: false });
 
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   manifest: "/site.webmanifest",
 };
 
-export const viewport: Viewport = { themeColor: "#0E2A47", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#1E3B39", width: "device-width", initialScale: 1 };
 export const dynamicParams = false;
 export function generateStaticParams() {
   return [{ lang: "sq" }, { lang: "en" }];
@@ -44,7 +44,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
   const jsonLd = JSON.stringify(restaurantJsonLd(settings, hours, lang)).replace(/</g, "\\u003c");
 
   return (
-    <html lang={lang} className={`${fraunces.variable} ${inter.variable}`} suppressHydrationWarning>
+    <html lang={lang} className={`${display.variable} ${inter.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />

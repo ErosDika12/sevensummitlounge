@@ -2,11 +2,11 @@
  * Turn real photos and clips into web versions. Run: npm run media
  *
  * 1. Drop files in assets/photos/raw (jpg, jpeg, png, heic, webp) and assets/video (mp4, mov).
- * 2. Name each file after the slot it belongs to: hero-*, terrace-*, interior-*, food-*,
- *    drinks-*, evenings-*, story-*, team-*  (e.g. terrace-sunset.jpg, food-risotto.jpg).
+ * 2. Name each file after the slot it belongs to: hero-*, terrace-*, riverside-*, interior-*, food-*,
+ *    summit-*, event-*, story-*, team-*  (e.g. terrace-sunset.jpg, food-risotto.jpg).
  * 3. Optional alt text: assets/photos/captions.json  { "terrace-sunset.jpg": { "sq": "...", "en": "..." } }
  *
- * Originals are copied untouched to public/media/originals/. Web versions are only
+ * Originals stay in assets/ (gitignored, never published). Web versions are only
  * resized down, lightly normalised and sharpened: never upscaled, never altered in content.
  * Writes lib/media-manifest.json, which the site reads at build time.
  */
@@ -18,13 +18,13 @@ import sharp from "sharp";
 const ROOT = path.resolve(import.meta.dirname, "..");
 const RAW = path.join(ROOT, "assets/photos/raw");
 const VID = path.join(ROOT, "assets/video");
-const ORIG = path.join(ROOT, "public/media/originals");
+
 const WEB = path.join(ROOT, "public/media/web");
 const MANIFEST = path.join(ROOT, "lib/media-manifest.json");
-const SLOTS = ["hero", "terrace", "interior", "food", "drinks", "evenings", "story", "team"];
+const SLOTS = ["hero", "terrace", "riverside", "interior", "food", "summit", "event", "story", "team"];
 const WIDTHS = [640, 1280, 2000];
 
-for (const d of [ORIG, WEB]) fs.mkdirSync(d, { recursive: true });
+for (const d of [WEB]) fs.mkdirSync(d, { recursive: true });
 const list = (dir, re) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => re.test(f)).sort() : []);
 const slotOf = (f) => SLOTS.find((s) => f.toLowerCase().startsWith(s)) ?? null;
 const slug = (f) => path.parse(f).name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -42,7 +42,6 @@ for (const f of list(RAW, /\.(jpe?g|png|webp|heic|heif|tiff?)$/i)) {
     continue;
   }
   const src = path.join(RAW, f);
-  fs.copyFileSync(src, path.join(ORIG, f));
   const base = sharp(src).rotate(); // apply EXIF orientation
   const meta = await base.metadata();
   const upright = (meta.orientation ?? 1) >= 5;
@@ -74,7 +73,6 @@ const ffmpeg = (await import("ffmpeg-static")).default;
 for (const f of list(VID, /\.(mp4|mov|m4v|webm)$/i)) {
   const src = path.join(VID, f);
   const name = slug(f);
-  fs.copyFileSync(src, path.join(ORIG, f));
   const out = (ext) => path.join(WEB, `${name}.${ext}`);
   // Muted, 1280 wide, max 8 s, small enough for a hero loop (target under 3 MB).
   execFileSync(ffmpeg, ["-y", "-i", src, "-t", "8", "-an", "-vf", "scale=1280:-2", "-c:v", "libx264", "-crf", "28", "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out("mp4")], { stdio: "ignore" });

@@ -53,7 +53,7 @@ export const UI_DEFAULTS = {
   formTime: { sq: "Ora", en: "Time" },
   formGuests: { sq: "Numri i personave", en: "Guests" },
   formNote: { sq: "Shënim (opsional)", en: "Note (optional)" },
-  formNoteHint: { sq: "Alergji, karrige për fëmijë, tavolinë në tarracë.", en: "Allergies, a high chair, a table on the terrace." },
+  formNoteHint: { sq: "Alergji, karrige për fëmijë, tavolinë në taracë.", en: "Allergies, a high chair, a table on the terrace." },
   formSend: { sq: "Dërgo kërkesën", en: "Send request" },
   formSending: { sq: "Duke dërguar", en: "Sending" },
   formPrivacy: { sq: "Të dhënat i përdorim vetëm për këtë rezervim.", en: "We use these details only for this reservation." },

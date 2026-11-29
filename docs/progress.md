@@ -1,29 +1,36 @@
-# Progress: v3 redesign
+# Progress: v4 redesign (Dishoom / Rechabite patterns), branch v3-redesign
 
-Brief: user's 5-phase Omega brief (29 Nov 2026). Plan approved with 4 changes. Branch `v3-redesign`, preview only.
+Status: PLAN, waiting for OK. Previous v3 work is merged and live (see git log).
 
-## Done when (status)
-1. docs/research.md with sources: DONE
-2. Owner media in public/media/originals + docs/media.md: BLOCKED (Instagram/Google need login). Pipeline ready: `npm run media`.
-3. docs/shotlist.md: DONE
-4. Audit + plan: DONE (docs/plan-v3.md), approved.
-5. User OK: DONE
-6. Branch + preview, no production deploy: DONE (preview uses PREVIEW_DB=pglite, production data untouched, verified)
-7. Lighthouse mobile 90+: preview / 95, /menu 98, /story 96, /privacy 95, /en/terms 95, /en 82-96 across 4 runs (TBT variance). A11y 100, Best practices 100 everywhere. SEO 58 on previews = Vercel noindex header (100 on production).
-8. Facts match docs/research.md: unconfirmed ones in lib/facts.ts and MISSING_CONTENT.md launch checklist.
-9. Reviews only as official links: DONE
-10. docs/owner-questions.md (Albanian): DONE
+## Done when
+1. Home in this order, each section hidden when it has no real content: Hero, Story, Spaces, Menu (or phone line), Rituals, Seasonal, Events, Reserve/contact, Footer.
+2. Hero: muted loop + photo fallback (solid placeholder labelled until files land), one Albanian line, "Shiko menynë" + "Na telefono", live "Hapur tani, mbyll në 23:30" from lib/facts.ts.
+3. /story: 7-summit timeline (peak, height, date from docs/research.md), one photo slot per summit (summit-*), Dishoom-style captions (LART:, DJATHTAS:).
+4. Spaces: glass terrace, riverside, interior (the three confirmed in research), big photo, uppercase name, 1-2 lines, faint repeated venue name behind.
+5. Menu switcher by admin category, big photos, prices, allergen tags on every dish; same hidden rules.
+6. Rituals + Seasonal: new admin "Ofertat" screen; blocks hidden when empty. Nothing invented.
+7. Events: type tag, date, time, Rezervo + Add to calendar, upcoming only.
+8. Footer: address, hours, phone, map, Instagram, privacy/terms.
+9. Admin: max 5 main items, phone friendly, Albanian.
+10. 375/768/1440 no overflow, 0 console errors, Lighthouse mobile 90+ (3 runs each), no em dashes, no pill buttons.
+11. Preview link + mobile screenshot of every section. No production deploy.
 
-## Built (commit ad878ae)
-- lib/facts.ts: street nr. 9, closing 23:30, WhatsApp flag (off).
-- Migration 003 (db/v3.ts): allergens column; 19 researched dishes hidden with [CHECK] and draft allergens; categories hidden; climb order and years; reviews hidden; TripAdvisor URL; street, closing, hero line.
-- Menu gate: menu shows only when a visible category has visible items; otherwise a phone line. Allergens on public items; allergen checkboxes in admin.
-- Reviews section: links to Google and TripAdvisor only.
-- Mobile action bar: Call + Directions (WhatsApp behind flag). Directions button and location note in contact block.
-- Photo slots (solid colour, blur preview once photos exist), captioned gallery sets, hero/story read processed photos; scripts/media.mjs.
-- Events: add to calendar (.ics, UTC) and book for this night (?date= prefill).
-- JSON-LD sameAs adds TripAdvisor. Peak profile caption names the climb order.
+## Tasks
+| # | Task | Status |
+|---|---|---|
+| 1 | Fonts, palette, tokens, buttons | pending |
+| 2 | Hero (video/photo/placeholder, live status) | pending |
+| 3 | Story teaser + /story timeline with captions | pending |
+| 4 | Spaces section (settings-driven, editable) | pending |
+| 5 | Menu switcher redesign | pending |
+| 6 | Migration 004: rituals table, seasonal setting, event type tag, spaces setting | pending |
+| 7 | Admin: 5 main items + Ofertat screen + event tag + spaces editor | pending |
+| 8 | Footer cleanup | pending |
+| 9 | media.mjs: add summit- and event- slots; run when files land | pending |
+| 10 | Test, Lighthouse, screenshots, preview | pending |
 
-## Verified
-- tsc, eslint clean; build passes; API e2e 40/40 locally.
-- Preview: all pages 200, reservation write works, production still shows old data.
+## v4 status (2026-11-29)
+- Branch v4-redesign pushed, preview only. Not merged (merge runs migration 004 on production: ask first).
+- Checks: 27 page/width combos clean (local + preview), e2e 40/40, v4 admin API tests pass, a11y 100.
+- Lighthouse mobile home on preview: 90/92/90, /en 87/93/91 (borderline, LCP ~3 s from upscaled hero photo).
+- Empty slots: riverside photo, summit photos (7), hero video.

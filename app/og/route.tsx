@@ -18,11 +18,11 @@ export async function GET(req: Request) {
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#0E2A47", color: "#F5F2EC", padding: 72 }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#1E3B39", color: "#F4EEE3", padding: 72 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <svg width="72" height="72" viewBox="0 0 64 64">
-            <circle cx="32" cy="32" r="31" fill="#0E2A47" stroke="#F5F2EC" strokeWidth="1" />
-            <path d="M10 40 L19 30 L23 34 L30 24 L35 30 L40 21 L46 31 L50 27 L55 36" fill="none" stroke="#F5F2EC" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            <circle cx="32" cy="32" r="31" fill="#1E3B39" stroke="#F4EEE3" strokeWidth="1" />
+            <path d="M10 40 L19 30 L23 34 L30 24 L35 30 L40 21 L46 31 L50 27 L55 36" fill="none" stroke="#F4EEE3" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           <div style={{ fontSize: 30, letterSpacing: 1 }}>seven summits lounge</div>
         </div>

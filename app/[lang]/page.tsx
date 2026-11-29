@@ -1,16 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import {
-  AltitudeIndicator,
-  Evenings,
-  FindYourTableSection,
-  Hero,
-  MenuPreview,
-  Place,
-  Reserve,
-  Reviews,
-  Story,
-} from "@/components/Sections";
+import { Evenings, FindYourTableSection, Hero, MenuPreview, Reserve, Rituals, Seasonal, Spaces, Story } from "@/components/Sections";
 import { isLang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { loadSite, uiFor } from "@/lib/site";
@@ -21,7 +11,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
   return pageMetadata((await loadSite()).settings, "home", lang);
 }
 
-/** "The Ascent": one climb from base camp (hero) to the summit (reservation). */
+/** Home: the river, the climb, the spaces, the kitchen, then the week, the season, the nights and a table. */
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
@@ -30,14 +20,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const p = { d, lang, t };
   return (
     <>
-      <AltitudeIndicator label={t.altitude} lang={lang} />
       <Hero {...p} />
       <Story {...p} />
+      <Spaces {...p} />
       <MenuPreview {...p} />
       <FindYourTableSection {...p} />
-      <Place {...p} />
+      <Rituals {...p} />
+      <Seasonal {...p} />
       <Evenings {...p} />
-      <Reviews {...p} />
       <Reserve {...p} />
     </>
   );
