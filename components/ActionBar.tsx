@@ -1,6 +1,7 @@
-import { MessageCircle, Navigation, Phone } from "lucide-react";
+import { CalendarCheck, MessageCircle, Navigation, Phone } from "lucide-react";
 import { STROKE } from "./Icon";
 import { FACTS } from "@/lib/facts";
+import { href } from "@/lib/i18n";
 import { filled, type Business, type Lang } from "@/lib/types";
 import type { T } from "@/lib/site";
 
@@ -15,7 +16,7 @@ export const whatsappUrl = (b: Business, lang: Lang) =>
     lang === "sq" ? "Përshëndetje, dua të rezervoj një tavolinë." : "Hello, I would like to book a table."
   )}`;
 
-/** Fixed bar at the bottom of the screen on phones: call, (WhatsApp once confirmed), directions. */
+/** Fixed bar at the bottom of the screen on phones: call, (WhatsApp once confirmed), directions, reserve. */
 export function ActionBar({ b, lang, t }: { b: Business; lang: Lang; t: T }) {
   return (
     <nav className="actionbar" aria-label={lang === "sq" ? "Kontakt i shpejtë" : "Quick contact"}>
@@ -32,6 +33,10 @@ export function ActionBar({ b, lang, t }: { b: Business; lang: Lang; t: T }) {
       <a href={directionsUrl(b)} rel="noopener" target="_blank">
         <Navigation size={20} strokeWidth={STROKE} aria-hidden="true" />
         {lang === "sq" ? "Udhëzime" : "Directions"}
+      </a>
+      <a href={`${href(lang, "/")}#reserve`} className="actionbar__cta">
+        <CalendarCheck size={20} strokeWidth={STROKE} aria-hidden="true" />
+        {lang === "sq" ? "Rezervo" : "Reserve"}
       </a>
     </nav>
   );

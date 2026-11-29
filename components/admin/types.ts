@@ -12,6 +12,7 @@ import type {
   Settings,
   StoryPhoto,
   Ritual,
+  TeamMember,
 } from "@/lib/types";
 
 export type AdminData = {
@@ -29,6 +30,7 @@ export type AdminData = {
   ratings: Rating[];
   reservations: Reservation[];
   rituals: Ritual[];
+  team: TeamMember[];
 };
 
 export type SectionProps = {

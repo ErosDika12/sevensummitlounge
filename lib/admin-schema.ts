@@ -89,6 +89,13 @@ export const TABLES: Record<string, TableDef> = {
     trash: true,
     insertable: true,
   },
+  team: {
+    columns: { name: "text", role: "bi", bio: "bi", photo: "imagenull", visible: "bool", sort: "int" },
+    required: ["name"],
+    sortable: true,
+    trash: true,
+    insertable: true,
+  },
   reviews: {
     columns: {
       reviewer_name: "text",

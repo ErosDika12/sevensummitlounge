@@ -13,6 +13,7 @@ import type {
   Settings,
   StoryPhoto,
   Ritual,
+  TeamMember,
 } from "./types";
 
 export async function getSettings(): Promise<Settings> {
@@ -63,6 +64,10 @@ export async function getRituals(all = false): Promise<Ritual[]> {
   return query<Ritual>(`SELECT * FROM rituals ${all ? "" : "WHERE visible"} ORDER BY sort, id`);
 }
 
+export async function getTeam(all = false): Promise<TeamMember[]> {
+  return query<TeamMember>(`SELECT * FROM team ${all ? "" : "WHERE visible"} ORDER BY sort, id`);
+}
+
 export async function getReviews(all = false): Promise<Review[]> {
   return query<Review>(`SELECT * FROM reviews ${all ? "" : "WHERE visible"} ORDER BY sort, id`);
 }
@@ -76,7 +81,7 @@ export async function getRatings(all = false): Promise<Rating[]> {
 
 /** Everything the public site needs, in one round of parallel queries. */
 export async function getSiteData() {
-  const [settings, hours, closures, categories, items, gallery, peaks, storyPhotos, events, reviews, ratings, rituals] =
+  const [settings, hours, closures, categories, items, gallery, peaks, storyPhotos, events, reviews, ratings, rituals, team] =
     await Promise.all([
       getSettings(),
       getHours(),
@@ -90,6 +95,7 @@ export async function getSiteData() {
       getReviews(),
       getRatings(),
       getRituals(),
+      getTeam(),
     ]);
   const visibleCats = new Set(categories.map((c) => c.id));
   return {
@@ -105,6 +111,7 @@ export async function getSiteData() {
     reviews,
     ratings,
     rituals,
+    team,
   };
 }
 export type SiteData = Awaited<ReturnType<typeof getSiteData>>;

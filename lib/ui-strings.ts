@@ -85,6 +85,7 @@ export const UI_DEFAULTS = {
   tag_no_pork: { sq: "Pa mish derri", en: "No pork" },
   tag_spicy: { sq: "Pikante", en: "Spicy" },
   tag_breakfast: { sq: "Mëngjes gjithë ditën", en: "Breakfast all day" },
+  tag_gluten_free: { sq: "Pa gluten", en: "Gluten free" },
   tag_signature: { sq: "E veçantë", en: "Signature" },
   soldOut: { sq: "Ka mbaruar", en: "Sold out" },
   noResults: { sq: "Asgjë nuk u gjet.", en: "Nothing found." },

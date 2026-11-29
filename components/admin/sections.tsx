@@ -47,6 +47,7 @@ import {
   type Seasonal,
   type Settings,
   type Space,
+  type TeamMember,
 } from "@/lib/types";
 
 const EMPTY: Bi = { sq: "", en: "" };
@@ -444,6 +445,7 @@ const TAG_LABEL: Record<ItemTag, string> = {
   vegan: "Vegane",
   spicy: "Pikante",
   no_pork: "Pa mish derri",
+  gluten_free: "Pa gluten",
   signature: "E veçantë",
   breakfast: "Mëngjes",
   light: "E lehtë",
@@ -1334,6 +1336,94 @@ function SpacesEditor({ data, setData }: Pick<SectionProps, "data" | "setData">)
         </div>
       ))}
     </div>
+  );
+}
+
+/* ---------- Team ---------- */
+
+export function TeamSection({ data, setData, reload }: SectionProps) {
+  const remove = useRemove("team", reload);
+  return (
+    <>
+      <Head title="Ekipi" sub="Njerëzit që e bëjnë lokalin: foto, emri, roli dhe një përshkrim i shkurtër." />
+      <p className="a-help">Shfaqet në faqe vetëm kur ka foto dhe është i dukshëm.</p>
+      <TeamAdder reload={reload} />
+      <SortableList
+        items={data.team}
+        onReorder={(ids) => reorder("team", ids, reload)}
+        render={(m, handle) => (
+          <TeamRow key={m.id} m={m} handle={handle} onLocal={(p) => setData({ ...data, team: patchList(data.team, m.id, p) })} onDelete={() => remove(m.id, m.name)} />
+        )}
+      />
+    </>
+  );
+}
+
+function TeamAdder({ reload }: Pick<SectionProps, "reload">) {
+  const [name, setName] = useState("");
+  const toast = useToast();
+  return (
+    <div className="a-block a-fields">
+      <h2>Shto anëtar</h2>
+      <TextInput label="Emri" value={name} onChange={setName} />
+      <div>
+        <button
+          type="button"
+          className="a-btn a-btn--primary"
+          disabled={!name.trim()}
+          onClick={async () => {
+            try {
+              await api("POST", "/api/admin/c/team", { name: name.trim() });
+              setName("");
+              await reload();
+            } catch (e) {
+              toast({ text: e instanceof Error ? e.message : "Nuk u shtua." });
+            }
+          }}
+        >
+          <Plus size={16} strokeWidth={S} aria-hidden="true" /> Shto
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function TeamRow({ m, handle, onLocal, onDelete }: { m: TeamMember; handle: React.ReactNode; onLocal: (p: Partial<TeamMember>) => void; onDelete: () => void }) {
+  const [open, setOpen] = useState(false);
+  const { save, state, error } = useRowSave("team", m.id);
+  const set = (p: Partial<TeamMember>, now = false) => {
+    onLocal(p);
+    save(p as Record<string, unknown>, now);
+  };
+  return (
+    <Expand
+      handle={handle}
+      open={open}
+      onToggle={() => setOpen(!open)}
+      thumb={m.photo?.url}
+      hidden={!m.visible}
+      title={m.name || "Pa emër"}
+      meta={[m.role.sq, !m.photo ? "pa foto" : "", !m.visible ? "e fshehur" : ""].filter(Boolean).join(" · ")}
+      right={
+        <button type="button" className="a-btn a-btn--ghost a-btn--icon" aria-label={m.visible ? "Fshihe" : "Shfaqe"} onClick={() => set({ visible: !m.visible }, true)}>
+          {m.visible ? <Eye size={16} strokeWidth={S} aria-hidden="true" /> : <EyeOff size={16} strokeWidth={S} aria-hidden="true" />}
+        </button>
+      }
+    >
+      <div className="a-fields">
+        <TextInput label="Emri" value={m.name} onChange={(name) => set({ name })} />
+        <BiInput label="Roli" value={m.role} onChange={(role) => set({ role })} />
+        <BiInput label="Përshkrimi (2 rreshta)" value={m.bio} onChange={(bio) => set({ bio })} multiline hint="Shkruani shkurt. Në faqe shfaqen vetëm dy rreshta." />
+        <ImageInput label="Portreti" value={m.photo} onChange={(photo) => set({ photo }, true)} />
+        <Toggle label="I dukshëm" checked={m.visible} onChange={(visible) => set({ visible }, true)} />
+        <div className="a-actions" style={{ justifyContent: "space-between" }}>
+          <button type="button" className="a-btn a-btn--danger" onClick={onDelete}>
+            <Trash2 size={16} strokeWidth={S} aria-hidden="true" /> Fshi
+          </button>
+          <SaveBadge state={state} error={error} />
+        </div>
+      </div>
+    </Expand>
   );
 }
 

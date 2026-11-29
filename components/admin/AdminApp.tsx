@@ -26,6 +26,7 @@ import {
   Eye,
   Tag,
   LayoutTemplate,
+  Users,
 } from "lucide-react";
 import { LogoMark } from "@/components/Logo";
 import { S, ToastHost, api, useToast } from "./kit";
@@ -47,6 +48,7 @@ import {
   ReviewsSection,
   SeoSection,
   StorySection,
+  TeamSection,
   UiSection,
 } from "./sections";
 import type { AdminData } from "./types";
@@ -63,6 +65,7 @@ export const SECTIONS = [
   { id: "hero", label: "Foto ose video kryesore", icon: Film, group: "more" },
   { id: "story", label: "Historia", icon: Mountain, group: "more" },
   { id: "gallery", label: "Galeria", icon: ImageIcon, group: "more" },
+  { id: "team", label: "Ekipi", icon: Users, group: "more" },
   { id: "business", label: "Kontakti dhe adresa", icon: Store, group: "more" },
   { id: "hours", label: "Orari dhe pushimet", icon: Clock, group: "more" },
   { id: "reviews", label: "Vlerësimet", icon: Quote, group: "more" },
@@ -230,6 +233,8 @@ function SectionView(props: { id: string; data: AdminData; setData: (d: AdminDat
       return <StorySection {...props} />;
     case "gallery":
       return <GallerySection {...props} />;
+    case "team":
+      return <TeamSection {...props} />;
     case "events":
       return <EventsSection {...props} />;
     case "offers":
