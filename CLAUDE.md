@@ -1,0 +1,12 @@
+@AGENTS.md
+
+# Seven Summits Lounge: notes for next time
+
+- Start with docs/progress.md, docs/decisions.md, docs/issues.md, docs/research.md.
+- Preview and Production share one Neon DATABASE_URL. Preview deployments set PREVIEW_DB=pglite (throwaway embedded DB) so migrations on a branch never touch production data. Never remove that env var. Merging to main runs new migrations on production: ask first.
+- Unconfirmed facts live in lib/facts.ts; the owner checklist is MISSING_CONTENT.md; questions to send are docs/owner-questions.md.
+- Reviews: never retype review text. Only links to the official pages.
+- Photos: drop in assets/photos/raw named by slot (hero-, terrace-, interior-, food-, drinks-, evenings-, story-, team-), clips in assets/video, then `npm run media`. No upscaling, no generated images.
+- Instagram and Google Maps need a login; use Claude in Chrome (user's session) or ask the user for files.
+- `rm -rf` is blocked by permissions; avoid deletes. Escaping in heredoc/node -e scripts gets mangled: use Edit for code with regex or backslashes.
+- Lighthouse home TBT varies run to run (82-96); measure 3 times, alone, never while other heavy jobs run.
