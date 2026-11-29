@@ -570,4 +570,4 @@ body { background-image: url("/grain.png"); background-size: 160px 160px; }
 .section--dark::before { display: none; }
 #reserve.section--dark::before { display: block; }
 /* Below-the-fold sections skip layout and paint until they approach the viewport (faster first render). */
-.spaces .space, #menu, #rituals, .seasonal, #evenings, #reserve, .footer, .timeline .tl, .chapters { content-visibility: auto; contain-intrinsic-size: auto 800px; }
+.spaces .space, #menu, #rituals, .seasonal, #evenings, #reserve, .footer, .timeline .tl, .chapters { content-visibility: auto; contain-intrinsic-block-size: auto 800px; }

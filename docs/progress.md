@@ -28,3 +28,9 @@ Status: PLAN, waiting for OK. Previous v3 work is merged and live (see git log).
 | 8 | Footer cleanup | pending |
 | 9 | media.mjs: add summit- and event- slots; run when files land | pending |
 | 10 | Test, Lighthouse, screenshots, preview | pending |
+
+## v4 status (2026-11-29)
+- Branch v4-redesign pushed, preview only. Not merged (merge runs migration 004 on production: ask first).
+- Checks: 27 page/width combos clean (local + preview), e2e 40/40, v4 admin API tests pass, a11y 100.
+- Lighthouse mobile home on preview: 90/92/90, /en 87/93/91 (borderline, LCP ~3 s from upscaled hero photo).
+- Empty slots: riverside photo, summit photos (7), hero video.
