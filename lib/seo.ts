@@ -63,7 +63,7 @@ export function restaurantJsonLd(settings: Settings, hours: Hours[], lang: Lang)
     openingHoursSpecification: hours
       .filter((h) => !h.closed)
       .map((h) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: DAY_IDS[h.weekday], opens: h.opens, closes: h.closes })),
-    sameAs: [b.instagram],
+    sameAs: [b.instagram, "https://www.tripadvisor.com/Restaurant_Review-g737141-d33255359-Reviews-Seven_Summits_Lounge-Peje.html"],
     ...(settings.hero.image ? { image: settings.hero.image.url.startsWith("http") ? settings.hero.image.url : `${SITE_URL}${settings.hero.image.url}` } : {}),
   };
 }

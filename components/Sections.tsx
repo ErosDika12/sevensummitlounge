@@ -1,6 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, AtSign, Camera, ExternalLink, MessageCircle, Phone, Star } from "lucide-react";
+import { ArrowRight, AtSign, ExternalLink, MessageCircle, Navigation, Phone } from "lucide-react";
+import { directionsUrl, whatsappUrl } from "./ActionBar";
+import { PhotoSlot } from "./PhotoSlot";
+import { FACTS } from "@/lib/facts";
+import { photosFor, videoFor } from "@/lib/media";
 import { STROKE } from "./Icon";
 import { Ridge } from "./Logo";
 import { AltitudeIndicator, OpenBadge } from "./client";
@@ -11,7 +15,7 @@ import { hasTaggedItems } from "@/lib/fyt";
 import { addressLines, HoursRows } from "./Footer";
 import { ReserveForm } from "./ReserveForm";
 import { EventsList, Gallery, MapEmbed } from "./Widgets";
-import { formatDate, formatMeters, formatMonth, formatPrice, href, tr } from "@/lib/i18n";
+import { formatDate, formatMeters, formatPrice, href, tr } from "@/lib/i18n";
 import { filled, type Lang } from "@/lib/types";
 import type { SiteData } from "@/lib/content";
 import type { T } from "@/lib/site";
@@ -37,23 +41,20 @@ const Label = ({ children, alt }: { children: React.ReactNode; alt?: string }) =
   </p>
 );
 
-/** Shown instead of a photo until the owner uploads real ones. Never a stock or generated image. */
-const Awaiting = ({ ratio = "4 / 5", note }: { ratio?: string; note: string }) => (
-  <div className="frame awaiting reveal-img" style={{ aspectRatio: ratio }} role="img" aria-label={note}>
-    <div>
-      <Camera size={24} strokeWidth={STROKE} aria-hidden="true" />
-      {note}
-    </div>
-  </div>
-);
 
 export function Hero({ d, lang, t }: P) {
   const h = d.settings.home;
   const media = d.settings.hero;
-  const alt = filled(tr(media.alt, lang)) ? tr(media.alt, lang) : "";
+  // Admin upload first, then photos/clips processed by `npm run media` (hero-*).
+  const hp = photosFor("hero")[0];
+  const hv = videoFor("hero");
+  const asRef = (p: typeof hp) => (p ? { url: `${p.src}-${p.widths[p.widths.length - 1]}.webp`, width: p.width, height: p.height } : null);
+  const image = media.image ?? asRef(hp);
+  const poster = media.poster ?? (hv ? { url: hv.poster, width: 2000, height: 1125 } : null);
+  const alt = filled(tr(media.alt, lang)) ? tr(media.alt, lang) : hp?.alt[lang] ?? "";
   return (
     <section className="hero on-dark" aria-labelledby="hero-title">
-      <HeroMedia image={media.image} poster={media.poster} mp4={media.videoMp4} webm={media.videoWebm} alt={alt} />
+      <HeroMedia image={image} poster={poster} mp4={media.videoMp4 || hv?.mp4 || ""} webm={media.videoWebm || hv?.webm || ""} alt={alt} />
       <div className="hero__scrim" aria-hidden="true" />
       <Ridge className="hero__ridge" />
       <div className="wrap hero__in">
@@ -115,7 +116,14 @@ export function Story({ d, lang, t }: P) {
                 </figure>
               ))
             ) : (
-              <Awaiting note={lang === "sq" ? "Fotot e ekspeditave vijnë së shpejti." : "Expedition photos coming soon."} />
+              <PhotoSlot
+                photo={photosFor("story")[0]}
+                ratio="4 / 5"
+                tone="river"
+                lang={lang}
+                alt={lang === "sq" ? "Mrika në një nga ekspeditat" : "Mrika on one of the expeditions"}
+                sizes="(min-width: 1024px) 50vw, 100vw"
+              />
             )}
           </div>
         </div>
@@ -149,31 +157,6 @@ export function Facts({ lang, t }: { lang: Lang; t: T }) {
   );
 }
 
-const pullReview = (d: SiteData) => d.reviews.find((x) => x.text.length < 260 && filled(x.source_url)) ?? d.reviews[0];
-
-/** One real review, set large between sections. Word for word, linked to its source. */
-export function PullQuote({ d, lang, t }: P) {
-  const r = pullReview(d);
-  if (!r) return null;
-  return (
-    <section className="section--paper" aria-label={t.reviewsCount}>
-      <figure className="wrap pull reveal" lang="en">
-        <blockquote>{r.text}</blockquote>
-        <figcaption lang={lang}>
-          <span>
-            <strong>{r.reviewer_name}</strong>, {r.platform}, {formatMonth(r.review_month, lang)}
-          </span>
-          {filled(r.source_url) ? (
-            <a href={r.source_url} className="textlink" rel="noopener" target="_blank">
-              {t.readOn} {r.platform}
-            </a>
-          ) : null}
-        </figcaption>
-      </figure>
-    </section>
-  );
-}
-
 export function Peaks({ d, lang, t, level = 3 }: P & { level?: 2 | 3 }) {
   const H = level === 2 ? "h2" : "h3";
   return (
@@ -198,8 +181,32 @@ export function Peaks({ d, lang, t, level = 3 }: P & { level?: 2 | 3 }) {
   );
 }
 
+/** The public menu exists once the owner turns on at least one category that has a visible item. */
+export const menuIsPublic = (d: SiteData) => d.categories.length > 0 && d.items.length > 0;
+
+/** Until then: one line with the phone number, no empty grid. */
+export function MenuQuestions({ d, lang }: { d: SiteData; lang: Lang }) {
+  const b = d.settings.business;
+  return (
+    <p className="menuline">
+      {lang === "sq" ? "Për pyetje rreth menysë, na telefononi: " : "Questions about the menu? Call us: "}
+      <a href={`tel:${b.phoneE164}`} className="textlink">
+        {b.phone}
+      </a>
+    </p>
+  );
+}
+
 export function MenuPreview({ d, lang, t }: P) {
   const h = d.settings.home;
+  if (!menuIsPublic(d))
+    return (
+      <section className="section section--tight" id="menu" aria-label={t.navMenu}>
+        <div className="wrap reveal">
+          <MenuQuestions d={d} lang={lang} />
+        </div>
+      </section>
+    );
   const sig = d.items
     .filter((i) => i.signature_order !== null)
     .sort((a, b) => (a.signature_order ?? 0) - (b.signature_order ?? 0))
@@ -213,7 +220,7 @@ export function MenuPreview({ d, lang, t }: P) {
             <h2 className="h2" id="menu-title">
               {tr(h.menuTitle, lang)}
             </h2>
-            {sig.length ? <p className="lead">{tr(h.menuIntro, lang)}</p> : <p className="lead">{t.menuComing}</p>}
+            <p className="lead">{tr(h.menuIntro, lang)}</p>
           </div>
           <Link href={href(lang, "/menu")} className="arrowlink">
             {t.fullMenu} <ArrowRight size={18} strokeWidth={STROKE} aria-hidden="true" />
@@ -258,6 +265,13 @@ export function FindYourTableSection({ d, lang, t }: P) {
   );
 }
 
+const GALLERY_SETS: [string, string, string, "wood" | "navy" | "snow" | "river"][] = [
+  ["terrace", "Tarraca buzë lumit", "The river terrace", "river"],
+  ["interior", "Brenda, mes pajisjeve të ekspeditave", "Inside, among the expedition gear", "wood"],
+  ["food", "Kuzhina", "The kitchen", "snow"],
+  ["evenings", "Mbrëmjet", "Evenings", "navy"],
+];
+
 export function Place({ d, lang, t }: P) {
   const h = d.settings.home;
   return (
@@ -278,12 +292,12 @@ export function Place({ d, lang, t }: P) {
         {d.gallery.length ? (
           <Gallery items={d.gallery} lang={lang} t={t} />
         ) : (
-          <div className="grid grid--empty">
-            {(lang === "sq"
-              ? ["Tarraca buzë lumit", "Salla brenda", "Lumi", "Dimri"]
-              : ["The river terrace", "Inside", "The river", "Winter"]
-            ).map((n) => (
-              <Awaiting key={n} note={n} />
+          <div className="sets reveal">
+            {GALLERY_SETS.map(([slot, sq, en, tone]) => (
+              <figure key={slot} className="set">
+                <PhotoSlot photo={photosFor(slot)[0]} ratio="4 / 5" tone={tone} lang={lang} alt={lang === "sq" ? sq : en} sizes="(min-width: 1024px) 25vw, 50vw" />
+                <figcaption>{lang === "sq" ? sq : en}</figcaption>
+              </figure>
             ))}
           </div>
         )}
@@ -297,75 +311,37 @@ export function Evenings({ d, lang, t }: P) {
   return <EventsList events={d.events} lang={lang} t={t} title={tr(d.settings.home.eventsTitle, lang)} label={t.navEvents} />;
 }
 
-const Stars = ({ n }: { n: number }) => (
-  <span className="stars" role="img" aria-label={`${n}/5`}>
-    {Array.from({ length: 5 }, (_, i) => (
-      <Star key={i} size={14} strokeWidth={STROKE} fill={i < n ? "currentColor" : "none"} aria-hidden="true" />
-    ))}
-  </span>
-);
-
-export function Reviews({ d, lang, t }: P) {
-  // The pull quote above already shows one review; do not repeat it here.
-  const reviews = d.reviews.filter((r) => r.id !== pullReview(d)?.id).slice(0, 6);
-  if (!d.ratings.length && !reviews.length) return null;
+/**
+ * Reviews are never retyped on the site: guests read them on the official pages.
+ * One link per platform whose page URL is set in the admin (Vlerësimet).
+ */
+export function Reviews({ d, lang }: P) {
+  const links = d.ratings.filter((r) => filled(r.source_url));
+  if (!links.length) return null;
   return (
-    <section className="section" id="reviews" aria-labelledby="reviews-title">
-      <div className="wrap">
-        <div className="head reveal">
-          <div>
-            <Label alt={formatMeters(7500, lang)}>{lang === "sq" ? "Vlerësimet" : "Reviews"}</Label>
-            <h2 className="h2" id="reviews-title">
-              {tr(d.settings.home.reviewsTitle, lang)}
-            </h2>
-          </div>
+    <section className="section section--paper" id="reviews" aria-labelledby="reviews-title">
+      <div className="wrap revlinks reveal">
+        <div>
+          <Label alt={formatMeters(7500, lang)}>{lang === "sq" ? "Vlerësimet" : "Reviews"}</Label>
+          <h2 className="h2" id="reviews-title">
+            {tr(d.settings.home.reviewsTitle, lang)}
+          </h2>
+          <p className="lead">
+            {lang === "sq"
+              ? "Lexoni çfarë shkruajnë mysafirët, drejtpërdrejt te faqet zyrtare."
+              : "Read what guests write, straight on the official pages."}
+          </p>
         </div>
-        {d.ratings.length ? (
-          <div className="ratings reveal">
-            {d.ratings.map((r) => (
-              <div key={r.id} className="rating">
-                <div className="rating__score">
-                  {lang === "sq" ? r.score.replace(".", ",") : r.score}
-                  <small> / 5</small>
-                </div>
-                <div>
-                  <strong>{r.platform}</strong>, {r.review_count} {t.reviewsCount}
-                </div>
-                <div className="rating__meta">
-                  {tr(r.note, lang) ? <>{tr(r.note, lang)}. </> : null}
-                  {t.checked} {formatMonth(r.checked_on.slice(0, 7), lang)}.{" "}
-                  {filled(r.source_url) ? (
-                    <a href={r.source_url} className="textlink" rel="noopener" target="_blank">
-                      {t.ratingSource}
-                    </a>
-                  ) : null}
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : null}
-        {reviews.length ? (
-          <div className="reviews">
-            {reviews.map((r) => (
-              <figure key={r.id} className="review reveal" lang="en">
-                <Stars n={r.rating} />
-                <blockquote>
-                  <p>&ldquo;{r.text}&rdquo;</p>
-                </blockquote>
-                <figcaption lang={lang}>
-                  <span>
-                    <strong>{r.reviewer_name}</strong>, {r.platform}, {formatMonth(r.review_month, lang)}
-                  </span>
-                  {filled(r.source_url) ? (
-                    <a href={r.source_url} className="textlink" rel="noopener" target="_blank">
-                      {t.readOn} {r.platform} <ExternalLink size={12} strokeWidth={STROKE} aria-hidden="true" style={{ display: "inline" }} />
-                    </a>
-                  ) : null}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        ) : null}
+        <ul className="revlinks__list">
+          {links.map((r) => (
+            <li key={r.id}>
+              <a href={r.source_url} rel="noopener" target="_blank" className="revlink">
+                <span>{lang === "sq" ? `Vlerësimet në ${r.platform}` : `Reviews on ${r.platform}`}</span>
+                <ExternalLink size={18} strokeWidth={STROKE} aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -405,8 +381,8 @@ export function Reserve({ d, lang, t }: P) {
               <a href={`tel:${b.phoneE164}`} className="btn btn--light">
                 <Phone size={18} strokeWidth={STROKE} aria-hidden="true" /> {b.phone}
               </a>
-              {filled(b.whatsapp) ? (
-                <a href={`https://wa.me/${b.whatsapp.replace(/\D/g, "")}`} className="btn btn--light" rel="noopener" target="_blank">
+              {FACTS.whatsappEnabled ? (
+                <a href={whatsappUrl(b, lang)}className="btn btn--light" rel="noopener" target="_blank">
                   <MessageCircle size={18} strokeWidth={STROKE} aria-hidden="true" /> {t.whatsapp}
                 </a>
               ) : null}
@@ -424,11 +400,16 @@ export function Reserve({ d, lang, t }: P) {
               <br />
               {l2}
             </p>
-            <p style={{ marginTop: 8 }}>
-              <a href={b.mapUrl} className="textlink" rel="noopener" target="_blank">
-                {t.directions}
-              </a>
+            <p className="muted" style={{ marginTop: 8 }}>
+              {lang === "sq"
+                ? "Në qendër të Pejës, buzë Lumbardhit. Gryka e Rugovës fillon rreth 2 km më tej."
+                : "In the centre of Peja, on the Lumbardhi river. Rugova Gorge starts about 2 km further on."}
             </p>
+            <div className="contactrow" style={{ marginTop: 16 }}>
+              <a href={directionsUrl(b)} className="btn btn--light" rel="noopener" target="_blank">
+                <Navigation size={18} strokeWidth={STROKE} aria-hidden="true" /> {t.directions}
+              </a>
+            </div>
           </div>
           <MapEmbed lat={b.lat} lng={b.lng} t={t} />
           <div>

@@ -2,6 +2,14 @@
 
 Nothing below is invented on the site. Each open item is a `[PLACEHOLDER: ...]` in the admin (or simply hidden) until filled, and the admin overview ("Çfarë mungon ende") lists them live.
 
+## Launch checklist: confirm with owner (v3, values in lib/facts.ts)
+- [ ] Street number: site uses "Bukureshes, nr. 9" (Google, Restaurant Guru, Tourist.com). TripAdvisor says 101.
+- [ ] Closing time: site uses 23:30 (Google, Restaurant Guru, Tourist.com, TripAdvisor). Instagram bio says 23:00.
+- [ ] WhatsApp on +383 49 947 666: then set `whatsappEnabled: true` in lib/facts.ts.
+- [ ] Guinness record (father and daughter): not on guinnessworldrecords.com, so not published.
+- [ ] Menu items, prices and allergens: imported hidden with [CHECK]; owner removes [CHECK], adds prices, checks allergens, turns on.
+- Questions ready to send in Albanian: docs/owner-questions.md
+
 ## To confirm with the owner
 - [ ] Address: Google says "Bukureshes, nr. 9", TripAdvisor says "Bukureshes 101". The site uses Google's.
 - [ ] Email arianitnikqi@gmail.com: OK to show publicly? Hidden for now (toggle in Admin > Kontakti dhe adresa).

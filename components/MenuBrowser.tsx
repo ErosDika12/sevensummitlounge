@@ -5,7 +5,7 @@ import { useDeferredValue, useMemo, useState } from "react";
 import { LayoutGrid, Search, SearchX, X } from "lucide-react";
 import { CategoryIcon, STROKE } from "./Icon";
 import { formatPrice, tr } from "@/lib/i18n";
-import type { Category, ItemTag, Lang, MenuItem } from "@/lib/types";
+import { ALLERGEN_LABEL, type Category, type ItemTag, type Lang, type MenuItem } from "@/lib/types";
 import type { T } from "@/lib/site";
 
 const FILTERS: ItemTag[] = ["vegetarian", "vegan", "no_pork", "spicy", "breakfast"];
@@ -116,6 +116,12 @@ export function MenuBrowser({ categories, items, lang, t }: { categories: Catego
                           <span className="mitem__name">{tr(i.name, lang)}</span>
                           <span className="mitem__price">{formatPrice(i.price_cents, lang)}</span>
                           {tr(i.description, lang) ? <p className="mitem__desc">{tr(i.description, lang)}</p> : null}
+                          {i.allergens?.length ? (
+                            <p className="mitem__allergens">
+                              {lang === "sq" ? "Alergjenë: " : "Allergens: "}
+                              {i.allergens.map((a) => ALLERGEN_LABEL[a][lang]).join(", ")}
+                            </p>
+                          ) : null}
                           {i.sold_out || i.tags.some((x) => SHOWN_TAGS.includes(x)) ? (
                             <div className="tags">
                               {i.sold_out ? <span className="tag tag--out">{t.soldOut}</span> : null}
