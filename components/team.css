@@ -1,0 +1,54 @@
+/* Team section ("Njihuni me ne"). Class names are prefixed so they cannot clash with site.css. */
+
+.team__list {
+  list-style: none;
+  margin: 40px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 40px 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 900px) {
+  .team__list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 32px; }
+}
+
+.team__member { min-width: 0; }
+
+.team__photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--paper);
+  border: 1px solid var(--stone-1);
+}
+.team__photo img { object-fit: cover; }
+
+.team__name {
+  margin: 16px 0 0;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.team__role {
+  margin: 4px 0 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.team__bio {
+  margin: 8px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--navy);
+  opacity: 0.85;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

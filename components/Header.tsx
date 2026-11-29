@@ -9,6 +9,7 @@ import { LangSwitch } from "./LangSwitch";
 import { STROKE } from "./Icon";
 import type { Lang } from "@/lib/types";
 import type { T } from "@/lib/site";
+import { href } from "@/lib/i18n";
 
 type Props = { lang: Lang; t: T; phone: string; phoneE164: string };
 
@@ -17,8 +18,7 @@ export function Header({ lang, t, phone, phoneE164 }: Props) {
   // Normalise the internal /sq/... path (proxy rewrite) to the public URL.
   const rawPath = usePathname() || "/";
   const pathname = rawPath.replace(/^\/sq(?=\/|$)/, "") || "/";
-  const home = lang === "en" ? "/en" : "/";
-  const menu = lang === "en" ? "/en/menu" : "/menu";
+  const home = href(lang, "/");
   const onHome = pathname === home;
   const a = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
 
@@ -39,10 +39,10 @@ export function Header({ lang, t, phone, phoneE164 }: Props) {
   }, [open]);
 
   const links = [
-    { href: menu, label: t.navMenu },
-    { href: a("story"), label: t.navStory },
-    { href: a("place"), label: t.navGallery },
-    { href: a("evenings"), label: t.navEvents },
+    { href: href(lang, "/menu"), label: t.navMenu },
+    { href: href(lang, "/story"), label: t.navStory },
+    { href: a("evenings"), label: lang === "en" ? "Events" : "Ngjarjet" },
+    { href: a("find"), label: lang === "en" ? "Contact" : "Kontakt" },
   ];
 
   return (
@@ -65,7 +65,7 @@ export function Header({ lang, t, phone, phoneE164 }: Props) {
             ))}
           </nav>
           <LangSwitch lang={lang} label={t.language} />
-          <Link href={a("reserve")} className="btn btn--solid header__cta">
+          <Link href={a("reserve")} className="btn btn--reserve header__cta">
             {t.reserve}
           </Link>
           <button

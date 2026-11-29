@@ -34,3 +34,12 @@ Status: PLAN, waiting for OK. Previous v3 work is merged and live (see git log).
 - Checks: 27 page/width combos clean (local + preview), e2e 40/40, v4 admin API tests pass, a11y 100.
 - Lighthouse mobile home on preview: 90/92/90, /en 87/93/91 (borderline, LCP ~3 s from upscaled hero photo).
 - Empty slots: riverside photo, summit photos (7), hero video.
+
+## v5 cozy (2026-11-29), branch v5-cozy, preview only
+- Owner picked option B: Fraunces (one weight) + Lora, espresso/amber/menu paper, no teal sections, no background lettering.
+- Home order: hero, food, place, mosaic, story, team, events (poster slider, rituals, chalkboard), booking, find us.
+- Nav: Menyja, Historia, Ngjarjet, Kontakt + Rezervo always visible; phone bar Telefono/Udhëzime/Rezervo.
+- Menu: printed-card look, gluten-free tag, photo lightbox. Team table (migration 005) + admin "Ekipi" under "Më shumë".
+- Checks: 27 page/width combos clean; tester PASS on slider, lightbox, map, drawer, team, admin; Lighthouse local mobile home 91-92, /menu 93, /story 93, a11y 100.
+- Not merged. Merge runs migration 005 (team table) on production: ask first.
+- Waiting on owners: Friday live-music time (hero line stays off), team photos and text, photos in docs/shotlist-v2.md.

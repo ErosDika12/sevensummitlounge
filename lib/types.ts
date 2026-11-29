@@ -56,6 +56,9 @@ export type Seasonal = { active: boolean; label: Bi; title: Bi; text: Bi; image:
 /** A real recurring offer (happy hour, weekend brunch, music night). */
 export type Ritual = { id: number; title: Bi; schedule: Bi; description: Bi; visible: boolean; sort: number };
 
+/** A person from the team. Shown on the site only when visible and a photo is set. */
+export type TeamMember = { id: number; name: string; role: Bi; bio: Bi; photo: ImageRef | null; visible: boolean; sort: number };
+
 export const EVENT_KINDS = ["music_live", "dj", "sport", "evening"] as const;
 export type EventKind = (typeof EVENT_KINDS)[number];
 export const EVENT_KIND_LABEL: Record<EventKind, Bi> = {
@@ -98,7 +101,7 @@ export type Closure = { id: number; date_from: string; date_to: string; note: Bi
 
 export type Category = { id: number; slug: string; name: Bi; icon: string; sort: number; visible: boolean };
 
-export const ITEM_TAGS = ["vegetarian", "vegan", "spicy", "no_pork", "signature", "breakfast", "light", "filling", "drink"] as const;
+export const ITEM_TAGS = ["vegetarian", "vegan", "spicy", "no_pork", "gluten_free", "signature", "breakfast", "light", "filling", "drink"] as const;
 export type ItemTag = (typeof ITEM_TAGS)[number];
 /** The 14 allergens EU and Kosovo food labelling rules name. */
 export const ALLERGENS = [

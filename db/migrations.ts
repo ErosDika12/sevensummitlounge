@@ -1,6 +1,7 @@
 import { SEED_STATEMENTS } from "./seed";
 import { V3_STATEMENTS } from "./v3";
 import { V4_STATEMENTS } from "./v4";
+import { V5_STATEMENTS } from "./v5";
 
 export type Statement = { sql: string; params?: unknown[] };
 export type Migration = { id: string; statements: Statement[] };
@@ -146,4 +147,5 @@ export const MIGRATIONS: Migration[] = [
   { id: "002_initial_seed", statements: SEED_STATEMENTS },
   { id: "003_v3_redesign", statements: V3_STATEMENTS },
   { id: "004_v4_redesign", statements: V4_STATEMENTS },
+  { id: "005_v5_cozy", statements: V5_STATEMENTS },
 ];

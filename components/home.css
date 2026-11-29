@@ -1,0 +1,211 @@
+/* Home page: the approved "warm-b" look (preview v5, option B), scoped under .home.
+   Site tokens from app/site.css are reused where they exist; --navy is the espresso of this page. */
+
+.home {
+  --navy: #1f1511;          /* espresso: chalkboard and dark bands */
+  --accent: #8a4a2b;
+  --gold: #e0a84b;
+  --ink: #2a1b14;
+  --paper: #f1e6d4;
+  --paper-2: #e8d8bf;
+  --card: #f8efe0;
+  --dark-ink: #f1e3cc;
+  --radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.home-wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.home-sec { padding: 72px 0; position: relative; }
+.home-paper {
+  background-color: var(--paper-2);
+  /* Subtle paper grain, drawn as an inline SVG noise tile. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.home-dark { background: var(--navy); color: var(--dark-ink); }
+
+.home-label { font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; margin: 0 0 14px; color: var(--gold); }
+.home-h1, .home-h2, .home-h3 { font-family: var(--font-fraunces), Georgia, serif; font-weight: 400; line-height: 1.08; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.home-h1 { font-size: clamp(2.4rem, 9vw, 4.75rem); max-width: 14ch; }
+.home-h2 { font-size: clamp(1.9rem, 6vw, 3rem); max-width: 18ch; margin-bottom: 14px; }
+.home-h3 { font-size: 1.6rem; margin-bottom: 8px; }
+.home-lead { font-size: 1.125rem; max-width: 34em; margin: 0 0 28px; opacity: 0.9; }
+.home-body { margin: 12px 0 0; max-width: 38em; }
+.home-meta { margin: 12px 0 0; font-variant-numeric: tabular-nums; }
+.home-muted { opacity: 0.8; }
+.home-cap { font-size: 0.9rem; margin: 10px 2px 0; opacity: 0.8; }
+.home-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.home-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 16px 0 0; }
+
+/* Buttons: small radius, never pill-shaped */
+.home-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px;
+  border-radius: 4px; border: 1.5px solid transparent; font-weight: 600; text-decoration: none; cursor: pointer;
+  font-family: inherit; font-size: 0.9375rem;
+}
+.home-btn--main { background: var(--accent); color: #fff8ef; }
+.home-btn--main:hover { filter: brightness(1.08); }
+.home-btn--ghost { border-color: rgba(255, 248, 239, 0.75); color: #fff8ef; background: transparent; }
+.home-btn--line { border-color: var(--ink); color: var(--ink); background: transparent; }
+.home-textlink { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
+.home-link { display: inline-block; margin-top: 24px; color: var(--accent); font-weight: 600; text-underline-offset: 5px; }
+.home-link--light { color: var(--gold); }
+.home-dark .home-link--light { color: var(--gold); }
+
+/* Hand-drawn marks */
+.home-draw { display: block; color: var(--accent); }
+.home-draw--cup { width: 52px; height: 52px; margin-bottom: 12px; }
+.home-draw--peaks { width: 220px; height: 42px; margin-bottom: 18px; color: var(--gold); }
+
+/* Hero: the candle-lit table under a warm dark wash. Starts under the sticky header, no gap. */
+.home-hero {
+  position: relative; min-height: 92svh; margin-top: calc(var(--header-h) * -1);
+  display: flex; align-items: flex-end; color: #fff8ef; background: var(--navy); overflow: hidden;
+}
+.home-hero .hero__media { position: absolute; inset: 0; }
+.home-hero::after {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(180deg, rgba(31, 18, 10, 0.25) 0%, rgba(31, 18, 10, 0.55) 45%, rgba(31, 18, 10, 0.88) 100%);
+}
+.home-hero__body { position: relative; z-index: 1; padding-bottom: 56px; width: 100%; }
+.home-hero__status { margin-top: 22px; font-size: 0.95rem; }
+.home-hero .hero__status { margin-top: 0; min-height: 0; }
+
+/* Food */
+.home-dishes { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; grid-template-columns: 1fr 1fr; }
+.home-dish--big { grid-column: 1 / -1; }
+.home-dish__media { position: relative; aspect-ratio: 1 / 1; overflow: hidden; border-radius: var(--radius); background: var(--paper); box-shadow: 0 10px 30px -14px rgba(42, 27, 20, 0.45); }
+.home-dish--big .home-dish__media { aspect-ratio: 4 / 5; }
+.home-dish__media img { object-fit: cover; }
+
+/* Place: cards without a photo are not rendered at all */
+.home-places { display: grid; gap: 40px; margin-top: 28px; }
+.home-place { display: grid; gap: 18px; align-items: center; }
+.home-place__media { position: relative; overflow: hidden; border-radius: var(--radius); box-shadow: 0 10px 30px -14px rgba(42, 27, 20, 0.45); }
+.home-place__text p { margin: 0; max-width: 30em; }
+
+/* Mosaic: the shared gallery grid, softened */
+.home-mosaic .grid { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.home-mosaic .grid__btn { border: 0; padding: 0; border-radius: var(--radius); overflow: hidden; cursor: zoom-in; aspect-ratio: 1; background: var(--paper); }
+.home-mosaic .grid__btn:first-child { grid-column: span 2; aspect-ratio: 16 / 10; }
+.home-mosaic .grid__btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Shared frame for photo slots */
+.home .slot { border-radius: var(--radius); overflow: hidden; box-shadow: 0 10px 30px -14px rgba(42, 27, 20, 0.45); }
+.home .slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Story, booking, find us */
+.home-split { display: grid; gap: 32px; align-items: center; }
+.home-tilt { transform: none; }
+.home-book { background: var(--paper); }
+.home-card { background: var(--card); border-radius: var(--radius); padding: 28px 20px; box-shadow: 0 18px 40px -24px rgba(42, 27, 20, 0.5); }
+/* The shared booking form was styled for a dark section; make it readable on the light card. */
+.home .home-card .field input, .home .home-card .field select, .home .home-card .field textarea { background: #fff; color: var(--ink); border: 1px solid rgba(42, 27, 20, 0.28); border-radius: 4px; }
+.home .home-card .field input::placeholder, .home .home-card .field textarea::placeholder { color: rgba(42, 27, 20, 0.45); }
+.home .home-card label, .home .home-card .muted, .home .home-card small { color: var(--ink); }
+.home .home-card .btn--light, .home .home-card .btn--ghost { color: var(--ink); border-color: rgba(42, 27, 20, 0.4); background: transparent; }
+.home .home-card .btn--reserve, .home .home-card button[type="submit"] { background: var(--accent); color: #fff8ef; border-color: var(--accent); }
+.home .home-card .form { margin-top: 24px; }
+.home .home-card .success { color: var(--ink); border-color: rgba(42, 27, 20, 0.3); }
+.home .home-card .success p { color: var(--ink); }
+
+.home-hours { width: 100%; border-collapse: collapse; margin-top: 28px; font-variant-numeric: tabular-nums; }
+.home-hours td { padding: 8px 0; border-bottom: 1px solid rgba(42, 27, 20, 0.15); }
+.home-hours td:last-child { text-align: right; padding-left: 16px; }
+
+/* Events: posters, the plain list, rituals and the chalkboard */
+.home-events { padding: 72px 0; background: var(--paper); }
+.home-ev-list { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid rgba(42, 27, 20, 0.2); }
+.home-ev { display: grid; gap: 16px; padding: 28px 0; border-bottom: 1px solid rgba(42, 27, 20, 0.2); }
+.home-ev__date { font-variant-numeric: tabular-nums; display: grid; gap: 2px; align-content: start; }
+.home-ev__day { font-family: var(--font-fraunces), Georgia, serif; font-size: 2.5rem; line-height: 1; }
+.home-tag {
+  display: inline-block; margin: 0 0 10px; padding: 4px 8px; font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: #fff8ef; background: var(--accent); border-radius: 3px;
+}
+
+/* Poster slider: slides share one grid cell, so the height never jumps; a short fade only */
+.home-slider { margin-top: 40px; }
+.home-slider__stage { display: grid; }
+.home-slide {
+  grid-area: 1 / 1; display: grid; gap: 16px; align-content: start;
+  opacity: 0; visibility: hidden; transition: opacity 400ms ease, visibility 400ms ease;
+}
+.home-slide[data-active="true"] { opacity: 1; visibility: visible; }
+.home-poster {
+  position: relative; display: block; width: 100%; max-width: 340px; aspect-ratio: 4 / 5; padding: 0; border: 0;
+  border-radius: var(--radius); overflow: hidden; background: var(--paper-2); cursor: zoom-in;
+  box-shadow: 0 14px 36px -18px rgba(42, 27, 20, 0.55);
+}
+.home-slide__text .home-h3 { margin-top: 4px; }
+.home-slider__controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; }
+.home-dots { display: flex; gap: 4px; }
+.home-dot { width: 28px; height: 28px; padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+.home-dot::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); opacity: 0.3; }
+.home-dot[aria-current="true"]::before { opacity: 1; background: var(--accent); }
+.home-iconbtn {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 4px;
+  border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer;
+}
+
+.home-dialog {
+  width: min(720px, calc(100vw - 32px)); max-height: calc(100vh - 32px); margin: auto; padding: 0; border: 0;
+  border-radius: var(--radius); background: var(--paper); color: var(--ink); overflow: auto;
+}
+.home-dialog::backdrop { background: rgba(31, 21, 17, 0.7); }
+.home-dialog__in { position: relative; padding: 24px; }
+.home-dialog__close {
+  position: absolute; right: 12px; top: 12px; z-index: 1; display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 4px; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer;
+}
+.home-dialog__grid { display: grid; gap: 24px; }
+.home-dialog__poster { position: relative; width: 100%; max-width: 320px; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius); }
+.home-dialog__poster img { width: 100%; height: 100%; object-fit: cover; }
+.home-dialog__title { padding-right: 48px; }
+@media (min-width: 640px) { .home-dialog__grid { grid-template-columns: 300px 1fr; align-items: start; } }
+
+/* Rituals (light cards under the events) */
+.home-rituals { margin-top: 72px; }
+.home-rituals__title { margin-bottom: 0; }
+.home-rituals__list { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 16px; }
+@media (min-width: 768px) { .home-rituals__list { grid-template-columns: repeat(2, 1fr); } }
+.home-ritual { padding: 24px; background: var(--card); border: 1px solid rgba(42, 27, 20, 0.14); border-radius: 6px; }
+.home-ritual__when { margin: 0 0 8px; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.04em; color: var(--accent); }
+
+/* Seasonal chalkboard: espresso board, chalky off-white display text */
+.home-chalk {
+  margin-top: 56px; display: grid; gap: 28px; align-items: center; padding: 36px 24px;
+  background: var(--navy); color: var(--dark-ink); border-radius: var(--radius);
+  border: 1px solid rgba(241, 227, 204, 0.18); box-shadow: inset 0 0 0 6px rgba(31, 21, 17, 0.9), inset 0 0 0 7px rgba(241, 227, 204, 0.12);
+}
+.home-chalk__label { margin: 0 0 14px; font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: var(--gold); }
+.home-chalk__title { font-family: var(--font-fraunces), Georgia, serif; font-weight: 400; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.05; color: #f6eedf; margin: 0; text-wrap: balance; }
+.home-chalk__text { margin: 16px 0 0; max-width: 34em; color: #e6d8bf; }
+.home-chalk__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; }
+.home-chalk__media img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 900px) { .home-chalk { grid-template-columns: 1.2fr 1fr; padding: 56px 48px; } }
+
+/* Wide layouts */
+@media (min-width: 768px) {
+  .home-sec { padding: 96px 0; }
+  .home-events { padding: 96px 0; }
+  .home-dishes { grid-template-columns: 1.3fr 1fr 1fr; }
+  .home-dish--big { grid-column: auto; grid-row: span 2; }
+  .home-mosaic .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .home-place { grid-template-columns: 1.2fr 1fr; gap: 40px; }
+  .home-place--flip .home-place__media { order: 2; }
+  .home-card { padding: 40px; }
+  .home-book__img { margin-left: -60px; position: relative; }
+}
+@media (min-width: 1024px) {
+  .home-split { grid-template-columns: 1fr 1fr; gap: 56px; }
+  .home-split--book { grid-template-columns: 1.1fr 0.9fr; }
+  .home-tilt { transform: rotate(-1.5deg); }
+  .home-ev { grid-template-columns: 160px 1fr; gap: 32px; align-items: start; }
+}
+@media (max-width: 767px) {
+  .home-dish:last-child:nth-child(even) { grid-column: 1 / -1; }
+}

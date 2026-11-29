@@ -12,3 +12,5 @@
 - Lighthouse home TBT varies run to run (82-96); measure 3 times, alone, never while other heavy jobs run.
 - v4 photo slots: hero-, terrace-, riverside-, interior-, food-, summit-<slug> (slugs in lib/climb.ts), event-. Spelling: TARACA (one R).
 - Screenshot script must force content-visibility:visible and a static header, or sections render blank/overlapped.
+- Git Bash rewrites "/menu"-style args into Windows paths: prefix MSYS_NO_PATHCONV=1 when passing URL paths to scripts.
+- Local `next start` does not serve files uploaded after the build (public/uploads 404); on Vercel uploads go to Blob, so this is local only.
