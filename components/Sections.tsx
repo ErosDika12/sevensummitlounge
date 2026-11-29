@@ -4,6 +4,8 @@ import { ArrowRight, AtSign, Camera, ExternalLink, MessageCircle, Phone, Star } 
 import { STROKE } from "./Icon";
 import { Ridge } from "./Logo";
 import { AltitudeIndicator, OpenBadge } from "./client";
+import { HeroMedia } from "./HeroMedia";
+import { PeakProfile } from "./PeakProfile";
 import { FindYourTableLazy as FindYourTable } from "./FindYourTableLazy";
 import { hasTaggedItems } from "@/lib/fyt";
 import { addressLines, HoursRows } from "./Footer";
@@ -37,7 +39,7 @@ const Label = ({ children, alt }: { children: React.ReactNode; alt?: string }) =
 
 /** Shown instead of a photo until the owner uploads real ones. Never a stock or generated image. */
 const Awaiting = ({ ratio = "4 / 5", note }: { ratio?: string; note: string }) => (
-  <div className="frame awaiting" style={{ aspectRatio: ratio }} role="img" aria-label={note}>
+  <div className="frame awaiting reveal-img" style={{ aspectRatio: ratio }} role="img" aria-label={note}>
     <div>
       <Camera size={24} strokeWidth={STROKE} aria-hidden="true" />
       {note}
@@ -51,16 +53,7 @@ export function Hero({ d, lang, t }: P) {
   const alt = filled(tr(media.alt, lang)) ? tr(media.alt, lang) : "";
   return (
     <section className="hero on-dark" aria-labelledby="hero-title">
-      <div className="hero__media">
-        {media.videoMp4 || media.videoWebm ? (
-          <video autoPlay muted loop playsInline preload="metadata" poster={media.poster?.url ?? media.image?.url} aria-hidden="true">
-            {media.videoWebm ? <source src={media.videoWebm} type="video/webm" /> : null}
-            {media.videoMp4 ? <source src={media.videoMp4} type="video/mp4" /> : null}
-          </video>
-        ) : media.image ? (
-          <Image src={media.image.url} alt={alt} fill priority sizes="100vw" style={{ objectFit: "cover" }} />
-        ) : null}
-      </div>
+      <HeroMedia image={media.image} poster={media.poster} mp4={media.videoMp4} webm={media.videoWebm} alt={alt} />
       <div className="hero__scrim" aria-hidden="true" />
       <Ridge className="hero__ridge" />
       <div className="wrap hero__in">
@@ -79,6 +72,7 @@ export function Hero({ d, lang, t }: P) {
         </div>
         <OpenBadge hours={d.hours} closures={d.closures} t={t} />
       </div>
+      <p className="hero__coords" aria-hidden="true">42.6579° N, 20.2932° E · 511 m</p>
     </section>
   );
 }
@@ -90,7 +84,7 @@ export function Story({ d, lang, t }: P) {
     <section className="section section--dark on-dark" id="story" aria-labelledby="story-title">
       <div className="wrap">
         <div className="story">
-          <div className="reveal">
+          <div className="reveal story__sticky">
             <Label alt={formatMeters(1200, lang)}>{tr(h.storyLabel, lang)}</Label>
             <h2 className="h2" id="story-title">
               {tr(h.storyTitle, lang)}
@@ -108,7 +102,7 @@ export function Story({ d, lang, t }: P) {
             {photos.length ? (
               photos.slice(0, 2).map((p, i) => (
                 <figure key={p.id} className="story__fig">
-                  <div className="frame" style={{ aspectRatio: i === 0 ? "4 / 5" : "3 / 2" }}>
+                  <div className="frame reveal-img" style={{ aspectRatio: i === 0 ? "4 / 5" : "3 / 2" }}>
                     <Image
                       src={p.image.url}
                       alt={tr(p.alt, lang)}
@@ -125,8 +119,57 @@ export function Story({ d, lang, t }: P) {
             )}
           </div>
         </div>
+        <Facts lang={lang} t={t} />
         <Peaks d={d} lang={lang} t={t} />
       </div>
+    </section>
+  );
+}
+
+/** The climb in numbers. All verified facts; set large, never animated as counters. */
+export function Facts({ lang, t }: { lang: Lang; t: T }) {
+  const items: [React.ReactNode, string][] = [
+    ["7", t.factSummits],
+    [<>17<small>{lang === "sq" ? "vjeç" : "yrs"}</small></>, t.factAge],
+    [lang === "sq" ? "15.08.2019" : "15 Aug 2019", t.factDate],
+    [<>{(8848).toLocaleString(lang === "sq" ? "de-DE" : "en-GB")}<small>m</small></>, t.factEverest],
+  ];
+  return (
+    <dl className="facts reveal">
+      {items.map(([n, l], i) => (
+        <div key={i}>
+          <dt className="sr-only">{l}</dt>
+          <dd style={{ margin: 0 }}>
+            <div className="fact__n" aria-hidden="true">{n}</div>
+            <div className="fact__l">{l}</div>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+const pullReview = (d: SiteData) => d.reviews.find((x) => x.text.length < 260 && filled(x.source_url)) ?? d.reviews[0];
+
+/** One real review, set large between sections. Word for word, linked to its source. */
+export function PullQuote({ d, lang, t }: P) {
+  const r = pullReview(d);
+  if (!r) return null;
+  return (
+    <section className="section--paper" aria-label={t.reviewsCount}>
+      <figure className="wrap pull reveal" lang="en">
+        <blockquote>{r.text}</blockquote>
+        <figcaption lang={lang}>
+          <span>
+            <strong>{r.reviewer_name}</strong>, {r.platform}, {formatMonth(r.review_month, lang)}
+          </span>
+          {filled(r.source_url) ? (
+            <a href={r.source_url} className="textlink" rel="noopener" target="_blank">
+              {t.readOn} {r.platform}
+            </a>
+          ) : null}
+        </figcaption>
+      </figure>
     </section>
   );
 }
@@ -134,13 +177,14 @@ export function Story({ d, lang, t }: P) {
 export function Peaks({ d, lang, t, level = 3 }: P & { level?: 2 | 3 }) {
   const H = level === 2 ? "h2" : "h3";
   return (
-    <div className="peaks reveal">
+    <div className="peaks">
       <H className="label" style={{ fontFamily: "var(--font-text)" }}>
         {t.peaksTitle}
       </H>
-      <ol className="peaks__list">
+      <PeakProfile peaks={d.peaks} lang={lang} caption={t.profileCaption} />
+      <ol className="sr-only">
         {d.peaks.map((p) => (
-          <li key={p.id} className="peaks__item">
+          <li key={p.id}>
             <div className="peaks__name">{p.peak}</div>
             <div className="peaks__meta">
               <span>{tr(p.continent, lang)}</span>
@@ -180,7 +224,7 @@ export function MenuPreview({ d, lang, t }: P) {
             {sig.map((i) => (
               <li key={i.id} className="card">
                 {i.image ? (
-                  <div className="card__img">
+                  <div className="card__img reveal-img">
                     <Image src={i.image.url} alt={tr(i.name, lang)} width={i.image.width} height={i.image.height} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
                   </div>
                 ) : null}
@@ -262,7 +306,8 @@ const Stars = ({ n }: { n: number }) => (
 );
 
 export function Reviews({ d, lang, t }: P) {
-  const reviews = d.reviews.slice(0, 6);
+  // The pull quote above already shows one review; do not repeat it here.
+  const reviews = d.reviews.filter((r) => r.id !== pullReview(d)?.id).slice(0, 6);
   if (!d.ratings.length && !reviews.length) return null;
   return (
     <section className="section" id="reviews" aria-labelledby="reviews-title">

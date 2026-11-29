@@ -90,7 +90,7 @@ export function Gallery({ items, lang, t }: { items: GalleryItem[]; lang: Lang; 
           <button
             key={g.id}
             type="button"
-            className="grid__btn reveal"
+            className="grid__btn reveal-img"
             onClick={(e) => {
               lastBtn.current = e.currentTarget;
               setIdx(i);
