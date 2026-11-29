@@ -1,5 +1,5 @@
 import "server-only";
-import { ITEM_TAGS, MEAL_TIMES } from "./types";
+import { ALLERGENS, ITEM_TAGS, MEAL_TIMES } from "./types";
 
 /**
  * Whitelist of every table and column the admin may write. Generic CRUD
@@ -17,6 +17,7 @@ type Kind =
   | "image"
   | "imagenull"
   | "tags"
+  | "allergens"
   | "meals"
   | "date"
   | "localts"
@@ -40,6 +41,7 @@ export const TABLES: Record<string, TableDef> = {
       price_cents: "intnull",
       image: "imagenull",
       tags: "tags",
+      allergens: "allergens",
       meal_times: "meals",
       sort: "int",
       visible: "bool",
@@ -174,6 +176,9 @@ export function castValue(column: string, kind: Kind, v: unknown, n: number): [s
       return [`$${n}::jsonb`, JSON.stringify(v)];
     case "tags":
       if (!Array.isArray(v) || !v.every((t) => (ITEM_TAGS as readonly string[]).includes(t))) fail("unknown tag");
+      return [`$${n}::text[]`, v];
+    case "allergens":
+      if (!Array.isArray(v) || !v.every((t) => (ALLERGENS as readonly string[]).includes(t))) fail("unknown allergen");
       return [`$${n}::text[]`, v];
     case "meals":
       if (!Array.isArray(v) || !v.every((t) => (MEAL_TIMES as readonly string[]).includes(t))) fail("unknown time");

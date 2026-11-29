@@ -25,6 +25,9 @@ import { CATEGORY_ICONS } from "@/components/Icon";
 import { UI_DEFAULTS, DAYS, type UiKey } from "@/lib/ui-strings";
 import {
   ITEM_TAGS,
+  ALLERGENS,
+  ALLERGEN_LABEL,
+  type Allergen,
   MEAL_TIMES,
   PLACEHOLDER_PREFIX,
   filled,
@@ -585,6 +588,14 @@ function ItemRow({ item, handle, open, toggle, categories, onLocal, onDelete }: 
         <ImageInput label="Foto (opsionale, vetëm reale)" value={item.image} onChange={(image) => set({ image }, true)} />
         <Field label="Etiketat">
           <Checks options={ITEM_TAGS} value={item.tags} onChange={(tags) => set({ tags }, true)} labels={TAG_LABEL} />
+        </Field>
+        <Field label="Alergjenët" hint="Kontrollojini para se ta bëni artikullin të dukshëm.">
+          <Checks
+            options={ALLERGENS}
+            value={item.allergens ?? []}
+            onChange={(allergens) => set({ allergens }, true)}
+            labels={Object.fromEntries(ALLERGENS.map((a) => [a, ALLERGEN_LABEL[a].sq])) as Record<Allergen, string>}
+          />
         </Field>
         <Field label="Kur shërbehet" hint="Përdoret nga &ldquo;Gjej tavolinën tënde&rdquo;. Etiketat E lehtë, E ngopur dhe Pije gjithashtu.">
           <Checks options={MEAL_TIMES} value={item.meal_times} onChange={(meal_times) => set({ meal_times }, true)} labels={MEAL_LABEL} />

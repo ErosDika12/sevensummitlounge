@@ -79,6 +79,40 @@ export type Category = { id: number; slug: string; name: Bi; icon: string; sort:
 
 export const ITEM_TAGS = ["vegetarian", "vegan", "spicy", "no_pork", "signature", "breakfast", "light", "filling", "drink"] as const;
 export type ItemTag = (typeof ITEM_TAGS)[number];
+/** The 14 allergens EU and Kosovo food labelling rules name. */
+export const ALLERGENS = [
+  "gluten",
+  "crustaceans",
+  "eggs",
+  "fish",
+  "peanuts",
+  "soy",
+  "milk",
+  "nuts",
+  "celery",
+  "mustard",
+  "sesame",
+  "sulphites",
+  "lupin",
+  "molluscs",
+] as const;
+export type Allergen = (typeof ALLERGENS)[number];
+export const ALLERGEN_LABEL: Record<Allergen, { sq: string; en: string }> = {
+  gluten: { sq: "Gluten", en: "Gluten" },
+  crustaceans: { sq: "Krustace", en: "Crustaceans" },
+  eggs: { sq: "Vezë", en: "Eggs" },
+  fish: { sq: "Peshk", en: "Fish" },
+  peanuts: { sq: "Kikirikë", en: "Peanuts" },
+  soy: { sq: "Soje", en: "Soy" },
+  milk: { sq: "Qumësht", en: "Milk" },
+  nuts: { sq: "Arra", en: "Tree nuts" },
+  celery: { sq: "Selino", en: "Celery" },
+  mustard: { sq: "Mustardë", en: "Mustard" },
+  sesame: { sq: "Susam", en: "Sesame" },
+  sulphites: { sq: "Sulfite", en: "Sulphites" },
+  lupin: { sq: "Lupinë", en: "Lupin" },
+  molluscs: { sq: "Molusqe", en: "Molluscs" },
+};
 export const MEAL_TIMES = ["morning", "lunch", "evening"] as const;
 export type MealTime = (typeof MEAL_TIMES)[number];
 
@@ -90,6 +124,7 @@ export type MenuItem = {
   price_cents: number | null;
   image: ImageRef | null;
   tags: ItemTag[];
+  allergens: Allergen[];
   meal_times: MealTime[];
   sort: number;
   visible: boolean;

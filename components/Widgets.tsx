@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight, MapPin, X } from "lucide-react";
 import { STROKE } from "./Icon";
 import { useKosovoStamp } from "@/lib/use-client";
 import { tr } from "@/lib/i18n";
+import { FACTS } from "@/lib/facts";
 import { DAYS, MONTHS } from "@/lib/ui-strings";
 import type { EventItem, GalleryItem, Lang } from "@/lib/types";
 import type { T } from "@/lib/site";
@@ -146,6 +147,36 @@ export function Gallery({ items, lang, t }: { items: GalleryItem[]; lang: Lang; 
   );
 }
 
+/** Kosovo local "YYYY-MM-DDTHH:MM" to a UTC Date (handles summer time). */
+function kosovoToUtc(local: string): Date {
+  const guess = new Date(local + ":00Z");
+  const shown = new Date(guess.toLocaleString("sv-SE", { timeZone: "Europe/Belgrade" }).replace(" ", "T") + "Z");
+  return new Date(guess.getTime() - (shown.getTime() - guess.getTime()));
+}
+
+/** A one-event calendar file in UTC (RFC 5545), 3 hours long by default. */
+function icsHref(e: EventItem, lang: Lang): string {
+  const fmt = (d: Date) => d.toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+  const start = kosovoToUtc(e.starts_at);
+  const end = new Date(start.getTime() + 3 * 3600 * 1000);
+  const esc = (s: string) => s.replace(/([,;\\])/g, "\\$1").replace(/\n/g, "\\n");
+  const ics = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Seven Summits Lounge//EN",
+    "BEGIN:VEVENT",
+    `UID:event-${e.id}@sevensummitslounge`,
+    `DTSTAMP:${fmt(new Date())}`,
+    `DTSTART:${fmt(start)}`,
+    `DTEND:${fmt(end)}`,
+    `SUMMARY:${esc(tr(e.title, lang)).slice(0, 60)}`,
+    `LOCATION:${esc(`Seven Summits Lounge, ${FACTS.street}, Pejë`)}`,
+    "END:VEVENT",
+    "END:VCALENDAR",
+  ].join("\r\n");
+  return `data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}`;
+}
+
 /** Events list. Past events disappear automatically, even on a cached page. */
 export function EventsList({ events, lang, t, title, label }: { events: EventItem[]; lang: Lang; t: T; title: string; label: string }) {
   const now = useKosovoStamp();
@@ -186,6 +217,14 @@ export function EventsList({ events, lang, t, title, label }: { events: EventIte
                       {tr(e.description, lang)}
                     </p>
                   ) : null}
+                  <p className="event__links">
+                    <a href={`?date=${d}#reserve`} className="textlink">
+                      {lang === "sq" ? "Rezervo për këtë mbrëmje" : "Book for this night"}
+                    </a>
+                    <a href={icsHref(e, lang)} download={`seven-summits-${d}.ics`} className="textlink">
+                      {lang === "sq" ? "Shto në kalendar" : "Add to calendar"}
+                    </a>
+                  </p>
                 </div>
                 {e.poster ? (
                   <div className="frame event__poster">

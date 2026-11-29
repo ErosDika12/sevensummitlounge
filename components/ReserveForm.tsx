@@ -40,8 +40,10 @@ export function ReserveForm({
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const today = useKosovoStamp()?.slice(0, 10) ?? "";
   const qTime = useQueryParam("time");
-  // Date defaults to today and time to the one picked in "Find your table", until the guest changes them.
-  const v: Fields = { ...f, date: f.date || today, time: f.time || (qTime && /^\d{2}:\d{2}$/.test(qTime) ? qTime : "") };
+  const qDate = useQueryParam("date");
+  // Date defaults to the event night (?date=) or today, time to the one picked in "Find your table", until the guest changes them.
+  const eventDate = today && qDate &&/^\d{4}-\d{2}-\d{2}$/.test(qDate) && qDate >= today ? qDate : "";
+  const v: Fields = { ...f, date: f.date || eventDate || today, time: f.time || (qTime && /^\d{2}:\d{2}$/.test(qTime) ? qTime : "") };
   const doneRef = useRef<HTMLDivElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
 

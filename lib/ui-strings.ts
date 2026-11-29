@@ -32,7 +32,10 @@ export const UI_DEFAULTS = {
   callUs: { sq: "Na telefononi", en: "Call us" },
   altitude: { sq: "Lartësia", en: "Altitude" },
   peaksTitle: { sq: "Shtatë majat", en: "The seven summits" },
-  profileCaption: { sq: "Lartësitë e majave në shkallë. Vija ndërmjet tyre është ilustrim.", en: "Summit heights to scale. The line between them is an illustration." },
+  profileCaption: {
+    sq: "Sipas radhës së ngjitjes, nga Kilimanxharo (janar 2018) te Piramida Carstensz, maja e fundit (15 gusht 2019). Lartësitë në shkallë; vija ndërmjet tyre është ilustrim.",
+    en: "In climb order, from Kilimanjaro (January 2018) to Carstensz Pyramid, the last summit (15 August 2019). Heights to scale; the line between them is an illustration.",
+  },
   chapterPeja: { sq: "Nga Peja", en: "From Peja" },
   chapterWalls: { sq: "Në muret tona", en: "On our walls" },
   factSummits: { sq: "maja, një në çdo kontinent", en: "summits, one on every continent" },

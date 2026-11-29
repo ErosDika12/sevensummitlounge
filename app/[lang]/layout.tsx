@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "../site.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { ActionBar } from "@/components/ActionBar";
 import { RevealObserver } from "@/components/client";
 import { isLang } from "@/lib/i18n";
 import { restaurantJsonLd } from "@/lib/seo";
@@ -55,6 +56,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
         <Header lang={lang} t={t} phone={settings.business.phone} phoneE164={settings.business.phoneE164} />
         <main id="main">{children}</main>
         <Footer b={settings.business} hours={hours} lang={lang} t={t} />
+        <ActionBar b={settings.business} lang={lang} t={t} />
         <RevealObserver />
         {preview ? (
           <div className="previewbar" role="status">
