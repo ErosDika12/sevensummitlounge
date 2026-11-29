@@ -145,7 +145,8 @@ function Food({ d, lang }: P) {
             {dishes.map((dish, i) => (
               <li key={dish.key} className={`home-dish${i === 0 ? " home-dish--big" : ""}`}>
                 <div className="home-dish__media">
-                  <Image src={dish.url} alt={dish.alt} width={dish.width} height={dish.height} fill sizes="(min-width: 1024px) 30vw, 90vw" />
+                  {/* The caption below describes the dish, so the image itself is decorative. */}
+                  <Image src={dish.url} alt="" fill sizes="(min-width: 1024px) 30vw, 90vw" />
                 </div>
                 <p className="home-cap">{dish.alt}</p>
               </li>

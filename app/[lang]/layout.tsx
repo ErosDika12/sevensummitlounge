@@ -14,7 +14,8 @@ import { loadSite, uiFor } from "@/lib/site";
 
 // Fraunces: soft, warm display serif. "latin" covers ë and ç.
 // "optional": the headline paints at once (good LCP); the font is cached for every later page view.
-const display = Fraunces({ subsets: ["latin"], axes: ["SOFT", "opsz"], variable: "--font-fraunces", display: "optional" });
+// One weight, no extra axes: the variable file with SOFT/opsz was 118 KB and slowed the first paint.
+const display = Fraunces({ subsets: ["latin"], weight: "400", variable: "--font-fraunces", display: "optional" });
 // Lora: body text. Not on the critical path for the headline, so it is not preloaded.
 const lora = Lora({ subsets: ["latin"], variable: "--font-inter", display: "swap", preload: false });
 

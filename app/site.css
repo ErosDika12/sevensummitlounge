@@ -133,15 +133,20 @@ p { margin: 0; text-wrap: pretty; }
   .brand__name { display: none; }
   .header .header__cta { padding: 0 10px; }
 }
-@media (min-width: 960px) {
-  .nav { display: flex; gap: 24px; }
+@media (min-width: 768px) {
+  .nav { display: flex; gap: 14px; }
   .menubtn { display: none; }
 }
+/* Tablet: the four links, language switch and Rezervo fit once the brand text steps aside. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .brand__name { display: none; }
+}
+@media (min-width: 1024px) { .nav { gap: 24px; } }
 .drawer { position: fixed; inset: var(--header-h) 0 0 0; z-index: 39; background: var(--paper); padding: 24px var(--gutter) 40px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
 .drawer a.drawer__link { font-family: var(--font-display); font-size: 2rem; text-decoration: none; padding: 8px 0; border-bottom: 1px solid var(--stone-1); }
 .drawer .btn--reserve { margin-top: 24px; }
 .drawer__meta { margin-top: 24px; display: grid; gap: 8px; color: var(--stone-3); }
-@media (min-width: 960px) { .drawer { display: none; } }
+@media (min-width: 768px) { .drawer { display: none; } }
 
 /* Altitude indicator: quiet progress line with a number */
 .alt { position: fixed; right: 20px; top: 50%; transform: translateY(-50%); z-index: 30; display: none; flex-direction: column; align-items: flex-end; gap: 12px; pointer-events: none; }
@@ -275,7 +280,7 @@ p { margin: 0; text-wrap: pretty; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--snow); background: rgba(245,242,236,0.1); }
 .field input::-webkit-calendar-picker-indicator { filter: invert(1); opacity: 0.7; }
 .field[data-invalid="true"] input, .field[data-invalid="true"] select { border-color: #f0a58f; }
-.field__hint { font-size: 0.8125rem; color: var(--stone-2); }
+.field__hint { font-size: 0.8125rem; color: var(--stone-3); }
 .field__err { font-size: 0.8125rem; color: #f6b8a6; min-height: 0; }
 .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .form__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 8px; }
