@@ -565,3 +565,7 @@ body { background-image: url("/grain.png"); background-size: 160px 160px; }
   .tl--flip .tl__fig { order: -1; }
 }
 .hero--full::after { display: none; }
+.space__bg::before { content: "Seven Summits\A Seven Summits\A Seven Summits"; white-space: pre; }
+/* v4: photos carry the mood; the contour overlay stays only behind the reservation section */
+.section--dark::before { display: none; }
+#reserve.section--dark::before { display: block; }

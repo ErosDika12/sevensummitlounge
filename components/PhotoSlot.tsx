@@ -15,6 +15,7 @@ export function PhotoSlot({
   lang,
   sizes = "(min-width: 1024px) 33vw, 100vw",
   priority = false,
+  decorative = false,
   className = "",
 }: {
   photo?: Photo | null;
@@ -26,6 +27,8 @@ export function PhotoSlot({
   lang: Lang;
   sizes?: string;
   priority?: boolean;
+  /** True when a visible caption already describes the photo (avoids repeating it to screen readers). */
+  decorative?: boolean;
   className?: string;
 }) {
   if (!photo)
@@ -36,7 +39,7 @@ export function PhotoSlot({
     );
   const set = (ext: string) => photo.widths.map((w) => `${photo.src}-${w}.${ext} ${w}w`).join(", ");
   const largest = photo.widths[photo.widths.length - 1];
-  const text = photo.alt[lang] || alt;
+  const text = decorative ? "" : photo.alt[lang] || alt;
   return (
     <div className={`slot ${priority ? "" : "reveal-img"} ${className}`} style={{ aspectRatio: ratio, backgroundImage: `url(${photo.blur})` }}>
       <picture>

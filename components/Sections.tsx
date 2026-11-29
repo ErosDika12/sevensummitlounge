@@ -287,11 +287,7 @@ export function Spaces({ d, lang }: P) {
       </h2>
       {items.map((s, i) => (
         <article key={s.slot} className={`space${i % 2 ? " space--flip" : ""}`} aria-labelledby={`space-${s.slot}`}>
-          <div className="space__bg" aria-hidden="true">
-            <span>Seven Summits</span>
-            <span>Seven Summits</span>
-            <span>Seven Summits</span>
-          </div>
+          <div className="space__bg" aria-hidden="true" />
           <div className="space__media">
             <PhotoSlot photo={pick(s.slot)} ratio="4 / 5" tone={i === 1 ? "river" : i === 2 ? "wood" : "navy"} lang={lang} alt={tr(s.name, lang)} label={tr(s.placeholder, lang)} sizes="(min-width: 1024px) 50vw, 100vw" />
           </div>
@@ -317,7 +313,7 @@ function FoodStrip({ lang }: { lang: Lang }) {
     <ul className="strip">
       {list.map((p) => (
         <li key={p.file}>
-          <PhotoSlot photo={p} ratio="4 / 5" lang={lang} alt="" sizes="(min-width: 1024px) 30vw, 70vw" />
+          <PhotoSlot photo={p} ratio="4 / 5" lang={lang} alt="" decorative sizes="(min-width: 1024px) 30vw, 70vw" />
           <p className="strip__cap">{p.alt[lang]}</p>
         </li>
       ))}
