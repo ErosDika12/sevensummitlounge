@@ -33,7 +33,7 @@ export function OpenBadge({ hours, closures, t }: { hours: Hours[]; closures: Cl
 /** Fades sections in once as they enter the viewport. Skipped entirely for reduced motion. */
 export function RevealObserver() {
   useEffect(() => {
-    const els = Array.from(document.querySelectorAll<HTMLElement>(".reveal:not(.is-in)"));
+    const els = Array.from(document.querySelectorAll<HTMLElement>(".reveal:not(.is-in), .reveal-img:not(.is-in)"));
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
       els.forEach((el) => el.classList.add("is-in"));
       return;
@@ -59,7 +59,7 @@ export function RevealObserver() {
  * The Ascent: 0 m at the top of the page, 8,848 m at the reservation section.
  * A thin progress line with a number. Hidden below 1280 px wide.
  */
-export function AltitudeIndicator({ label }: { label: string }) {
+export function AltitudeIndicator({ label, lang }: { label: string; lang: "sq" | "en" }) {
   const [p, setP] = useState(0);
   const [dark, setDark] = useState(false);
   useEffect(() => {
@@ -88,7 +88,7 @@ export function AltitudeIndicator({ label }: { label: string }) {
   const meters = Math.round(p * 8848);
   return (
     <div className="alt" data-dark={dark} aria-hidden="true">
-      <span className="alt__val">{meters.toLocaleString("en-GB")} m</span>
+      <span className="alt__val">{meters.toLocaleString(lang === "sq" ? "de-DE" : "en-GB")} m</span>
       <div className="alt__track">
         <div className="alt__fill" style={{ ["--p" as string]: p }} />
       </div>

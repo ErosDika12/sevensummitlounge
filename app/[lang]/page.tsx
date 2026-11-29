@@ -6,6 +6,7 @@ import {
   FindYourTableSection,
   Hero,
   MenuPreview,
+  PullQuote,
   Place,
   Reserve,
   Reviews,
@@ -30,9 +31,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const p = { d, lang, t };
   return (
     <>
-      <AltitudeIndicator label={t.altitude} />
+      <AltitudeIndicator label={t.altitude} lang={lang} />
       <Hero {...p} />
       <Story {...p} />
+      <PullQuote {...p} />
       <MenuPreview {...p} />
       <FindYourTableSection {...p} />
       <Place {...p} />
