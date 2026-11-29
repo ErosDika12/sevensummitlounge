@@ -33,6 +33,8 @@ a { color: inherit; }
 .a-nav:hover { background: rgba(14,42,71,0.06); color: var(--ink); }
 .a-nav[aria-current="page"] { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--line); font-weight: 500; }
 .a-nav__count { margin-left: auto; font-size: 12px; background: var(--navy); color: #fff; border-radius: 4px; padding: 0 6px; }
+.a-nav--main { min-height: 44px; font-size: 15px; font-weight: 500; color: var(--ink); }
+.a-nav--more { min-height: 36px; font-size: 13px; color: var(--muted); }
 .a-group { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 16px 10px 6px; }
 .a-top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px; background: rgba(251,250,248,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .a-top__title { font-weight: 600; margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -148,3 +150,14 @@ a { color: inherit; }
 .a-skel { height: 52px; border-radius: 8px; background: linear-gradient(90deg, #f1eee9, #f7f5f2, #f1eee9); background-size: 200% 100%; animation: askel 1.2s ease infinite; }
 @keyframes askel { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .a-skel, .a-spin { animation: none; } }
+
+.a-fold { padding: 0; }
+.a-fold > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: 12px 20px; font-size: 15px; font-weight: 600; }
+.a-fold > summary::-webkit-details-marker { display: none; }
+.a-fold > summary::after { content: "+"; margin-left: auto; color: var(--muted); font-weight: 400; }
+.a-fold[open] > summary::after { content: "−"; }
+.a-fold[open] > summary { border-bottom: 1px solid var(--line); }
+.a-fold__body { padding: 16px 20px 20px; }
+.a-links { display: grid; gap: 8px; }
+@media (min-width: 640px) { .a-links { grid-template-columns: 1fr 1fr; } }
+.a-links .a-btn { justify-content: flex-start; min-height: 44px; }

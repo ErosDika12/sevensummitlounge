@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Facts, Peaks } from "@/components/Sections";
-import { href, isLang, tr } from "@/lib/i18n";
+import { PhotoCaption, PhotoSlot } from "@/components/PhotoSlot";
+import { CLIMB } from "@/lib/climb";
+import { formatDate, formatMeters, href, isLang, tr } from "@/lib/i18n";
+import { photosFor } from "@/lib/media";
 import { pageMetadata } from "@/lib/seo";
 import { loadSite, uiFor } from "@/lib/site";
 import { filled } from "@/lib/types";
@@ -23,28 +25,18 @@ export default async function StoryPage({ params }: PageProps<"/[lang]/story">) 
   // Until Arianit and Mrika send the full text, use the verified short version from the homepage.
   const body = filled(tr(s.body, lang)) ? tr(s.body, lang) : tr(d.settings.home.storyBody, lang);
   const paras = body.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
-
-  // Chapters: each paragraph is one, with the completion date set large after the first.
-  type Chapter = { title: string; big?: string; text: string };
-  const chapters: Chapter[] = paras.map((text, i) => ({
-    title: i === 0 ? t.chapterPeja : i === paras.length - 1 && paras.length > 1 ? t.chapterWalls : "",
-    text,
-  }));
-  chapters.splice(Math.min(1, chapters.length), 0, {
-    title: t.factDate,
-    big: lang === "sq" ? "15.08.2019" : "15 Aug 2019",
-    text: t.factAge.charAt(0).toUpperCase() + t.factAge.slice(1) + ".",
-  });
+  const opening = s.opening ? tr(s.opening, lang) : tr(s.title, lang);
+  const summitPhotos = photosFor("summit");
 
   return (
     <>
       <section className="section section--dark on-dark" style={{ paddingBottom: 96 }}>
         <div className="wrap">
           <p className="label">
-            <span>{t.navStory}</span>
+            <span>{tr(s.title, lang)}</span>
           </p>
-          <h1 className="h1" style={{ maxWidth: "16ch" }}>
-            {tr(s.title, lang)}
+          <h1 className="h1" style={{ maxWidth: "18ch" }}>
+            {opening}
           </h1>
           <p className="lead" style={{ marginTop: 24 }}>
             {tr(s.intro, lang)}
@@ -53,41 +45,80 @@ export default async function StoryPage({ params }: PageProps<"/[lang]/story">) 
           <Peaks d={d} lang={lang} t={t} level={2} />
         </div>
       </section>
-      <section className="section" aria-label={t.navStory}>
+
+      <section className="section" aria-labelledby="timeline-title">
+        <div className="wrap">
+          <h2 className="h2" id="timeline-title">
+            {lang === "sq" ? "Shtatë majat, me radhë" : "The seven summits, in order"}
+          </h2>
+          <ol className="timeline">
+            {CLIMB.map((c, i) => {
+              const peak = d.peaks.find((p) => p.peak === c.peak);
+              const photo = summitPhotos.find((p) => p.file.startsWith(`summit-${c.slug}`)) ?? null;
+              const name = lang === "sq" ? c.sq : c.peak;
+              return (
+                <li key={c.slug} className={`tl reveal${i % 2 ? " tl--flip" : ""}`}>
+                  <div className="tl__text">
+                    <p className="tl__no" aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </p>
+                    <h3 className="tl__peak">{name}</h3>
+                    <p className="tl__meta">
+                      {peak ? (
+                        <>
+                          {tr(peak.continent, lang)} · <span className="num">{formatMeters(peak.height_m, lang)}</span> ·{" "}
+                        </>
+                      ) : null}
+                      <time dateTime={c.date}>{formatDate(c.date, lang)}</time>
+                    </p>
+                    {i === CLIMB.length - 1 ? (
+                      <p className="muted">{lang === "sq" ? "Maja e fundit. Mrika ishte 17 vjeçe." : "The last summit. Mrika was 17."}</p>
+                    ) : null}
+                    {photo ? (
+                      <div className="tl__capdesk">
+                        <PhotoCaption lang={lang} text={photo.alt[lang]} beside />
+                      </div>
+                    ) : null}
+                  </div>
+                  <figure className="tl__fig">
+                    <PhotoSlot
+                      photo={photo}
+                      ratio="3 / 2"
+                      tone={i % 2 ? "river" : "navy"}
+                      lang={lang}
+                      alt={name}
+                      label={lang === "sq" ? `Foto nga maja: ${name}` : `Summit photo: ${name}`}
+                      sizes="(min-width: 1024px) 45vw, 100vw"
+                    />
+                    {photo ? (
+                      <figcaption className="tl__capmob">
+                        <PhotoCaption lang={lang} text={photo.alt[lang]} />
+                      </figcaption>
+                    ) : null}
+                  </figure>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section section--paper" aria-label={t.navStory}>
         <div className="wrap chapters">
-          {chapters.map((c, i) => (
+          {paras.map((text, i) => (
             <article key={i} className="chapter reveal">
               <header className="chapter__label">
                 <div className="chapter__no" aria-hidden="true">
                   {String(i + 1).padStart(2, "0")}
                 </div>
-                {c.title ? <h2 className="chapter__title">{c.title}</h2> : null}
+                <h2 className="chapter__title">{i === 0 ? t.chapterPeja : i === paras.length - 1 ? t.chapterWalls : ""}</h2>
               </header>
               <div>
-                {c.big ? (
-                  <p className="chapter__big" aria-hidden="true" style={{ marginBottom: 24, maxWidth: "none" }}>
-                    {c.big}
-                  </p>
-                ) : null}
-                <p className={i === 0 ? "lead" : undefined}>{c.text}</p>
+                <p className={i === 0 ? "lead" : undefined}>{text}</p>
               </div>
             </article>
           ))}
         </div>
-        {d.storyPhotos.length ? (
-          <div className="wrap" style={{ marginTop: 64 }}>
-            <div className="grid">
-              {d.storyPhotos.map((p) => (
-                <figure key={p.id} style={{ margin: 0 }}>
-                  <div className="frame reveal-img" style={{ aspectRatio: "4 / 5" }}>
-                    <Image src={p.image.url} alt={tr(p.alt, lang)} width={p.image.width} height={p.image.height} sizes="(min-width: 768px) 33vw, 50vw" />
-                  </div>
-                  {tr(p.caption, lang) ? <figcaption className="muted" style={{ fontSize: "0.875rem", marginTop: 8 }}>{tr(p.caption, lang)}</figcaption> : null}
-                </figure>
-              ))}
-            </div>
-          </div>
-        ) : null}
         <div className="wrap" style={{ marginTop: 64 }}>
           <Link href={`${href(lang, "/")}#reserve`} className="btn btn--reserve">
             {t.reserve}

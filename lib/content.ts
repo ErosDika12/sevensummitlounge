@@ -12,6 +12,7 @@ import type {
   Review,
   Settings,
   StoryPhoto,
+  Ritual,
 } from "./types";
 
 export async function getSettings(): Promise<Settings> {
@@ -53,9 +54,13 @@ export async function getStoryPhotos(): Promise<StoryPhoto[]> {
 
 export async function getEvents(upcomingOnly: boolean): Promise<EventItem[]> {
   return query<EventItem>(
-    `SELECT id, to_char(starts_at AT TIME ZONE 'Europe/Belgrade','YYYY-MM-DD"T"HH24:MI') AS starts_at, title, description, poster, alt
+    `SELECT id, to_char(starts_at AT TIME ZONE 'Europe/Belgrade','YYYY-MM-DD"T"HH24:MI') AS starts_at, title, description, poster, alt, kind
      FROM events ${upcomingOnly ? "WHERE starts_at >= now() - interval '6 hours'" : ""} ORDER BY starts_at`
   );
+}
+
+export async function getRituals(all = false): Promise<Ritual[]> {
+  return query<Ritual>(`SELECT * FROM rituals ${all ? "" : "WHERE visible"} ORDER BY sort, id`);
 }
 
 export async function getReviews(all = false): Promise<Review[]> {
@@ -71,7 +76,7 @@ export async function getRatings(all = false): Promise<Rating[]> {
 
 /** Everything the public site needs, in one round of parallel queries. */
 export async function getSiteData() {
-  const [settings, hours, closures, categories, items, gallery, peaks, storyPhotos, events, reviews, ratings] =
+  const [settings, hours, closures, categories, items, gallery, peaks, storyPhotos, events, reviews, ratings, rituals] =
     await Promise.all([
       getSettings(),
       getHours(),
@@ -84,6 +89,7 @@ export async function getSiteData() {
       getEvents(true),
       getReviews(),
       getRatings(),
+      getRituals(),
     ]);
   const visibleCats = new Set(categories.map((c) => c.id));
   return {
@@ -98,6 +104,7 @@ export async function getSiteData() {
     events,
     reviews,
     ratings,
+    rituals,
   };
 }
 export type SiteData = Awaited<ReturnType<typeof getSiteData>>;

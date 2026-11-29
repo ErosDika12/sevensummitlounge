@@ -6,7 +6,7 @@ import type { Closure, Hours } from "@/lib/types";
 import type { T } from "@/lib/site";
 
 /** "Open now" reads the admin hours and closures, in Kosovo time. Rendered after mount so cached pages stay correct. */
-export function OpenBadge({ hours, closures, t }: { hours: Hours[]; closures: Closure[]; t: T }) {
+export function OpenBadge({ hours, closures, t, lang, closes }: { hours: Hours[]; closures: Closure[]; t: T; lang: "sq" | "en"; closes: string }) {
   const [s, setS] = useState<OpenState | null>(null);
   useEffect(() => {
     const tick = () => setS(openState(hours, closures));
@@ -19,13 +19,9 @@ export function OpenBadge({ hours, closures, t }: { hours: Hours[]; closures: Cl
     <p className="hero__status" aria-live="polite">
       <span className="badge" data-open={s.open}>
         <span className="badge__dot" aria-hidden="true" />
-        {s.open ? t.openNow : t.closedNow}
+        {s.open ? `${t.openNow}, ${lang === "sq" ? "mbyll në" : "closes at"} ${closes}` : t.closedNow}
       </span>
-      <span>
-        {s.today
-          ? `${t.today} ${s.today.opens} - ${s.today.closes}`
-          : t.closedToday}
-      </span>
+      {s.open ? null : <span>{s.today ? `${t.today} ${s.today.opens} - ${s.today.closes}` : t.closedToday}</span>}
     </p>
   );
 }

@@ -20,7 +20,7 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
-    localPatterns: [{ pathname: "/uploads/**" }],
+    localPatterns: [{ pathname: "/uploads/**" }, { pathname: "/media/**" }],
   },
   async headers() {
     return [

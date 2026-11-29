@@ -27,12 +27,15 @@ import {
   ITEM_TAGS,
   ALLERGENS,
   ALLERGEN_LABEL,
+  EVENT_KINDS,
+  EVENT_KIND_LABEL,
   type Allergen,
   MEAL_TIMES,
   PLACEHOLDER_PREFIX,
   filled,
   type Bi,
   type Category,
+  type EventKind,
   type HomeContent,
   type ImageRef,
   type ItemTag,
@@ -40,7 +43,10 @@ import {
   type MenuItem,
   type PageKey,
   type Reservation,
+  type Ritual,
+  type Seasonal,
   type Settings,
+  type Space,
 } from "@/lib/types";
 
 const EMPTY: Bi = { sq: "", en: "" };
@@ -833,7 +839,7 @@ export function HeroSection({ data, setData }: SectionProps) {
   };
   return (
     <>
-      <Head title="Foto ose video kryesore" sub="Foto reale e tarracës ose e lumit. Video është opsionale: e shkurtër, pa zë, nën 3 MB." right={<SaveBadge state={state} error={error} />} />
+      <Head title="Foto ose video kryesore" sub="Foto reale e taracës ose e lumit. Video është opsionale: e shkurtër, pa zë, nën 3 MB." right={<SaveBadge state={state} error={error} />} />
       <div className="a-block a-fields">
         <ImageInput label="Foto kryesore" value={h.image} onChange={(image) => set({ ...h, image })} />
         <BiInput label="Përshkrimi i fotos (për lexuesit e ekranit)" value={h.alt} onChange={(alt) => set({ ...h, alt })} required />
@@ -890,7 +896,7 @@ function PhotoAdder({ table, extra, reload }: { table: "gallery" | "story_photos
         <>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={img.url} alt="" className="a-img__preview" />
-          <BiInput label="Çfarë tregon fotoja (e detyrueshme)" value={alt} onChange={setAlt} required hint="P.sh. Tarraca buzë lumit në mbrëmje." />
+          <BiInput label="Çfarë tregon fotoja (e detyrueshme)" value={alt} onChange={setAlt} required hint="P.sh. Taraca buzë lumit në mbrëmje." />
           <div className="a-actions">
             <button
               type="button"
@@ -919,7 +925,7 @@ function PhotoAdder({ table, extra, reload }: { table: "gallery" | "story_photos
   );
 }
 
-const GROUPS: Record<string, string> = { terrace: "Tarraca", interior: "Brenda", river: "Lumi", winter: "Dimri", food: "Ushqimi", team: "Ekipi" };
+const GROUPS: Record<string, string> = { terrace: "Taraca", interior: "Brenda", river: "Lumi", winter: "Dimri", food: "Ushqimi", team: "Ekipi" };
 
 function PhotoRow({ table, row, handle, onLocal, onDelete, withGroup, withCaption }: {
   table: string;
@@ -967,7 +973,7 @@ export function GallerySection({ data, setData, reload }: SectionProps) {
   const remove = useRemove("gallery", reload);
   return (
     <>
-      <Head title="Galeria" sub="Tarraca, salla, lumi, dimri. Zvarritni për renditje." />
+      <Head title="Galeria" sub="Taraca, salla, lumi, dimri. Zvarritni për renditje." />
       <PhotoAdder table="gallery" extra={{ grp: "terrace" }} reload={reload} />
       <SortableList
         items={data.gallery}
@@ -1084,7 +1090,7 @@ export function EventsSection({ data, setData, reload }: SectionProps) {
   const now = new Date().toISOString().slice(0, 16);
   return (
     <>
-      <Head title="Mbrëmjet" sub="Muzikë, DJ dhe evente. Mbrëmjet e kaluara fshihen vetë nga faqja. Kur nuk ka asnjë, seksioni nuk shfaqet." />
+      <Head title="Ngjarjet" sub="Muzikë, DJ dhe evente. Mbrëmjet e kaluara fshihen vetë nga faqja. Kur nuk ka asnjë, seksioni nuk shfaqet." />
       <div className="a-block a-fields">
         <h2>Shto mbrëmje</h2>
         <TextInput label="Data dhe ora" type="datetime-local" value={draft.starts_at} onChange={(starts_at) => setDraft({ ...draft, starts_at })} />
@@ -1129,6 +1135,15 @@ function EventRow({ ev, past, onLocal, onDelete }: { ev: AdminData["events"][num
       <div className="a-fields">
         <TextInput label="Data dhe ora" type="datetime-local" value={ev.starts_at} onChange={(starts_at) => set({ starts_at })} />
         <BiInput label="Titulli" value={ev.title} onChange={(title) => set({ title })} required />
+        <Field label="Lloji">
+          <select className="a-select" value={ev.kind} onChange={(e) => set({ kind: e.target.value as EventKind }, true)}>
+            {EVENT_KINDS.map((k) => (
+              <option key={k} value={k}>
+                {EVENT_KIND_LABEL[k].sq}
+              </option>
+            ))}
+          </select>
+        </Field>
         <BiInput label="Përshkrimi" value={ev.description} onChange={(description) => set({ description })} multiline />
         <ImageInput label="Posteri" value={ev.poster} onChange={(poster) => set({ poster }, true)} />
         {ev.poster ? <BiInput label="Çfarë shkruan posteri (për lexuesit e ekranit)" value={ev.alt} onChange={(alt) => set({ alt })} /> : null}
@@ -1140,6 +1155,185 @@ function EventRow({ ev, past, onLocal, onDelete }: { ev: AdminData["events"][num
         </div>
       </div>
     </Expand>
+  );
+}
+
+/* ---------- Offers (weekly rituals and seasonal offer) ---------- */
+
+const EMPTY_SEASONAL: Seasonal = { active: false, label: EMPTY, title: EMPTY, text: EMPTY, image: null };
+
+export function OffersSection({ data, setData, reload }: SectionProps) {
+  const remove = useRemove("rituals", reload);
+  return (
+    <>
+      <Head title="Ofertat" sub="Ritualet e javës dhe një ofertë sezonale që shfaqen në faqe." />
+      <div className="a-block">
+        <h2>Ritualet e javës</h2>
+        <p className="a-help">Shtoni vetëm oferta të vërteta. Blloku në faqe shfaqet kur ka të paktën një.</p>
+        <SortableList
+          items={data.rituals}
+          onReorder={(ids) => reorder("rituals", ids, reload)}
+          render={(r, handle) => (
+            <RitualRow key={r.id} r={r} handle={handle} onLocal={(p) => setData({ ...data, rituals: patchList(data.rituals, r.id, p) })} onDelete={() => remove(r.id, r.title.sq)} />
+          )}
+        />
+      </div>
+      <RitualAdder reload={reload} />
+      <SeasonalEditor data={data} setData={setData} />
+    </>
+  );
+}
+
+function RitualAdder({ reload }: Pick<SectionProps, "reload">) {
+  const [draft, setDraft] = useState<{ title: Bi; schedule: Bi; description: Bi }>({ title: EMPTY, schedule: EMPTY, description: EMPTY });
+  const toast = useToast();
+  const valid = draft.title.sq.trim() && draft.title.en.trim() && draft.schedule.sq.trim() && draft.schedule.en.trim();
+  return (
+    <div className="a-block a-fields">
+      <h2>Shto ritual</h2>
+      <BiInput label="Titulli" value={draft.title} onChange={(title) => setDraft({ ...draft, title })} required />
+      <BiInput label="Orari" value={draft.schedule} onChange={(schedule) => setDraft({ ...draft, schedule })} required hint="P.sh. Çdo të shtunë, 10:00-13:00" />
+      <BiInput label="Përshkrimi (opsional)" value={draft.description} onChange={(description) => setDraft({ ...draft, description })} multiline />
+      <div>
+        <button
+          type="button"
+          className="a-btn a-btn--primary"
+          disabled={!valid}
+          onClick={async () => {
+            try {
+              await api("POST", "/api/admin/c/rituals", { ...draft, visible: true });
+              setDraft({ title: EMPTY, schedule: EMPTY, description: EMPTY });
+              await reload();
+            } catch (e) {
+              toast({ text: e instanceof Error ? e.message : "Nuk u shtua." });
+            }
+          }}
+        >
+          <Plus size={16} strokeWidth={S} aria-hidden="true" /> Shto
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function RitualRow({ r, handle, onLocal, onDelete }: { r: Ritual; handle: React.ReactNode; onLocal: (p: Partial<Ritual>) => void; onDelete: () => void }) {
+  const [open, setOpen] = useState(false);
+  const { save, state, error } = useRowSave("rituals", r.id);
+  const set = (p: Partial<Ritual>, now = false) => {
+    onLocal(p);
+    save(p as Record<string, unknown>, now);
+  };
+  return (
+    <Expand
+      handle={handle}
+      open={open}
+      onToggle={() => setOpen(!open)}
+      hidden={!r.visible}
+      title={r.title.sq || "Pa titull"}
+      meta={[r.schedule.sq, !r.visible ? "e fshehur" : ""].filter(Boolean).join(" · ")}
+      right={
+        <button type="button" className="a-btn a-btn--ghost a-btn--icon" aria-label={r.visible ? "Fshihe" : "Shfaqe"} onClick={() => set({ visible: !r.visible }, true)}>
+          {r.visible ? <Eye size={16} strokeWidth={S} aria-hidden="true" /> : <EyeOff size={16} strokeWidth={S} aria-hidden="true" />}
+        </button>
+      }
+    >
+      <div className="a-fields">
+        <BiInput label="Titulli" value={r.title} onChange={(title) => set({ title })} required />
+        <BiInput label="Orari" value={r.schedule} onChange={(schedule) => set({ schedule })} hint="P.sh. Çdo të shtunë, 10:00-13:00" />
+        <BiInput label="Përshkrimi (opsional)" value={r.description} onChange={(description) => set({ description })} multiline />
+        <div className="a-actions" style={{ justifyContent: "space-between" }}>
+          <button type="button" className="a-btn a-btn--danger" onClick={onDelete}>
+            <Trash2 size={16} strokeWidth={S} aria-hidden="true" /> Fshi
+          </button>
+          <SaveBadge state={state} error={error} />
+        </div>
+      </div>
+    </Expand>
+  );
+}
+
+function SeasonalEditor({ data, setData }: Pick<SectionProps, "data" | "setData">) {
+  const { value, set, state, error } = useSetting("seasonal", data, setData);
+  const s = value ?? EMPTY_SEASONAL;
+  const up = (patch: Partial<Seasonal>) => set({ ...s, ...patch });
+  return (
+    <div className="a-block a-fields">
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+        <h2>Oferta sezonale</h2>
+        <SaveBadge state={state} error={error} />
+      </div>
+      <p className="a-help">Shfaqet në faqe vetëm kur është aktive dhe ka titull.</p>
+      <div className="a-actions">
+        <Toggle label="Aktive" checked={s.active} onChange={(active) => up({ active })} />
+      </div>
+      <BiInput label="Etiketa e vogël" value={s.label} onChange={(label) => up({ label })} hint="P.sh. Dimër" />
+      <BiInput label="Titulli" value={s.title} onChange={(title) => up({ title })} />
+      <BiInput label="Teksti" value={s.text} onChange={(text) => up({ text })} multiline />
+      <ImageInput label="Foto (opsionale)" value={s.image} onChange={(image) => up({ image })} />
+    </div>
+  );
+}
+
+/* ---------- Page (spaces and jump links) ---------- */
+
+const JUMP_LINKS: { id: string; label: string }[] = [
+  { id: "home", label: "Faqja kryesore" },
+  { id: "hero", label: "Foto ose video kryesore" },
+  { id: "story", label: "Historia" },
+  { id: "gallery", label: "Galeria" },
+  { id: "business", label: "Kontakti dhe adresa" },
+  { id: "hours", label: "Orari dhe pushimet" },
+];
+
+export function PageSection({ data, setData, go }: SectionProps) {
+  return (
+    <>
+      <Head title="Faqja" sub="Hapësirat e lokalit dhe lidhjet te pjesët e tjera të faqes." />
+      <details className="a-block a-fold" open>
+        <summary>Hapësirat</summary>
+        <div className="a-fold__body">
+          <SpacesEditor data={data} setData={setData} />
+        </div>
+      </details>
+      <details className="a-block a-fold">
+        <summary>Seksionet e tjera të faqes</summary>
+        <div className="a-fold__body a-links">
+          {JUMP_LINKS.map((l) => (
+            <button key={l.id} type="button" className="a-btn" onClick={() => go(l.id)}>
+              {l.label}
+            </button>
+          ))}
+        </div>
+      </details>
+    </>
+  );
+}
+
+function SpacesEditor({ data, setData }: Pick<SectionProps, "data" | "setData">) {
+  const { value, set, state, error } = useSetting("spaces", data, setData);
+  if (!value) return <div className="a-note a-note--info">Hapësirat nuk janë ende të ruajtura.</div>;
+  const setItem = (i: number, patch: Partial<Space>) => set({ items: value.items.map((x, j) => (j === i ? { ...x, ...patch } : x)) });
+  return (
+    <div className="a-fields">
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+        <p className="a-help" style={{ margin: 0 }}>Ndryshoni emrin, tekstin dhe placeholder-in. Numri i hapësirave është i fiksuar.</p>
+        <SaveBadge state={state} error={error} />
+      </div>
+      {value.items.map((sp, i) => (
+        <div key={sp.slot} className="a-item">
+          <div className="a-item__head">
+            <span className="a-item__title" style={{ cursor: "default" }}>
+              {sp.name.sq || sp.slot}
+            </span>
+          </div>
+          <div className="a-item__body a-fields">
+            <BiInput label="Emri (i shkurtër, me shkronja të mëdha)" value={sp.name} onChange={(name) => setItem(i, { name })} required hint="P.sh. TARACA" />
+            <BiInput label="Teksti" value={sp.text} onChange={(text) => setItem(i, { text })} multiline required />
+            <BiInput label="Teksti përkohësh (placeholder)" value={sp.placeholder} onChange={(placeholder) => setItem(i, { placeholder })} multiline />
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }
 

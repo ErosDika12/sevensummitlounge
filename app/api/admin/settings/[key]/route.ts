@@ -1,7 +1,7 @@
 import { adminRoute, json } from "@/lib/api";
 import { query } from "@/lib/db";
 
-const KEYS = ["business", "home", "story", "hero", "seo", "legal", "ui"];
+const KEYS = ["business", "home", "story", "hero", "seo", "legal", "ui", "spaces", "seasonal"];
 const EM_DASH = String.fromCharCode(0x2014);
 
 export const PUT = adminRoute<{ params: Promise<{ key: string }> }>(async (req, ctx) => {

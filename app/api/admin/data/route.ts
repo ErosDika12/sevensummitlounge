@@ -9,6 +9,7 @@ import {
   getPeaks,
   getRatings,
   getReviews,
+  getRituals,
   getSettings,
   getStoryPhotos,
 } from "@/lib/content";
@@ -18,7 +19,7 @@ export const GET = adminRoute(async (_req, _ctx, admin) => {
   // Privacy policy: reservations are kept 90 days after the reservation date.
   await query("DELETE FROM reservations WHERE res_date < current_date - 90");
   await query("DELETE FROM trash WHERE deleted_at < now() - interval '30 days'");
-  const [settings, hours, closures, categories, items, gallery, peaks, storyPhotos, events, reviews, ratings, reservations] =
+  const [settings, hours, closures, categories, items, gallery, peaks, storyPhotos, events, reviews, ratings, reservations, rituals] =
     await Promise.all([
       getSettings(),
       getHours(),
@@ -36,6 +37,7 @@ export const GET = adminRoute(async (_req, _ctx, admin) => {
                 to_char(created_at AT TIME ZONE 'Europe/Belgrade','YYYY-MM-DD HH24:MI') AS created_at
          FROM reservations ORDER BY (status = 'new') DESC, res_date DESC, res_time DESC LIMIT 300`
       ),
+      getRituals(true),
     ]);
   return json({
     admin: admin.email,
@@ -51,5 +53,6 @@ export const GET = adminRoute(async (_req, _ctx, admin) => {
     reviews,
     ratings,
     reservations,
+    rituals,
   });
 });

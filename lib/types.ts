@@ -44,7 +44,26 @@ export type HomeContent = {
   reserveSuccess: Bi;
 };
 
-export type StoryPage = { title: Bi; intro: Bi; body: Bi };
+export type StoryPage = { title: Bi; intro: Bi; body: Bi; opening?: Bi };
+
+/** A part of the venue shown as its own destination (Spaces section). `slot` picks photos from `npm run media`. */
+export type Space = { slot: string; name: Bi; text: Bi; placeholder: Bi };
+export type Spaces = { items: Space[] };
+
+/** One highlighted block the owners switch on for a season or a night. Hidden unless active and titled. */
+export type Seasonal = { active: boolean; label: Bi; title: Bi; text: Bi; image: ImageRef | null };
+
+/** A real recurring offer (happy hour, weekend brunch, music night). */
+export type Ritual = { id: number; title: Bi; schedule: Bi; description: Bi; visible: boolean; sort: number };
+
+export const EVENT_KINDS = ["music_live", "dj", "sport", "evening"] as const;
+export type EventKind = (typeof EVENT_KINDS)[number];
+export const EVENT_KIND_LABEL: Record<EventKind, Bi> = {
+  music_live: { sq: "Muzikë live", en: "Live music" },
+  dj: { sq: "DJ", en: "DJ" },
+  sport: { sq: "Sport", en: "Sport" },
+  evening: { sq: "Mbrëmje", en: "Evening" },
+};
 
 export type HeroMedia = {
   image: ImageRef | null;
@@ -70,6 +89,8 @@ export type Settings = {
   seo: Seo;
   legal: Legal;
   ui?: Partial<Record<string, Bi>>;
+  spaces?: Spaces;
+  seasonal?: Seasonal;
 };
 
 export type Hours = { weekday: number; opens: string; closes: string; closed: boolean };
@@ -135,7 +156,7 @@ export type MenuItem = {
 export type GalleryItem = { id: number; image: ImageRef; alt: Bi; grp: string; sort: number };
 export type Peak = { id: number; peak: string; continent: Bi; height_m: number; year: number | null; sort: number };
 export type StoryPhoto = { id: number; image: ImageRef; alt: Bi; caption: Bi; sort: number };
-export type EventItem = { id: number; starts_at: string; title: Bi; description: Bi; poster: ImageRef | null; alt: Bi };
+export type EventItem = { id: number; starts_at: string; title: Bi; description: Bi; poster: ImageRef | null; alt: Bi; kind: EventKind };
 export type Review = {
   id: number;
   reviewer_name: string;

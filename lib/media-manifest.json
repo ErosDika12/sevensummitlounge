@@ -1,4 +1,277 @@
 {
-  "photos": [],
+  "photos": [
+    {
+      "file": "event-candle-table.jpg",
+      "slot": "event",
+      "src": "/media/web/event-candle-table",
+      "widths": [
+        640,
+        1280,
+        2000
+      ],
+      "width": 2560,
+      "height": 1677,
+      "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoQAAoAA4BaJZACdAECv8UaKkUAAP59ZX83x8i5ukgNwcpcgsV4v9hgWj0IdAxR7pQ+2j1CuOMPv0xp1WDnC6HDtZPvMy2Po/tWgN5IsRhF9Y9vQAA=",
+      "alt": {
+        "sq": "Qirinj dhe lule në një tryezë mbrëmjeje",
+        "en": "Candles and flowers on an evening table"
+      }
+    },
+    {
+      "file": "food-breakfast-pan.jpg",
+      "slot": "food",
+      "src": "/media/web/food-breakfast-pan",
+      "widths": [
+        640,
+        1280,
+        2000
+      ],
+      "width": 2012,
+      "height": 2560,
+      "blur": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAABQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdDiMxyhCMXqdgMOUvWSrgAP7cZ5fKUZt4UOiYarvOhRouOi3Pq4yRwVz8DuoWlnyf60bU8AW3f0i5XKmoVv86R24xZe0H9liuGeoIoX5Pw5YrbL1WTEZ5Wgw7c6N5mxVrXgIl4epBB+dAo280Odr6czzd3bXjw65Ar8uvq194BJvF5wn4+myCMobUAatTwbkDkh4HwoRoAAA=",
+      "alt": {
+        "sq": "Mëngjes në tigan me vezë, djathë dhe spinaq, me bukë të ngrohtë",
+        "en": "Breakfast in the pan with eggs, cheese and spinach, with warm bread"
+      }
+    },
+    {
+      "file": "food-cocktail.jpg",
+      "slot": "food",
+      "src": "/media/web/food-cocktail",
+      "widths": [
+        640,
+        1280,
+        2000
+      ],
+      "width": 2205,
+      "height": 2560,
+      "blur": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBACdASoQABMAPu1iqU2ppaOiMAgBMB2JbACdMoACa7Vvc2HpDIhOvOAA/p7F9D4Klljb6/9rcmsP+kZn6llWOmEQwbRwjFqBQ+6LzQC7XNsq2+WYeHKTHSY5bviBfs39n/Fc/1E+q+dDHab3E/cfOerpz189G6TABtJ/dp6xilwhqOxcZkfE5XEilgAA",
+      "alt": {
+        "sq": "Koktej i kuq me shegë dhe mente",
+        "en": "A red cocktail with pomegranate and mint"
+      }
+    },
+    {
+      "file": "food-coffee.jpg",
+      "slot": "food",
+      "src": "/media/web/food-coffee",
+      "widths": [
+        640,
+        1280,
+        2000
+      ],
+      "width": 2366,
+      "height": 2560,
+      "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADwAwCdASoQABEAPu1iqU2ppaOiMAgBMB2JbAAAW+xKHvU0yVY8Pl5AAP7sOqAlMVljne88HacvoIbOr6CZeRJOMhQXXTlX8/OjEiUoJ3HvB1d++Ssei88/xK+JPI37/uyU+dVslmPBNAGz4BXARqXUWmZ80nM3OqAAAA==",
+      "alt": {
+        "sq": "Kafe me qumësht në filxhan të kuq",
+        "en": "Milky coffee in a red cup"
+      }
+    },
+    {
+      "file": "food-crepes.jpg",
+      "slot": "food",
+      "src": "/media/web/food-crepes",
+      "widths": [
+        640,
+        1280,
+        2000
+      ],
+      "width": 2373,
+      "height": 2560,
+      "blur": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAwBACdASoQABEAPu1iqU2ppaOiMAgBMB2JYgCdAYvg4KH0avbsFV5xEcAAzfHos3QMS8dvize36aCy+j91dhQ3w0oywZ0Pg3PK19xzvTcAE4TGFcCZ6ggx2KVr8zTAS+lTMudIvx+Z+cQAbYanjMQTT3kv37zJbc7WxQGM7I40hy04DQAAAA==",
+      "alt": {
+        "sq": "Krepa me çokollatë dhe fruta pylli",
+        "en": "Crêpes with chocolate and berries"
+      }
+    },
+    {
+      "file": "food-mixed-platter.jpg",
+      "slot": "food",
+      "src": "/media/web/food-mixed-platter",
+      "widths": [
+        640,
+        1280,
+        2000
+      ],
+      "width": 2245,
+      "height": 2560,
+      "blur": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAwBACdASoQABIAPu1iqU2ppaOiMAgBMB2JbACdMoRwACxi38ujQ16zd4AA/s92+5TFG4AObsKTQcM4sSvLs7udkK+MKOKGO3nF1x+A8wCoe8H2zqTrf1EXvARk/bGB8TtP92+XQR/0BgXYU5HGQWpmJaOmPmFyTHb0ikWLA/FbIzzM41HBMEXH9fMonkK8a0mQAAAA",
+      "alt": {
+        "sq": "Pjatë e përzier me mish, patate dhe salca",
+        "en": "Mixed platter with meat, potatoes and sauces"
+      }
+    },
+    {
+      "file": "food-omelette.jpg",
+      "slot": "food",
+      "src": "/media/web/food-omelette",
+      "widths": [
+        640,
+        1280,
+        2000
+      ],
+      "width": 2342,
+      "height": 2560,
+      "blur": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADQAwCdASoQABIAPu1iqU2ppaOiMAgBMB2JagCw7CHYIzkCYGjTKywA/u562tDxOjeLa0M25IkSQGf3+fWjB0zyr5TVMcJpkhlAgtlux0Me0ukm4gzkIIX7QaFeozZAHfTRJBJ6UzEuA4+3evpwkBos7v6w/3NswJeowxTB9fIddF/PKwbJE2AA",
+      "alt": {
+        "sq": "Omëletë me domate dhe kastravec",
+        "en": "Omelette with tomato and cucumber"
+      }
+    },
+    {
+      "file": "food-pasta.jpg",
+      "slot": "food",
+      "src": "/media/web/food-pasta",
+      "widths": [
+        640,
+        1280,
+        2000
+      ],
+      "width": 2354,
+      "height": 2560,
+      "blur": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAwBACdASoQABEAPu1iqU2ppaOiMAgBMB2JQBOkH+BhGrLg+SqcdCNdlEAA/Z1gssb6WHAEdVadftCvbxsX1MDvZjx64SRUMbVAONPulSwrWczvWTc9rIV/L9gjYftbnnqtq9WCDuwxKJLBKRoAAA==",
+      "alt": {
+        "sq": "Pasta me salcë të bardhë dhe majdanoz",
+        "en": "Pasta in a white sauce with parsley"
+      }
+    },
+    {
+      "file": "food-pizza.jpg",
+      "slot": "food",
+      "src": "/media/web/food-pizza",
+      "widths": [
+        640,
+        1280,
+        2000
+      ],
+      "width": 2175,
+      "height": 2560,
+      "blur": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAQBACdASoQABMAPu1iqU2ppaOiMAgBMB2JZgCdACPsL7RCUU/9Buh5AAD+0P2IiFIj1dBk6K5hoOBsBi22q3VUuOD2/Xixw1U7/beRXPnmsdyEAfiNrry2WqXzX9z2qBdNrAwUOgD4HFvvRgaC74kpD5a6DUI3n0eyEb+iz6CBNlpM0++oAA==",
+      "alt": {
+        "sq": "Pica me sallam, ullinj dhe spec",
+        "en": "Pizza with salami, olives and pepper"
+      }
+    },
+    {
+      "file": "food-risotto.jpg",
+      "slot": "food",
+      "src": "/media/web/food-risotto",
+      "widths": [
+        640,
+        1280,
+        2000
+      ],
+      "width": 2352,
+      "height": 2560,
+      "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAQBACdASoQABEAPu1iqU2ppaOiMAgBMB2JYgCdMoR3ACf8xQCSDmYVHAD+h3tMxLWgBbH4uwup6r0rn5Jl3vHoMZgC8RVr/p7wjBEqOUlWZdzeBoN2nFWT9nqsmh06dO20O8AUGJSVAZDzjI7mJlaRh/8NiEbjmC4AAA==",
+      "alt": {
+        "sq": "Rizoto në pjatë të thellë",
+        "en": "Risotto in a deep plate"
+      }
+    },
+    {
+      "file": "food-whisky.jpg",
+      "slot": "food",
+      "src": "/media/web/food-whisky",
+      "widths": [
+        640,
+        1280,
+        2000
+      ],
+      "width": 2218,
+      "height": 2560,
+      "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQAwCdASoQABIAPu1krU6ppaSiMAgBMB2JQAALfXLiEnPZPlVrlAAA/vQbeNsUWxDwwUiX+4RafuuSA0oKDwHlIAHvj14cAKx8cMI280Ogy65+9k9glTCpdVBAAA==",
+      "alt": {
+        "sq": "Uiski me akull",
+        "en": "Whisky on ice"
+      }
+    },
+    {
+      "file": "hero-terrace-glass.jpg",
+      "slot": "hero",
+      "src": "/media/web/hero-terrace-glass",
+      "widths": [
+        640,
+        1280,
+        2000
+      ],
+      "width": 2560,
+      "height": 2560,
+      "blur": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQAgCdASoQABAAA4BaJZwAD5bwOC+dHnQAAP7y/tbkebJFEBZCaChqKHeIdtMZLVrDQR05iAnoaq13gpverkHp12M5JGrC0lTjsNKN2A+a3tcRq3iWNfcMV36NWCtRGUAAAA==",
+      "alt": {
+        "sq": "Taraca me tavolina të bardha para dyerve prej xhami",
+        "en": "The terrace with white tables in front of the glass doors"
+      }
+    },
+    {
+      "file": "interior-candlelit-dinner.jpg",
+      "slot": "interior",
+      "src": "/media/web/interior-candlelit-dinner",
+      "widths": [
+        640,
+        1280,
+        2000
+      ],
+      "width": 2560,
+      "height": 1769,
+      "blur": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQAgCdASoQAAsAA4BaJYgCdAYv0/fQZ8DgAP7s0Vt+fWdWympdPRyMyjKnT+IhZqBLdM3Odwi4s/NrW2/1nna/EpmSKl6zbRop6mI2cwaW7NSZWcrQviMeyAr4g5UqQnAAAA==",
+      "alt": {
+        "sq": "Tryezë e gjatë e shtruar me qirinj dhe lule",
+        "en": "A long table set with candles and flowers"
+      }
+    },
+    {
+      "file": "interior-expedition-wall.jpg",
+      "slot": "interior",
+      "src": "/media/web/interior-expedition-wall",
+      "widths": [
+        640,
+        1280,
+        2000
+      ],
+      "width": 2112,
+      "height": 2560,
+      "blur": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAACwBACdASoQABMAPu1iqU2ppaOiMAgBMB2JbACdMoRwFc5ZIAA3+tAfU691qY+QAP7QOLHHCggAb4akd4/TS1WSZs5W4jaZx8KJEvVGCsV9itAi+leYDeULzd7xAP3Zc3ZgzfwK8EVqL3aBiM594ArwMH/VUsct3ZmSTE+GAjRroORJ2G85CaAGKg2yj7AlgveII2wXxkO+rJCeGJjMSawfjUx6tuoRocCPH/AAAAA=",
+      "alt": {
+        "sq": "Kostum ekspedite i varur pranë murit me fotot nga majat",
+        "en": "An expedition suit hanging by the wall of summit photos"
+      }
+    },
+    {
+      "file": "interior-wood-bar.jpg",
+      "slot": "interior",
+      "src": "/media/web/interior-wood-bar",
+      "widths": [
+        640,
+        1280,
+        2000
+      ],
+      "width": 2213,
+      "height": 2560,
+      "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBACdASoQABMAPu1iqU2ppaQiMAgBMB2JaACdACPYL7a5osEqe5KRu/QA/tlnN6mYMhZ7oZqv3mVeK7hEXYqc1YEVrC1AxvMwqFSXPCeVmzDJhJnZZu1kVTbDoQf7o4nkv+96rcwSPzKLMzCo01LboEH72z4fukAAAA==",
+      "alt": {
+        "sq": "Banaku prej druri masiv në dritë të ulët",
+        "en": "The solid wood counter in low light"
+      }
+    },
+    {
+      "file": "terrace-planters.jpg",
+      "slot": "terrace",
+      "src": "/media/web/terrace-planters",
+      "widths": [
+        640,
+        1280,
+        2000
+      ],
+      "width": 2555,
+      "height": 2560,
+      "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAQCdASoQABAAA4BaJYwCdADv0rUhqJgA/uWwkXQZR1GFaLl81e4DJ/GwIuva9o7fAhbj2owjk3aowtWUjo77rTIuM6ywqWUAs7kJYm8p+Wg3RNtZxvZ/lfOTnIIEAAA=",
+      "alt": {
+        "sq": "Taraca mes vazove me bimë, në diell",
+        "en": "The terrace between planters, in the sun"
+      }
+    }
+  ],
   "videos": []
 }
