@@ -43,3 +43,19 @@ Status: PLAN, waiting for OK. Previous v3 work is merged and live (see git log).
 - Checks: 27 page/width combos clean; tester PASS on slider, lightbox, map, drawer, team, admin; Lighthouse local mobile home 91-92, /menu 93, /story 93, a11y 100.
 - Not merged. Merge runs migration 005 (team table) on production: ask first.
 - Waiting on owners: Friday live-music time (hero line stays off), team photos and text, photos in docs/shotlist-v2.md.
+
+## v6 grid (2026-11-30), branch v6-grid, preview only
+Done when:
+- [x] One Card component used by food, spaces, team, events and /menu; same ratio (per approved plan), padding, title and caption style.
+- [x] Every photo in a section has the same size; object-fit cover with a per-photo focus point; no dish cut off.
+- [x] Gaps and section spacing match docs/menata-grid.md at 375/768/1440.
+- [x] Home sections show only full rows; /menu shows every dish, last card same size, left aligned.
+- [x] No photo used twice on any page (checked by script).
+- [x] Header: logo, SQ/EN, menu button only; Rezervo in the bottom bar.
+- [x] No text, data or admin changes.
+- [x] Tester: side-by-side screenshots with Menata at 375/768/1440, differences listed and fixed.
+- [x] Reviewer checklist PASS; house design rules respected.
+- [x] No console errors, no sideways scroll. Lighthouse mobile: home 89-90 (borderline), /en 91-92, /menu 95, /story 89-96, /privacy 93, a11y 100.
+Tasks: 1 measure Menata (done) 2 plan (docs/grid-plan.md, waiting for OK) 3 Card + tokens 4 home sections 5 /menu 6 header 7 verify.
+
+Status: built and verified on preview, not merged (no migrations in v6).

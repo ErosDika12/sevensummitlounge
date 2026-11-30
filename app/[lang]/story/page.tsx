@@ -30,7 +30,7 @@ export default async function StoryPage({ params }: PageProps<"/[lang]/story">) 
 
   return (
     <>
-      <section className="section section--dark on-dark" style={{ paddingBottom: 96 }}>
+      <section className="section section--dark on-dark">
         <div className="wrap">
           <p className="label">
             <span>{tr(s.title, lang)}</span>
@@ -80,22 +80,22 @@ export default async function StoryPage({ params }: PageProps<"/[lang]/story">) 
                       </div>
                     ) : null}
                   </div>
-                  <figure className="tl__fig">
-                    <PhotoSlot
-                      photo={photo}
-                      ratio="3 / 2"
-                      tone={i % 2 ? "river" : "navy"}
-                      lang={lang}
-                      alt={name}
-                      label={lang === "sq" ? `Foto nga maja: ${name}` : `Summit photo: ${name}`}
-                      sizes="(min-width: 1024px) 45vw, 100vw"
-                    />
-                    {photo ? (
+                  {photo ? (
+                    <figure className="tl__fig">
+                      <PhotoSlot
+                        photo={photo}
+                        ratio="3 / 2"
+                        tone={i % 2 ? "river" : "navy"}
+                        lang={lang}
+                        alt={name}
+                        label={lang === "sq" ? `Foto nga maja: ${name}` : `Summit photo: ${name}`}
+                        sizes="(min-width: 1024px) 45vw, 100vw"
+                      />
                       <figcaption className="tl__capmob">
                         <PhotoCaption lang={lang} text={photo.alt[lang]} />
                       </figcaption>
-                    ) : null}
-                  </figure>
+                    </figure>
+                  ) : null}
                 </li>
               );
             })}

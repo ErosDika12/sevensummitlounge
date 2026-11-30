@@ -57,3 +57,4 @@ next-env.d.ts
 # Never commit credentials
 ADMIN_CREDENTIALS*
 *credentials*.txt
+/assets/photos/duplicates/

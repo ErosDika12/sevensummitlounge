@@ -14,3 +14,5 @@
 - Screenshot script must force content-visibility:visible and a static header, or sections render blank/overlapped.
 - Git Bash rewrites "/menu"-style args into Windows paths: prefix MSYS_NO_PATHCONV=1 when passing URL paths to scripts.
 - Local `next start` does not serve files uploaded after the build (public/uploads 404); on Vercel uploads go to Blob, so this is local only.
+- Photo layouts use the shared components/Card.tsx (4/5, Menata values in docs/menata-grid.md). Focus points live in lib/photo-focus.ts. Check duplicates with a checksum before adding photos (two raw files were identical once).
+- Class names are global: a new component class can collide with old CSS (the legacy `.card` did). grep site.css before naming.
