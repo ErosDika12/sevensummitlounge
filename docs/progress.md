@@ -59,3 +59,10 @@ Done when:
 Tasks: 1 measure Menata (done) 2 plan (docs/grid-plan.md, waiting for OK) 3 Card + tokens 4 home sections 5 /menu 6 header 7 verify.
 
 Status: built and verified on preview, not merged (no migrations in v6).
+
+## v7-evening (branch v7-evening, preview only)
+- [x] Step 1: tokens, fonts, hero rotating word, pinned summit climb (home + /story). Frames sent, OK from owner.
+- [x] Order: hero, marquee, food, climb, terrace & river, (team), marquee, events, visit us (+ booking), footer.
+- [x] Marquee, split headings, card stagger, GSAP swipeable poster carousel (5 s, pauses on touch/hover/focus).
+- [x] Logo, favicons, OG image and manifest recoloured.
+- [ ] Tester matrix 375/768/1440, motion on/off. [ ] Lighthouse 90+. [ ] Preview + recording.

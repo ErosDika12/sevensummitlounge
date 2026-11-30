@@ -9,6 +9,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ActionBar } from "@/components/ActionBar";
 import { RevealObserver } from "@/components/client";
+import { MotionReveal } from "@/components/MotionReveal";
 import { isLang } from "@/lib/i18n";
 import { restaurantJsonLd } from "@/lib/seo";
 import { loadSite, uiFor } from "@/lib/site";
@@ -58,6 +59,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
         <Footer b={settings.business} hours={hours} lang={lang} t={t} />
         <ActionBar b={settings.business} lang={lang} t={t} />
         <RevealObserver />
+        <MotionReveal />
         {preview ? (
           <div className="previewbar" role="status">
             {t.previewOn}

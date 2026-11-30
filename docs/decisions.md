@@ -12,3 +12,12 @@
 
 - 2026-11-29: v5 uses option B (Fraunces + Lora, espresso and candle amber). Fraunces loaded at one weight without SOFT/opsz axes (118 KB file hurt LCP).
 - 2026-11-29: "Sonte: muzikë live" hero line not built until the owners confirm the Friday time; music goes in as a ritual in Ofertat.
+
+- 2026-11-30: v7 "evening lounge": navy #14213A base, beige #EFE6D6 light sections, summit orange #E8622C. White on orange measured 3.38:1 (fails), so every orange fill carries navy text (4.75:1); orange text on beige uses #A8401A (4.97:1).
+- 2026-11-30: v7 fonts: Barlow Condensed 600/700 (headings, display optional) + Barlow 400/600 (body). One family, no serif.
+- 2026-11-30: React Bits RotatingText and CircularText both need `motion`. Not installed: the hero word is CSS-only and the badge is one rotating SVG, so the site ships one animation library (GSAP), and only where needed.
+- 2026-11-30: GSAP is imported dynamically (IntersectionObserver) in the climb and the poster carousel, so it never loads on first paint or with reduced motion. Cleanup with gsap.context().revert() instead of useGSAP(), because useGSAP needs a static gsap import.
+- 2026-11-30: Split headings and card stagger use IntersectionObserver + CSS transitions (components/MotionReveal.tsx), not GSAP.
+- 2026-11-30: The climb shows the static ordered list by default; CSS swaps in the pinned stage only for `.js` + prefers-reduced-motion: no-preference, so nothing jumps when JS arrives.
+- 2026-11-30: /story's old line chart (Peaks) removed: the climb shows the same data. The expedition-wall photo is the climb's opening card; all 7 summit cards are navy until summit-<slug> photos arrive.
+- 2026-11-30: Home: booking form moved into Visit us (#reserve kept). The booking photo now sits in the terrace gallery (candlelit dinner, coffee, cocktail); food-omelette left out.

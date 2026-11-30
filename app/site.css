@@ -311,7 +311,7 @@ p { margin: 0; text-wrap: pretty; }
 .footer .langsw a[aria-current="true"] { background: var(--stone-1); color: var(--navy); }
 
 /* Menu page */
-.pagehead { padding: var(--sec-pad) 0; }
+.pagehead { padding-top: var(--sec-pad); padding-bottom: var(--sec-pad); } /* sides come from .wrap */
 .pagehead .lead { margin-top: 20px; }
 .menubar { position: sticky; top: var(--header-h); z-index: 20; background: rgba(245,242,236,0.96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--stone-1); padding: 12px 0; }
 .search { position: relative; }
@@ -565,3 +565,22 @@ p { margin: 0; text-wrap: pretty; }
 #reserve.section--dark::before { display: block; }
 /* Below-the-fold sections skip layout and paint until they approach the viewport (faster first render). */
 .spaces .space, #menu, #rituals, .seasonal, #evenings, #reserve, .footer, .timeline .tl, .chapters { content-visibility: auto; contain-intrinsic-block-size: auto 800px; }
+
+/* ---------- v7 motion: split headings, card stagger, marquee (components/MotionReveal.tsx) ---------- */
+.split__w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.split__i { display: inline-block; transform: translateY(105%); transition: transform 600ms ease-out; transition-delay: calc(var(--i, 0) * 50ms); }
+.split.is-in .split__i { transform: none; }
+.stagger > * { opacity: 0; transform: translateY(16px); transition: opacity 500ms ease-out, transform 500ms ease-out; transition-delay: calc(var(--i, 0) * 80ms); }
+.stagger.is-in > * { opacity: 1; transform: none; }
+
+.marquee { overflow: hidden; background: var(--accent); color: var(--navy); padding: 12px 0; white-space: nowrap; }
+.marquee__track { display: inline-flex; }
+.marquee__track span { flex: none; padding-right: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: 0.04em; text-transform: uppercase; white-space: pre; }
+@media (prefers-reduced-motion: no-preference) {
+  .marquee__track { animation: marquee 40s linear infinite; }
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* v7: navy around the page (behind the phone action bar too), beige inside main on the inner pages */
+body { background-color: var(--navy-ink); }
+main { background: var(--paper); }

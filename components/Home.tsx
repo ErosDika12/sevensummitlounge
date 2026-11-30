@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Navigation, Phone } from "lucide-react";
+import { MessageCircle, Navigation, Phone } from "lucide-react";
 import "./home.css";
 import { HeroMedia } from "./HeroMedia";
 import { Card, CardGrid, CardPhoto, CardUpload } from "./Card";
@@ -8,7 +8,7 @@ import { OpenBadge } from "./client";
 import { ReserveForm } from "./ReserveForm";
 import { Gallery, MapEmbed } from "./Widgets";
 import { addressLines, HoursRows } from "./Footer";
-import { directionsUrl } from "./ActionBar";
+import { directionsUrl, whatsappUrl } from "./ActionBar";
 import { menuIsPublic } from "./Sections";
 import { Team } from "./Team";
 import { EventsSection } from "./PosterSlider";
@@ -32,7 +32,7 @@ const ref = (p: Photo): ImageRef => ({ url: largest(p), width: p.width, height: 
 
 /** Which photo file belongs to each venue space. Riverside has none, so its card stays hidden. */
 const PLACE_PHOTO: Record<string, string | undefined> = { terrace: "terrace-planters", interior: "interior-wood-bar" };
-const MOSAIC = ["food-coffee", "food-cocktail", "food-omelette"];
+const MOSAIC = ["interior-candlelit-dinner", "food-coffee", "food-cocktail"];
 const DISH_PHOTOS = ["food-risotto-served", "food-mixed-platter", "food-pizza", "food-breakfast-pan", "food-pasta", "food-crepes"];
 
 /** Coffee cup with a curl of steam. */
@@ -108,7 +108,7 @@ function Food({ d, lang }: P) {
     <section className="home-sec home-paper" id="menu" aria-labelledby="home-food">
       <div className="home-wrap">
         <CoffeeCup className="home-draw--cup" />
-        <h2 className="home-h2" id="home-food">
+        <h2 className="home-h2 split" id="home-food">
           {sq ? "Nga kuzhina, drejt në tryezë" : "From the kitchen, straight to the table"}
         </h2>
         <p className="home-lead">
@@ -131,56 +131,55 @@ function Food({ d, lang }: P) {
   );
 }
 
-function Place({ d, lang }: P) {
+/** Terrace and river: the venue spaces as cards, then three evening photos (Menata gallery). */
+function Terrace({ d, lang, t }: P) {
   const sq = lang === "sq";
   const places = (d.settings.spaces?.items ?? []).flatMap((s) => {
     const file = PLACE_PHOTO[s.slot];
     const photo = file ? pick(file) : null;
     return photo ? [{ key: s.slot, photo, name: tr(s.name, lang), text: tr(s.text, lang) }] : [];
   });
-  if (!places.length) return null;
+  const gallery = MOSAIC.flatMap((prefix) => {
+    const p = pick(prefix);
+    return p ? [p] : [];
+  }).map((p, i) => ({ id: i + 1, image: ref(p), alt: p.alt, sort: i, visible: true })) as unknown as GalleryItem[];
+  if (!places.length && !gallery.length) return null;
   return (
-    <section className="home-sec" id="place" aria-labelledby="home-place">
+    <section className="home-sec home-dark" id="place" aria-labelledby="home-place">
       <div className="home-wrap">
-        <h2 className="home-h2" id="home-place">
+        <p className="home-label">{sq ? "Taraca dhe lumi" : "Terrace and river"}</p>
+        <h2 className="home-h2 split" id="home-place">
           {sq ? "Ku do të uleni sot?" : "Where will you sit today?"}
         </h2>
-        <CardGrid cols="2">
-          {places.map((p) => (
-            <Card key={p.key} media={<CardPhoto photo={p.photo} lang={lang} decorative />} title={p.name}>
-              <p className="card__text">{p.text}</p>
-            </Card>
-          ))}
-        </CardGrid>
+        {places.length ? (
+          <CardGrid cols="2">
+            {places.map((p) => (
+              <Card key={p.key} media={<CardPhoto photo={p.photo} lang={lang} decorative />} title={p.name}>
+                <p className="card__text">{p.text}</p>
+              </Card>
+            ))}
+          </CardGrid>
+        ) : null}
+        {gallery.length ? (
+          <div className="home-mosaic">
+            <Gallery items={gallery} lang={lang} t={t} />
+          </div>
+        ) : null}
       </div>
     </section>
   );
 }
 
-function Mosaic({ lang, t }: { lang: Lang; t: T }) {
-  const items = MOSAIC.flatMap((prefix) => {
-    const p = pick(prefix);
-    return p ? [p] : [];
-  });
-  const gallery = items.map((p, i) => ({
-    id: i + 1,
-    image: ref(p),
-    alt: p.alt,
-    sort: i,
-    visible: true,
-  })) as unknown as GalleryItem[];
-  if (!gallery.length) return null;
+/** Real words only: things on the menu and around the place. */
+function Marquee({ words }: { words: string[] }) {
+  const row = [...words, ...words].join("  ·  ") + "  ·  "; // twice, so one copy is wider than a desktop screen
   return (
-    <section className="home-sec home-paper" id="mosaic" aria-labelledby="home-mosaic">
-      <div className="home-wrap">
-        <h2 className="home-h2" id="home-mosaic">
-          {lang === "sq" ? "Një ditë te ne" : "A day with us"}
-        </h2>
-        <div className="home-mosaic">
-          <Gallery items={gallery} lang={lang} t={t} />
-        </div>
+    <div className="marquee" aria-hidden="true">
+      <div className="marquee__track">
+        <span>{row}</span>
+        <span>{row}</span>
       </div>
-    </section>
+    </div>
   );
 }
 
@@ -244,17 +243,51 @@ function Events({ d, lang, t }: P) {
   );
 }
 
-function Booking({ d, lang, t }: P) {
+/** Visit us: address, hours, call / WhatsApp / directions, map, and the reservation form. */
+function Visit({ d, lang, t }: P) {
   const b = d.settings.business;
   const sq = lang === "sq";
-  const table = pick("interior-candlelit-dinner");
+  const [l1, l2] = addressLines(b, lang);
   return (
-    <section className="home-sec home-book" id="reserve" aria-labelledby="home-book-title">
-      <div className="home-wrap home-split home-split--book">
-        <div className="home-card">
-          <h2 className="home-h2" id="home-book-title">
+    <section className="home-sec home-dark home-visit" id="find" aria-labelledby="home-find">
+      <div className="home-wrap">
+        <p className="home-label">{sq ? "Na vizitoni" : "Visit us"}</p>
+        <h2 className="home-h2 split" id="home-find">
+          {sq ? "Buzë Lumbardhit, në Pejë" : "On the Lumbardhi, in Peja"}
+        </h2>
+        <div className="home-split home-visit__grid">
+          <div>
+            <p className="home-lead">
+              {l1}
+              <br />
+              {l2}
+            </p>
+            <div className="home-row">
+              <a href={`tel:${b.phoneE164}`} className="home-btn home-btn--main">
+                <Phone size={18} strokeWidth={STROKE} aria-hidden="true" /> {t.callUs}
+              </a>
+              {FACTS.whatsappEnabled ? (
+                <a href={whatsappUrl(b, lang)} className="home-btn home-btn--ghost" rel="noopener" target="_blank">
+                  <MessageCircle size={18} strokeWidth={STROKE} aria-hidden="true" /> {t.whatsapp}
+                </a>
+              ) : null}
+              <a href={directionsUrl(b)} className="home-btn home-btn--ghost" rel="noopener" target="_blank">
+                <Navigation size={18} strokeWidth={STROKE} aria-hidden="true" /> {t.directions}
+              </a>
+            </div>
+            <table className="home-hours">
+              <tbody>
+                <HoursRows hours={d.hours} lang={lang} t={t} />
+              </tbody>
+            </table>
+          </div>
+          <MapEmbed lat={b.lat} lng={b.lng} t={t} />
+        </div>
+
+        <div className="home-card home-visit__book" id="reserve">
+          <h3 className="home-h2" id="home-book-title">
             {sq ? "Ju ruajmë një tavolinë" : "We'll keep a table for you"}
-          </h2>
+          </h3>
           <p className="home-lead">
             {sq ? "Na thoni kur vini dhe sa veta jeni. Ju konfirmojmë me telefon." : "Tell us when you're coming and how many you are. We confirm by phone."}
           </p>
@@ -268,47 +301,6 @@ function Booking({ d, lang, t }: P) {
             phoneE164={b.phoneE164}
           />
         </div>
-        {table ? (
-          <div className="card__media">
-            <CardPhoto photo={table} lang={lang} decorative sizes="(min-width: 1024px) 40vw, 100vw" />
-          </div>
-        ) : null}
-      </div>
-    </section>
-  );
-}
-
-function FindUs({ d, lang, t }: P) {
-  const b = d.settings.business;
-  const sq = lang === "sq";
-  const [l1, l2] = addressLines(b, lang);
-  return (
-    <section className="home-sec home-paper" id="find" aria-labelledby="home-find">
-      <div className="home-wrap home-split">
-        <div>
-          <h2 className="home-h2" id="home-find">
-            {sq ? "Na gjeni" : "Find us"}
-          </h2>
-          <p className="home-lead">
-            {l1}
-            <br />
-            {l2}
-          </p>
-          <div className="home-row">
-            <a href={directionsUrl(b)} className="home-btn home-btn--main" rel="noopener" target="_blank">
-              <Navigation size={18} strokeWidth={STROKE} aria-hidden="true" /> {t.directions}
-            </a>
-            <a href={`tel:${b.phoneE164}`} className="home-btn home-btn--line">
-              <Phone size={18} strokeWidth={STROKE} aria-hidden="true" /> {b.phone}
-            </a>
-          </div>
-          <table className="home-hours">
-            <tbody>
-              <HoursRows hours={d.hours} lang={lang} t={t} />
-            </tbody>
-          </table>
-        </div>
-        <MapEmbed lat={b.lat} lng={b.lng} t={t} />
       </div>
     </section>
   );
@@ -316,17 +308,20 @@ function FindUs({ d, lang, t }: P) {
 
 /** The home page, top to bottom. Server-rendered; only the widgets inside are client components. */
 export function HomeSections({ d, lang, t }: P) {
+  const sq = lang === "sq";
   return (
     <>
       <Hero d={d} lang={lang} t={t} />
+      <Marquee
+        words={sq ? ["Kafe", "Kokteje", "Pica nga furra", "Rizoto", "Mëngjes në tigan", "Krepa", "Pasta"] : ["Coffee", "Cocktails", "Pizza from the oven", "Risotto", "Breakfast in the pan", "Crêpes", "Pasta"]}
+      />
       <Food d={d} lang={lang} t={t} />
       <SummitClimb peaks={d.peaks} lang={lang} intro={pick("interior-expedition-wall")} />
-      <Place d={d} lang={lang} t={t} />
-      <Mosaic lang={lang} t={t} />
+      <Terrace d={d} lang={lang} t={t} />
       <Team d={d} lang={lang} />
+      <Marquee words={sq ? ["Muzikë", "Lumbardhi", "Taraca", "Kokteje", "Pejë", "Mbrëmje"] : ["Music", "The Lumbardhi", "The terrace", "Cocktails", "Peja", "Evenings"]} />
       <Events d={d} lang={lang} t={t} />
-      <Booking d={d} lang={lang} t={t} />
-      <FindUs d={d} lang={lang} t={t} />
+      <Visit d={d} lang={lang} t={t} />
     </>
   );
 }

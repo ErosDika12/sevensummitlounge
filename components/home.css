@@ -89,7 +89,7 @@
 .home-hours td:last-child { text-align: right; padding-left: 16px; }
 
 /* Events: posters, the plain list, rituals and the chalkboard */
-.home-events { padding: var(--sec-pad) var(--side-pad); background: var(--paper); }
+.home-events { padding: var(--sec-pad) var(--side-pad); background: var(--paper); color: var(--ink); overflow: hidden; }
 .home-ev-list { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid rgba(20, 33, 58, 0.2); }
 .home-ev { display: grid; gap: 16px; padding: 28px 0; border-bottom: 1px solid rgba(20, 33, 58, 0.2); }
 .home-ev__date { font-variant-numeric: tabular-nums; display: grid; gap: 2px; align-content: start; }
@@ -101,12 +101,10 @@
 
 /* Poster slider: slides share one grid cell, so the height never jumps; a short fade only */
 .home-slider { margin-top: 40px; }
-.home-slider__stage { display: grid; }
-.home-slide {
-  grid-area: 1 / 1; display: grid; gap: 16px; align-content: start; max-width: 310px;
-  opacity: 0; visibility: hidden; transition: opacity 400ms ease, visibility 400ms ease;
-}
-.home-slide[data-active="true"] { opacity: 1; visibility: visible; }
+.home-slider__stage { overflow: hidden; touch-action: pan-y; margin-right: calc(var(--side-pad) * -1); }
+.home-slider__track { display: flex; gap: var(--card-gap); will-change: transform; }
+.home-slide { flex: 0 0 76%; max-width: 310px; display: grid; }
+@media (min-width: 768px) { .home-slide { flex-basis: 310px; } }
 /* The poster button fills the card's 4/5 image area and opens the dialog */
 .home-poster { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .home-poster img { object-fit: cover; }
@@ -183,3 +181,16 @@
 @keyframes rot-in { from { transform: translateY(100%); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes rot-out { to { transform: translateY(-120%); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .rotword__ch { animation: none !important; } .rotword__word--out { display: none; } }
+
+/* v7: terrace and visit sections on navy */
+.home-dark .home-label { color: var(--gold); }
+.home-paper .home-label { color: var(--accent-ink); }
+.home-dark .home-mosaic { margin-top: var(--card-gap); }
+.home-dark .home-mosaic .grid__btn { background: var(--navy-2); box-shadow: 0 6px 18px -10px rgba(0, 0, 0, 0.6); }
+.home-dark .card { border-color: transparent; }
+.home-dark .home-hours td { border-bottom-color: rgba(250, 248, 244, 0.14); }
+.home-visit__grid { margin-top: 8px; }
+.home-visit__grid .map, .home-visit__grid iframe { border-radius: 12px; }
+.home-visit__book { margin-top: calc(var(--sec-pad) * 1.5); max-width: 720px; color: var(--ink); }
+.home-visit__book .home-h2 { color: var(--ink); }
+.card .home-tag { align-self: flex-start; }

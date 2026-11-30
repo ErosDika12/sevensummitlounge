@@ -4,7 +4,7 @@
   --gallery-gap: 6px;
   --sec-pad: 24px; /* vertical space inside every section */
   --side-pad: 16px;
-  --h2-size: clamp(1.25rem, 3.5vw, 1.5rem);
+  --h2-size: clamp(1.875rem, 6.5vw, 2.75rem); /* v7: bigger, the condensed sans needs the size */
 }
 @media (min-width: 768px) { :root { --card-gap: 18px; --gallery-gap: 10px; --sec-pad: 32px; --side-pad: 24px; } }
 @media (min-width: 1024px) { :root { --card-gap: 22px; --gallery-gap: 12px; --sec-pad: 40px; --side-pad: 36px; } }
@@ -32,7 +32,7 @@
   border: 1px solid var(--stone-1);
   background: #faf8f4;
   box-shadow: 0 4px 16px rgba(14, 24, 40, 0.08);
-  color: var(--ink, #2a1b14);
+  color: var(--ink, #14213a);
 }
 .card__media {
   position: relative;

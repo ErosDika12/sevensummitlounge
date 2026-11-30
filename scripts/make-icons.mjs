@@ -5,11 +5,11 @@ import sharp from "sharp";
 const svg = fs.readFileSync("public/icon.svg");
 const png = (size) => sharp(svg, { density: 384 }).resize(size, size).png().toBuffer();
 
-await fs.promises.writeFile("public/apple-touch-icon.png", await sharp(svg, { density: 384 }).resize(180, 180).flatten({ background: "#0E2A47" }).png().toBuffer());
+await fs.promises.writeFile("public/apple-touch-icon.png", await sharp(svg, { density: 384 }).resize(180, 180).flatten({ background: "#E8622C" }).png().toBuffer());
 await fs.promises.writeFile("public/icon-192.png", await png(192));
 await fs.promises.writeFile("public/icon-512.png", await png(512));
 await fs.promises.writeFile("public/icon-maskable-512.png",
-  await sharp({ create: { width: 512, height: 512, channels: 4, background: "#0E2A47" } })
+  await sharp({ create: { width: 512, height: 512, channels: 4, background: "#E8622C" } })
     .composite([{ input: await sharp(svg, { density: 384 }).resize(400, 400).png().toBuffer(), gravity: "center" }]).png().toBuffer());
 
 // favicon.ico with 16, 32 and 48 px PNG entries

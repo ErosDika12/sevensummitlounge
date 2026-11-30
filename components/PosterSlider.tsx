@@ -100,8 +100,8 @@ export function EventsSection({
       <div className="home-wrap">
         {upcoming.length ? (
           <>
-            <p className="home-label">{label}</p>
-            <h2 className="home-h2" id="home-evenings-title">
+            {label.trim().toLowerCase() !== title.trim().toLowerCase() ? <p className="home-label">{label}</p> : null}
+            <h2 className="home-h2 split" id="home-evenings-title">
               {title}
             </h2>
             {posters.length ? <PosterSlider posters={posters} lang={lang} t={t} label={title} /> : null}
@@ -158,6 +158,35 @@ function PosterSlider({ posters, lang, t, label }: { posters: PosterEvent[]; lan
   const active = idx < n ? idx : 0;
   const paused = hover || focus || touch || openId !== null;
   const go = (step: number) => setIdx((i) => (i + step + n) % n);
+  const track = useRef<HTMLDivElement>(null);
+  const gsapRef = useRef<typeof import("gsap").gsap | null>(null);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+  const resume = useRef(0);
+  const swiped = useRef(false);
+
+  // GSAP loads only when the slider comes near the screen.
+  useEffect(() => {
+    const el = track.current;
+    if (!el || n < 2) return;
+    const io = new IntersectionObserver(async ([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      gsapRef.current = (await import("gsap")).gsap;
+    }, { rootMargin: "400px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [n]);
+
+  // Slide the track so the active poster sits at the left edge.
+  useEffect(() => {
+    const el = track.current;
+    const first = el?.children[active] as HTMLElement | undefined;
+    if (!el || !first) return;
+    const x = -first.offsetLeft;
+    const g = gsapRef.current;
+    if (g && !reduce) g.to(el, { x, duration: 0.6, ease: "power2.out", overwrite: true });
+    else el.style.transform = `translateX(${x}px)`;
+  }, [active, reduce]);
 
   // Auto-advance every 5 s; never when the visitor asks for reduced motion, and never while the guest is interacting.
   useEffect(() => {
@@ -191,14 +220,43 @@ function PosterSlider({ posters, lang, t, label }: { posters: PosterEvent[]; lan
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocus(false);
         }}
-        onTouchStart={() => setTouch(true)}
-        onTouchEnd={() => setTouch(false)}
+        onTouchStart={() => {
+          window.clearTimeout(resume.current);
+          setTouch(true);
+        }}
+        onTouchEnd={() => {
+          // Stay paused a moment after the finger lifts, then carry on.
+          resume.current = window.setTimeout(() => setTouch(false), 4000);
+        }}
+        onPointerDown={(e) => {
+          swipe.current = { x: e.clientX, y: e.clientY };
+          swiped.current = false;
+        }}
+        onPointerUp={(e) => {
+          const s0 = swipe.current;
+          swipe.current = null;
+          if (!s0) return;
+          const dx = e.clientX - s0.x;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.clientY - s0.y)) {
+            swiped.current = true;
+            go(dx < 0 ? 1 : -1);
+          }
+        }}
+        onClickCapture={(e) => {
+          // A swipe ends with a click on the poster: do not open the dialog for it.
+          if (swiped.current) {
+            e.preventDefault();
+            e.stopPropagation();
+            swiped.current = false;
+          }
+        }}
         onKeyDown={(e) => {
           if (e.key === "ArrowLeft") go(-1);
           if (e.key === "ArrowRight") go(1);
         }}
       >
         <div className="home-slider__stage">
+          <div className="home-slider__track" ref={track}>
           {posters.map((e, i) => {
             const w = when(e, lang);
             return (
@@ -226,6 +284,7 @@ function PosterSlider({ posters, lang, t, label }: { posters: PosterEvent[]; lan
               </div>
             );
           })}
+          </div>
         </div>
         {n > 1 ? (
           <div className="home-slider__controls">

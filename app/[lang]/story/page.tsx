@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Facts, Peaks } from "@/components/Sections";
+import { Facts } from "@/components/Sections";
 import { SummitClimb } from "@/components/SummitClimb";
 import { href, isLang, tr } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
@@ -39,7 +39,6 @@ export default async function StoryPage({ params }: PageProps<"/[lang]/story">) 
             {tr(s.intro, lang)}
           </p>
           <Facts lang={lang} t={t} />
-          <Peaks d={d} lang={lang} t={t} level={2} />
         </div>
       </section>
 

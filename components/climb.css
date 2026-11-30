@@ -3,7 +3,7 @@
    (the list stays for screen readers). Decided in CSS so nothing jumps when the script arrives. */
 
 .climb { background: var(--navy-ink); color: var(--snow); position: relative; }
-.climb__head, .climb__end, .climb-list { max-width: 980px; margin: 0 auto; padding-left: var(--side-pad); padding-right: var(--side-pad); }
+.climb__head, .climb__end, .climb-list { max-width: calc(980px + 2 * var(--side-pad)); margin: 0 auto; padding-left: var(--side-pad); padding-right: var(--side-pad); }
 .climb__head { padding-top: calc(var(--sec-pad) * 1.5); padding-bottom: var(--sec-pad); }
 .climb__label { margin: 0 0 12px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
 .climb__title { font-size: clamp(2.5rem, 10vw, 5rem); line-height: 0.95; text-transform: uppercase; margin: 0; }
@@ -33,7 +33,7 @@
 .climb-stage { height: 100vh; height: 100svh; padding: calc(var(--header-h) + 12px) 0 calc(64px + env(safe-area-inset-bottom)); }
 @media (min-width: 768px) { .climb-stage { padding-bottom: 32px; } }
 .climb-stage__in {
-  max-width: 980px; height: 100%; margin: 0 auto; padding: 0 var(--side-pad);
+  max-width: calc(980px + 2 * var(--side-pad)); height: 100%; margin: 0 auto; padding: 0 var(--side-pad);
   display: grid; gap: 14px; align-content: center;
 }
 .climb-stage__top { display: flex; align-items: center; justify-content: space-between; }
