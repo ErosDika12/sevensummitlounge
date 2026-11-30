@@ -21,3 +21,5 @@
 - 2026-11-30: The climb shows the static ordered list by default; CSS swaps in the pinned stage only for `.js` + prefers-reduced-motion: no-preference, so nothing jumps when JS arrives.
 - 2026-11-30: /story's old line chart (Peaks) removed: the climb shows the same data. The expedition-wall photo is the climb's opening card; all 7 summit cards are navy until summit-<slug> photos arrive.
 - 2026-11-30: Home: booking form moved into Visit us (#reserve kept). The booking photo now sits in the terrace gallery (candlelit dinner, coffee, cocktail); food-omelette left out.
+- 2026-11-30: Home below-the-fold sections wrapped in <Suspense> so React hydrates them in separate short tasks (home TBT ~550 ms to ~300 ms).
+- 2026-11-30: Climb line: no vector-effect non-scaling-stroke, or the dash length is measured in screen pixels and the line runs ahead of the peaks on phones.

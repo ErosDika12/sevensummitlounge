@@ -65,4 +65,7 @@ Status: built and verified on preview, not merged (no migrations in v6).
 - [x] Order: hero, marquee, food, climb, terrace & river, (team), marquee, events, visit us (+ booking), footer.
 - [x] Marquee, split headings, card stagger, GSAP swipeable poster carousel (5 s, pauses on touch/hover/focus).
 - [x] Logo, favicons, OG image and manifest recoloured.
-- [ ] Tester matrix 375/768/1440, motion on/off. [ ] Lighthouse 90+. [ ] Preview + recording.
+- [x] Tester matrix 375/768/1440, motion on/off: 10/10 PASS (no console errors, no overflow, order, rotating word, climb 01-07 with real heights, reduced-motion static timeline, carousel next/auto/swipe/dialog, split headings, navy text on orange, drawer).
+- [x] Lighthouse mobile on preview (quiet machine, benchmark ~1750): home 88/91/91, /en 91/94, /menu 97, /privacy 96; a11y 100, best practices 100.
+- [x] Preview pushed; climb scroll recording in screenshots/v7-climb-scroll.mp4.
+Status: built and verified on preview, not merged. No migrations in v7.

@@ -11,3 +11,7 @@
 - Old `.card` rules in site.css (unused MenuPreview) leaked a 16px gap into the new shared Card. Fixed by scoping them to `.cards .card`.
 - Home Lighthouse fell to 70-88 when cards loaded 640px pipeline files; fixed by sending card photos through next/image (384px on phones) and content-visibility on below-fold home sections. Home is still borderline (89-90).
 - Open: home performance sits right at 90; sharper, lighter original photos would give headroom.
+
+- 2026-11-30 (v7): Lighthouse scores swing with machine load (benchmarkIndex 1290 vs 1800 gave 75 vs 91 on the same build). Check r.environment.benchmarkIndex before trusting a run.
+- 2026-11-30 (v7): axe reads the page background under content-visibility sections; light cards inside navy sections need their background stated on the text element itself.
+- 2026-11-30 (v7): Open: summit photos (summit-<slug>) missing, so all 7 climb cards are navy. WhatsApp still off until confirmed.

@@ -16,3 +16,6 @@
 - Local `next start` does not serve files uploaded after the build (public/uploads 404); on Vercel uploads go to Blob, so this is local only.
 - Photo layouts use the shared components/Card.tsx (4/5, Menata values in docs/menata-grid.md). Focus points live in lib/photo-focus.ts. Check duplicates with a checksum before adding photos (two raw files were identical once).
 - Class names are global: a new component class can collide with old CSS (the legacy `.card` did). grep site.css before naming.
+- v7 motion: GSAP only via dynamic import (climb, poster carousel); no `motion` package. Pinned ScrollTrigger needs memoised deps or a re-render rebuilds the pin. Never put content-visibility on the pinned climb.
+- Lighthouse: compare runs only at similar environment.benchmarkIndex (~1750 here); stop the local preview server first. Each Vercel preview needs its own share link/cookie.
+- Below-the-fold home sections sit in <Suspense> for chunked hydration; keep new heavy client sections inside one.
