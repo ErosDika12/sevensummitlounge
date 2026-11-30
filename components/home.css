@@ -174,3 +174,9 @@
   .home-split--book { grid-template-columns: 1.1fr 0.9fr; }
   .home-ev { grid-template-columns: 160px 1fr; gap: 32px; align-items: start; }
 }
+
+/* Story and booking photos stand alone (not inside a card), so they get the card shadow themselves. */
+.home .card__media:not(.card .card__media) { box-shadow: 0 4px 16px rgba(43, 29, 22, 0.07); }
+
+/* Sections below the hero skip layout and paint until they near the viewport (shorter render delay for the hero). Height only, never width. */
+.home-sec, .home-events, .team { content-visibility: auto; contain-intrinsic-block-size: auto 900px; }

@@ -22,23 +22,22 @@ export function Card({ media, title, children, className = "" }: { media: ReactN
   );
 }
 
-/** A photo from the media pipeline (AVIF/WebP), cropped around its focus point. */
+/**
+ * A photo from the media pipeline, cropped around its focus point. Goes through next/image so a
+ * phone card gets a ~380px file instead of the 640px pipeline size (keeps the hero fast).
+ */
 export function CardPhoto({ photo, lang, decorative = false, sizes = CARD_SIZES, priority = false }: { photo: Photo; lang: Lang; decorative?: boolean; sizes?: string; priority?: boolean }) {
-  const set = (ext: string) => photo.widths.map((w) => `${photo.src}-${w}.${ext} ${w}w`).join(", ");
   return (
-    <picture>
-      <source type="image/avif" srcSet={set("avif")} sizes={sizes} />
-      <source type="image/webp" srcSet={set("webp")} sizes={sizes} />
-      <img
-        src={`${photo.src}-${photo.widths[photo.widths.length - 1]}.webp`}
-        alt={decorative ? "" : photo.alt[lang]}
-        width={photo.width}
-        height={photo.height}
-        loading={priority ? "eager" : "lazy"}
-        decoding="async"
-        style={{ objectPosition: focusOf(photo.file), backgroundImage: `url(${photo.blur})` }}
-      />
-    </picture>
+    <Image
+      src={`${photo.src}-${photo.widths[photo.widths.length - 1]}.webp`}
+      alt={decorative ? "" : photo.alt[lang]}
+      fill
+      sizes={sizes}
+      priority={priority}
+      placeholder="blur"
+      blurDataURL={photo.blur}
+      style={{ objectPosition: focusOf(photo.file) }}
+    />
   );
 }
 

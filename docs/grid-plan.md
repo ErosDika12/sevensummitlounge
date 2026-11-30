@@ -9,7 +9,7 @@ Branch v6-grid, preview only. Layout only: no text, data or admin changes.
 - **One image ratio: 4/5** for every Card and every gallery tile.
   Menata's cards are 4/3, but 15 of our 16 photos are portrait (0.79 to 0.93) and event posters are 4/5.
   4/3 would cut the top and bottom off the dishes and the text off the posters. 4/5 is Menata's gallery ratio, so it is still their system.
-- **Focus point** per photo (object-position) stored next to its caption in assets/photos/captions.json, so the dish sits in the centre.
+- **Focus point** per photo (object-position) stored in lib/photo-focus.ts, so the dish sits in the centre.
 - **Grid**: 2 columns at 375 (gap 12), 3 at 768 (gap 18), 3 at 1440 (gap 22, max 980px). Gallery: 3 columns at every width, gaps 6 / 10 / 12.
 - **Section spacing**: Menata's 24 / 32 / 40px vertical, 16 / 24 / 36px sides, h2 at clamp(1.25rem, 3.5vw, 1.5rem). Same everywhere.
 - **Header**: logo, SQ/EN, menu button at every width. "Rezervo tavolinë" and the desktop links go (links stay in the menu panel). Rezervo stays in the phone bottom bar.
@@ -42,7 +42,7 @@ Unused on home: food-risotto (spare). With 15 photos and the rules above, the ga
 - Lightbox on tap stays.
 
 ## /story
-- The summit timeline keeps its list layout (it is a timeline, not a grid), with the Card image style (radius 12, same shadow). Empty summit slots stay hidden. There are no summit photos yet, so nothing visible changes there.
+- The summit timeline keeps its list layout (it is a timeline, not a grid), with the Card image style (radius 12, same shadow). Empty summit slots are now hidden instead of showing a labelled placeholder (house rule from v5: never show an empty photo slot).
 
 ## Odd numbers
 - Home: show the largest whole-row count (6 for food, 2 for spaces).

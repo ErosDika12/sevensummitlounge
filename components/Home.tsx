@@ -275,10 +275,13 @@ function Events({ d, lang, t }: P) {
       <Chalkboard d={d} lang={lang} t={t} />
     </>
   ) : null;
+  // The anchor wraps the section so the menu's "Ngjarjet" link always has a target, even when there are no events yet.
   return (
-    <EventsSection events={d.events} lang={lang} t={t} title={tr(d.settings.home.eventsTitle, lang)} label={t.navEvents}>
-      {extras}
-    </EventsSection>
+    <div id="evenings">
+      <EventsSection events={d.events} lang={lang} t={t} title={tr(d.settings.home.eventsTitle, lang)} label={t.navEvents}>
+        {extras}
+      </EventsSection>
+    </div>
   );
 }
 

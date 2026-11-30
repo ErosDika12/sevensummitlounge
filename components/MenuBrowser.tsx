@@ -185,7 +185,7 @@ export function MenuBrowser({ categories, items, lang, t }: { categories: Catego
                   {list.map((i) => (
                     <Card
                       key={i.id}
-                      className={i.sold_out ? "mitem mitem--out" : "mitem"}
+                      className={i.sold_out ? "mitem--out" : undefined}
                       title={tr(i.name, lang)}
                       media={
                         i.image ? (

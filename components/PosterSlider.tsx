@@ -96,7 +96,7 @@ export function EventsSection({
   const rows = upcoming.filter((e) => !e.poster);
   if (!upcoming.length && !children) return null;
   return (
-    <section className="home-events" id="evenings">
+    <section className="home-events">
       <div className="home-wrap">
         {upcoming.length ? (
           <>
