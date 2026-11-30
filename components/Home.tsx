@@ -12,6 +12,8 @@ import { directionsUrl } from "./ActionBar";
 import { menuIsPublic } from "./Sections";
 import { Team } from "./Team";
 import { EventsSection } from "./PosterSlider";
+import { RotatingWord } from "./RotatingWord";
+import { SummitClimb } from "./SummitClimb";
 import { STROKE } from "./Icon";
 import { FACTS } from "@/lib/facts";
 import { photosFor, videoFor, type Photo } from "@/lib/media";
@@ -32,22 +34,6 @@ const ref = (p: Photo): ImageRef => ({ url: largest(p), width: p.width, height: 
 const PLACE_PHOTO: Record<string, string | undefined> = { terrace: "terrace-planters", interior: "interior-wood-bar" };
 const MOSAIC = ["food-coffee", "food-cocktail", "food-omelette"];
 const DISH_PHOTOS = ["food-risotto-served", "food-mixed-platter", "food-pizza", "food-breakfast-pan", "food-pasta", "food-crepes"];
-
-/** Hand-drawn: seven peaks that run down into a river. */
-function MountainLine({ className = "" }: { className?: string }) {
-  return (
-    <svg className={`home-draw ${className}`} viewBox="0 0 320 60" aria-hidden="true">
-      <path
-        d="M2 52 L30 30 L42 38 L64 14 L80 34 L98 22 L116 40 L140 6 L160 36 L178 24 L196 42 L214 18 L234 44 C 250 50, 262 46, 276 50 S 302 54, 318 50"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 /** Coffee cup with a curl of steam. */
 function CoffeeCup({ className = "" }: { className?: string }) {
@@ -79,6 +65,9 @@ function Hero({ d, lang, t }: P) {
       ) : null}
       <div className="home-hero__body home-wrap">
         <p className="home-label">{sq ? "Pejë, buzë Lumbardhit" : "Peja, on the Lumbardhi"}</p>
+        <p className="home-rot">
+          <RotatingWord words={sq ? ["kafe", "kokteje", "muzikë", "lumi"] : ["coffee", "cocktails", "music", "the river"]} />
+        </p>
         <h1 className="home-h1" id="home-hero-title">
           {tr(h.heroTitle, lang)}
         </h1>
@@ -189,36 +178,6 @@ function Mosaic({ lang, t }: { lang: Lang; t: T }) {
         </h2>
         <div className="home-mosaic">
           <Gallery items={gallery} lang={lang} t={t} />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Story({ lang }: { lang: Lang }) {
-  const sq = lang === "sq";
-  const photo = pick("interior-expedition-wall");
-  return (
-    <section className="home-sec home-dark" id="story" aria-labelledby="home-story">
-      <div className="home-wrap home-split">
-        {photo ? (
-          <div className="card__media">
-            <CardPhoto photo={photo} lang={lang} decorative sizes="(min-width: 1024px) 40vw, 100vw" />
-          </div>
-        ) : null}
-        <div>
-          <MountainLine className="home-draw--peaks" />
-          <h2 className="home-h2" id="home-story">
-            {sq ? "Nga shtatë maja, kthim te lumi" : "From seven summits, back to the river"}
-          </h2>
-          <p className="home-lead">
-            {sq
-              ? "Arianit dhe Mrika, baba e bijë nga Peja, u ngjitën në majën më të lartë të çdo kontinenti, pastaj u kthyen dhe hapën këtë vend buzë Lumbardhit."
-              : "Arianit and Mrika, a father and daughter from Peja, climbed the highest peak on every continent, then came home and opened this place on the Lumbardhi."}
-          </p>
-          <Link href={href(lang, "/story")} className="home-link home-link--light">
-            {sq ? "Lexoni historinë" : "Read the story"}
-          </Link>
         </div>
       </div>
     </section>
@@ -361,9 +320,9 @@ export function HomeSections({ d, lang, t }: P) {
     <>
       <Hero d={d} lang={lang} t={t} />
       <Food d={d} lang={lang} t={t} />
+      <SummitClimb peaks={d.peaks} lang={lang} intro={pick("interior-expedition-wall")} />
       <Place d={d} lang={lang} t={t} />
       <Mosaic lang={lang} t={t} />
-      <Story lang={lang} />
       <Team d={d} lang={lang} />
       <Events d={d} lang={lang} t={t} />
       <Booking d={d} lang={lang} t={t} />

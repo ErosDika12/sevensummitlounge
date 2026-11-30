@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Lora } from "next/font/google";
+import { Barlow, Barlow_Condensed } from "next/font/google";
 import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 import { Analytics } from "@vercel/analytics/next";
@@ -13,12 +13,10 @@ import { isLang } from "@/lib/i18n";
 import { restaurantJsonLd } from "@/lib/seo";
 import { loadSite, uiFor } from "@/lib/site";
 
-// Fraunces: soft, warm display serif. "latin" covers ë and ç.
-// "optional": the headline paints at once (good LCP); the font is cached for every later page view.
-// One weight, no extra axes: the variable file with SOFT/opsz was 118 KB and slowed the first paint.
-const display = Fraunces({ subsets: ["latin"], weight: "400", variable: "--font-fraunces", display: "optional" });
-// Lora: body text. Not on the critical path for the headline, so it is not preloaded.
-const lora = Lora({ subsets: ["latin"], variable: "--font-inter", display: "swap", preload: false });
+// v7: one sans family. Barlow Condensed 700 for headings (confident, a little condensed),
+// Barlow for body. "latin" covers ë and ç. Headings use "optional" so the hero line paints at once.
+const display = Barlow_Condensed({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-head", display: "optional" });
+const body = Barlow({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
   icons: {
@@ -31,7 +29,7 @@ export const metadata: Metadata = {
   manifest: "/site.webmanifest",
 };
 
-export const viewport: Viewport = { themeColor: "#1F1511", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#14213A", width: "device-width", initialScale: 1 };
 export const dynamicParams = false;
 export function generateStaticParams() {
   return [{ lang: "sq" }, { lang: "en" }];
@@ -46,7 +44,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
   const jsonLd = JSON.stringify(restaurantJsonLd(settings, hours, lang)).replace(/</g, "\\u003c");
 
   return (
-    <html lang={lang} className={`${display.variable} ${lora.variable}`} suppressHydrationWarning>
+    <html lang={lang} className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />

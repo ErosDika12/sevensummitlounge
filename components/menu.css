@@ -5,7 +5,7 @@
 .menulist .menucat { margin-bottom: var(--sec-pad); }
 .menulist .menucat:last-child { margin-bottom: 0; }
 .menulist .menucat h2 {
-  font-family: var(--font-fraunces), Georgia, serif;
+  font-family: var(--font-display);
   font-size: var(--h2-size);
   font-weight: 600;
   line-height: 1.2;
@@ -18,7 +18,7 @@
   margin: 0;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 /* Sold out: name and price in muted stone; the "sold out" tag stays visible. */
@@ -141,7 +141,7 @@
   text-align: center;
 }
 .lb__name {
-  font-family: var(--font-fraunces), Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 600;
 }

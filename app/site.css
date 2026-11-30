@@ -3,29 +3,32 @@
    4/8 px grid, 1 px borders, 6 px radius. No gradients except the hero photo scrim. */
 
 :root {
-  --navy: #1f1511; /* espresso: dark sections, footer, text */
-  --navy-2: #3a2a20;
-  --navy-ink: #17100c; /* footer */
-  --snow: #f1e6d4; /* cream: text on dark */
-  --snow-2: #e8d8bf;
-  --paper: #f8efe0;
-  --accent: #8a4a2b; /* warm wood; white text passes WCAG AA */
-  --accent-hover: #6f3a21;
-  --accent-soft: #e0a84b;
-  --gold: #e0a84b;
-  --river: #3d6b62; /* small accent only, never a section background */
-  --stone-1: #dccfbd;
-  --stone-2: #ad9c88;
-  --stone-3: #6a5a4c;
+  /* v7 evening lounge: navy base, beige light sections, summit orange accent. */
+  --navy: #14213a; /* dark sections, header, footer, text on beige */
+  --navy-2: #1c2d4c;
+  --navy-ink: #0e1828; /* deepest navy: footer, climb */
+  --brown: #5a4030; /* warm borders and overlays on navy */
+  --snow: #faf8f4; /* text on navy */
+  --snow-2: #e3d7c2;
+  --paper: #efe6d6; /* beige light sections */
+  --accent: #e8622c; /* summit orange: fills only, always with navy text (4.75:1) */
+  --accent-hover: #f0753f;
+  --accent-ink: #a8401a; /* orange text on beige (4.97:1) */
+  --accent-soft: #e8622c;
+  --gold: #e8622c; /* orange on navy (4.75:1) */
+  --river: #3d6b62;
+  --stone-1: #d9ccb6;
+  --stone-2: #a99c88; /* muted on navy (5.96:1) */
+  --stone-3: #5e5446; /* muted on beige (5.99:1) */
   --ok: #2f6b4f;
   --err: #a3321f;
 
-  --font-display: var(--font-fraunces), Georgia, serif;
-  --font-text: var(--font-inter), Georgia, serif;
+  --font-display: var(--font-head), "Arial Narrow", system-ui, sans-serif;
+  --font-text: var(--font-body), system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --radius: 4px; /* controls and buttons, never pill-shaped */
   --radius-lg: 10px; /* images, slots, frames */
-  --shadow: 0 10px 30px -14px rgba(31, 21, 17, 0.45);
+  --shadow: 0 10px 30px -14px rgba(14, 24, 40, 0.5);
   --gutter: 16px;
   --max: 1200px;
   --header-h: 64px;
@@ -52,7 +55,7 @@ body {
 img, video, svg { display: block; max-width: 100%; }
 a { color: inherit; }
 button, input, select, textarea { font: inherit; color: inherit; }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.08; letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.02; letter-spacing: -0.005em; margin: 0; text-wrap: balance; }
 p { margin: 0; text-wrap: pretty; }
 :focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; border-radius: 2px; }
 .on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--snow); }
@@ -96,8 +99,8 @@ p { margin: 0; text-wrap: pretty; }
 }
 .btn:hover { background: var(--navy); color: var(--snow); }
 .btn:active { transform: translateY(1px) scale(0.99); }
-.btn--reserve { background: var(--accent); border-color: var(--accent); color: #fff; }
-.btn--reserve:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+.btn--reserve { background: var(--accent); border-color: var(--accent); color: var(--navy); }
+.btn--reserve:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--navy); }
 .btn--solid { background: var(--navy); color: var(--snow); }
 .btn--solid:hover { background: var(--navy-2); border-color: var(--navy-2); }
 .btn--light { border-color: rgba(245, 242, 236, 0.7); color: var(--snow); }
@@ -114,16 +117,19 @@ p { margin: 0; text-wrap: pretty; }
 .arrowlink:hover svg { transform: translateX(3px); }
 
 /* Header */
-.header { position: sticky; top: 0; z-index: 40; height: var(--header-h); background: rgba(248, 239, 224, 0.95); backdrop-filter: saturate(1.2) blur(10px); -webkit-backdrop-filter: saturate(1.2) blur(10px); border-bottom: 1px solid var(--stone-1); }
+.header { position: sticky; top: 0; z-index: 40; height: var(--header-h); color: var(--snow); background: rgba(20, 33, 58, 0.96); backdrop-filter: saturate(1.2) blur(10px); -webkit-backdrop-filter: saturate(1.2) blur(10px); border-bottom: 1px solid rgba(90, 64, 48, 0.6); }
 .header__in { height: 100%; display: flex; align-items: center; gap: 12px; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; min-width: 0; }
 .brand__mark { width: 40px; height: 40px; flex: none; }
 .brand__name { font-size: 0.9375rem; font-weight: 500; letter-spacing: 0.01em; line-height: 1.1; }
+.header .langsw, .drawer .langsw { border-color: rgba(250,248,244,0.25); }
 .langsw { display: inline-flex; border: 1px solid var(--stone-1); border-radius: var(--radius); overflow: hidden; }
 .langsw a { display: grid; place-items: center; min-width: 40px; min-height: 36px; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; text-decoration: none; color: var(--stone-3); }
 .langsw a[aria-current="true"] { background: var(--navy); color: var(--snow); }
+.header .langsw a { color: var(--stone-2); }
+.header .langsw a[aria-current="true"] { background: var(--accent); color: var(--navy); }
 /* Header: logo, language switch and menu button at every width. Links and Rezervo live in the drawer. */
-.menubtn { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 1px solid var(--stone-1); border-radius: var(--radius); background: transparent; cursor: pointer; }
+.menubtn { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 1px solid rgba(250,248,244,0.25); border-radius: var(--radius); background: transparent; color: inherit; cursor: pointer; }
 @media (max-width: 479px) {
   .brand__name { display: none; }
 }
@@ -366,11 +372,7 @@ p { margin: 0; text-wrap: pretty; }
 
 /* ---------- Phase 2: texture, terrain, editorial type, motion ---------- */
 
-/* Warm paper grain behind the whole page (inline SVG noise, no request). */
-body {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 160px 160px;
-}
+
 
 /* Real contour lines of Peja and the Rugova Gorge (EU-DEM) behind navy sections. */
 .hero, .section--dark { position: relative; isolation: isolate; }
@@ -484,7 +486,7 @@ body {
   .actionbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--navy); border-top: 1px solid rgba(245,242,236,0.15); padding-bottom: env(safe-area-inset-bottom); }
   .actionbar a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; color: var(--snow); font-weight: 500; text-decoration: none; }
   .actionbar a + a { border-left: 1px solid rgba(245,242,236,0.15); }
-  .actionbar a.actionbar__cta { background: var(--accent); color: #fff; font-weight: 600; }
+  .actionbar a.actionbar__cta { background: var(--accent); color: var(--navy); font-weight: 600; }
   .actionbar a:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: -4px; }
   body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
 }
@@ -541,7 +543,7 @@ body {
 .rituals { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 16px; }
 @media (min-width: 768px) { .rituals { grid-template-columns: repeat(2, 1fr); } }
 .ritual { padding: 24px; background: var(--paper); border: 1px solid var(--stone-1); border-radius: 4px; }
-.ritual__when { margin: 0 0 8px; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.04em; color: var(--accent); }
+.ritual__when { margin: 0 0 8px; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.04em; color: var(--accent-ink); }
 .seasonal__in { display: grid; gap: 32px; align-items: center; }
 @media (min-width: 900px) { .seasonal__in { grid-template-columns: 1.2fr 1fr; } }
 .event__links { align-items: center; }

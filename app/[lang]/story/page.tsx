@@ -2,10 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Facts, Peaks } from "@/components/Sections";
-import { PhotoCaption, PhotoSlot } from "@/components/PhotoSlot";
-import { CLIMB } from "@/lib/climb";
-import { formatDate, formatMeters, href, isLang, tr } from "@/lib/i18n";
-import { photosFor } from "@/lib/media";
+import { SummitClimb } from "@/components/SummitClimb";
+import { href, isLang, tr } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { loadSite, uiFor } from "@/lib/site";
 import { filled } from "@/lib/types";
@@ -26,7 +24,6 @@ export default async function StoryPage({ params }: PageProps<"/[lang]/story">) 
   const body = filled(tr(s.body, lang)) ? tr(s.body, lang) : tr(d.settings.home.storyBody, lang);
   const paras = body.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
   const opening = s.opening ? tr(s.opening, lang) : tr(s.title, lang);
-  const summitPhotos = photosFor("summit");
 
   return (
     <>
@@ -46,62 +43,7 @@ export default async function StoryPage({ params }: PageProps<"/[lang]/story">) 
         </div>
       </section>
 
-      <section className="section" aria-labelledby="timeline-title">
-        <div className="wrap">
-          <h2 className="h2" id="timeline-title">
-            {lang === "sq" ? "Shtatë majat, me radhë" : "The seven summits, in order"}
-          </h2>
-          <ol className="timeline">
-            {CLIMB.map((c, i) => {
-              const peak = d.peaks.find((p) => p.peak === c.peak);
-              const photo = summitPhotos.find((p) => p.file.startsWith(`summit-${c.slug}`)) ?? null;
-              const name = lang === "sq" ? c.sq : c.peak;
-              return (
-                <li key={c.slug} className={`tl reveal${i % 2 ? " tl--flip" : ""}`}>
-                  <div className="tl__text">
-                    <p className="tl__no" aria-hidden="true">
-                      {String(i + 1).padStart(2, "0")}
-                    </p>
-                    <h3 className="tl__peak">{name}</h3>
-                    <p className="tl__meta">
-                      {peak ? (
-                        <>
-                          {tr(peak.continent, lang)} · <span className="num">{formatMeters(peak.height_m, lang)}</span> ·{" "}
-                        </>
-                      ) : null}
-                      <time dateTime={c.date}>{formatDate(c.date, lang)}</time>
-                    </p>
-                    {i === CLIMB.length - 1 ? (
-                      <p className="muted">{lang === "sq" ? "Maja e fundit. Mrika ishte 17 vjeçe." : "The last summit. Mrika was 17."}</p>
-                    ) : null}
-                    {photo ? (
-                      <div className="tl__capdesk">
-                        <PhotoCaption lang={lang} text={photo.alt[lang]} beside />
-                      </div>
-                    ) : null}
-                  </div>
-                  {photo ? (
-                    <figure className="tl__fig">
-                      <PhotoSlot
-                        photo={photo}
-                        ratio="3 / 2"
-                        tone={i % 2 ? "river" : "navy"}
-                        lang={lang}
-                        alt={name}
-                        label={lang === "sq" ? `Foto nga maja: ${name}` : `Summit photo: ${name}`}
-                        sizes="(min-width: 1024px) 45vw, 100vw"
-                      />
-                      <figcaption className="tl__capmob">
-                        <PhotoCaption lang={lang} text={photo.alt[lang]} />
-                      </figcaption>
-                    </figure>
-                  ) : null}
-                </li>
-              );
-            })}
-          </ol>
-        </div>
-      </section>
+      <SummitClimb peaks={d.peaks} lang={lang} showStoryLink={false} id="story-climb" />
 
       <section className="section section--paper" aria-label={t.navStory}>
         <div className="wrap chapters">
