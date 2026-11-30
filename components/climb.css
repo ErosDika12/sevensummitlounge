@@ -42,9 +42,12 @@
 
 /* Ridge */
 .climb-ridge { width: 100%; height: auto; max-height: 30svh; overflow: visible; }
-.climb-ridge path { fill: none; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.climb-ridge path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+/* No non-scaling-stroke on the line: its dash length must stay in drawing units to match the scroll. */
+.climb-ridge__base { vector-effect: non-scaling-stroke; }
 .climb-ridge__base { stroke: rgba(250, 248, 244, 0.16); stroke-width: 2; }
-.climb-ridge__line { stroke: var(--accent); stroke-width: 3; }
+.climb-ridge__line { stroke: var(--accent); stroke-width: 5.5; }
+@media (min-width: 768px) { .climb-ridge__line { stroke-width: 3.5; } }
 .climb-ridge__peak circle {
   fill: var(--navy-ink); stroke: var(--stone-2); stroke-width: 2;
   transform-box: fill-box; transform-origin: center; transition: fill 400ms ease-out, stroke 400ms ease-out, transform 400ms ease-out;
