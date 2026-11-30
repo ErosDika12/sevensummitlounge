@@ -78,7 +78,7 @@
 .home .home-card .field input, .home .home-card .field select, .home .home-card .field textarea { background: #fff; color: var(--ink); border: 1px solid rgba(20, 33, 58, 0.28); border-radius: 4px; }
 .home .home-card .field input::placeholder, .home .home-card .field textarea::placeholder { color: rgba(20, 33, 58, 0.45); }
 .home .home-card label, .home .home-card .muted, .home .home-card small { color: var(--ink); }
-.home .home-card .btn--light, .home .home-card .btn--ghost { color: var(--ink); border-color: rgba(20, 33, 58, 0.4); background: transparent; }
+.home .home-card .btn--light, .home .home-card .btn--ghost { color: var(--ink); border-color: rgba(20, 33, 58, 0.4); background: var(--card); }
 .home .home-card .btn--reserve, .home .home-card button[type="submit"] { background: var(--accent); color: var(--navy); border-color: var(--accent-ink); }
 .home .home-card .form { margin-top: 24px; }
 .home .home-card .success { color: var(--ink); border-color: rgba(20, 33, 58, 0.3); }
