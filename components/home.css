@@ -194,3 +194,4 @@
 .home-visit__book { margin-top: calc(var(--sec-pad) * 1.5); max-width: 720px; color: var(--ink); }
 .home-visit__book .home-h2 { color: var(--ink); }
 .card .home-tag { align-self: flex-start; }
+.home-paper .home-link, .home-events .home-link { color: var(--accent-ink); }

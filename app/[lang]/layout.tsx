@@ -16,7 +16,7 @@ import { loadSite, uiFor } from "@/lib/site";
 
 // v7: one sans family. Barlow Condensed 700 for headings (confident, a little condensed),
 // Barlow for body. "latin" covers ë and ç. Headings use "optional" so the hero line paints at once.
-const display = Barlow_Condensed({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-head", display: "optional" });
+const display = Barlow_Condensed({ subsets: ["latin"], weight: "700", variable: "--font-head", display: "optional" });
 const body = Barlow({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {

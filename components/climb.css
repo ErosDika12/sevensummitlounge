@@ -37,7 +37,7 @@
   display: grid; gap: 14px; align-content: center;
 }
 .climb-stage__top { display: flex; align-items: center; justify-content: space-between; }
-.climb-stage__count { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; letter-spacing: 0.04em; color: var(--stone-2); }
+.climb-stage__count { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: 0.04em; color: var(--stone-2); }
 .climb-stage__count span { color: var(--accent); font-size: 2rem; }
 
 /* Ridge */
@@ -99,7 +99,7 @@
 /* Circular badge (used at most twice on the site) */
 .climb-badge { position: relative; width: 84px; height: 84px; flex: none; color: var(--accent); }
 .climb-badge__ring { width: 100%; height: 100%; overflow: visible; }
-.climb-badge__ring text { fill: var(--snow); font-family: var(--font-display); font-weight: 600; font-size: 10.5px; letter-spacing: 0.06em; }
+.climb-badge__ring text { fill: var(--snow); font-family: var(--font-display); font-weight: 700; font-size: 10.5px; letter-spacing: 0.06em; }
 .climb-badge__mark { position: absolute; left: 50%; top: 50%; width: 32px; height: auto; transform: translate(-50%, -50%); }
 @media (prefers-reduced-motion: no-preference) {
   .climb-badge__ring { animation: climb-spin 24s linear infinite; }
