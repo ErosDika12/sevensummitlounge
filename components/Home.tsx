@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { MessageCircle, Navigation, Phone } from "lucide-react";
@@ -316,12 +317,21 @@ export function HomeSections({ d, lang, t }: P) {
         words={sq ? ["Kafe", "Kokteje", "Pica nga furra", "Rizoto", "Mëngjes në tigan", "Krepa", "Pasta"] : ["Coffee", "Cocktails", "Pizza from the oven", "Risotto", "Breakfast in the pan", "Crêpes", "Pasta"]}
       />
       <Food d={d} lang={lang} t={t} />
-      <SummitClimb peaks={d.peaks} lang={lang} intro={pick("interior-expedition-wall")} />
-      <Terrace d={d} lang={lang} t={t} />
+      {/* Suspense boundaries let React hydrate each section in its own short task instead of one long one. */}
+      <Suspense>
+        <SummitClimb peaks={d.peaks} lang={lang} intro={pick("interior-expedition-wall")} />
+      </Suspense>
+      <Suspense>
+        <Terrace d={d} lang={lang} t={t} />
+      </Suspense>
       <Team d={d} lang={lang} />
       <Marquee words={sq ? ["Muzikë", "Lumbardhi", "Taraca", "Kokteje", "Pejë", "Mbrëmje"] : ["Music", "The Lumbardhi", "The terrace", "Cocktails", "Peja", "Evenings"]} />
-      <Events d={d} lang={lang} t={t} />
-      <Visit d={d} lang={lang} t={t} />
+      <Suspense>
+        <Events d={d} lang={lang} t={t} />
+      </Suspense>
+      <Suspense>
+        <Visit d={d} lang={lang} t={t} />
+      </Suspense>
     </>
   );
 }
