@@ -5,3 +5,9 @@
 - OPEN: The hero poster from a clip is assumed 16:9 (Sections.tsx). Fine for horizontal clips; revisit if a vertical hero clip is used.
 - OPEN: scripts/media.mjs copies originals into public/, so they are publicly reachable. Confirm with the owner before committing originals.
 - FIXED: reviewer findings on v3 (idempotent menu insert, admin WhatsApp number, .ics in UTC with a real DTSTAMP, past ?date= check, JSDoc placement).
+
+## v6 (2026-11-30)
+- interior-wood-bar.jpg and interior-wood-detail.jpg were the same file; home showed it twice since v5. Fixed: duplicate moved to assets/photos/duplicates (ignored), removed from the manifest.
+- Old `.card` rules in site.css (unused MenuPreview) leaked a 16px gap into the new shared Card. Fixed by scoping them to `.cards .card`.
+- Home Lighthouse fell to 70-88 when cards loaded 640px pipeline files; fixed by sending card photos through next/image (384px on phones) and content-visibility on below-fold home sections. Home is still borderline (89-90).
+- Open: home performance sits right at 90; sharper, lighter original photos would give headroom.
