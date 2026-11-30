@@ -273,23 +273,6 @@
       }
     },
     {
-      "file": "interior-wood-detail.jpg",
-      "slot": "interior",
-      "src": "/media/web/interior-wood-detail",
-      "widths": [
-        640,
-        1280,
-        2000
-      ],
-      "width": 2213,
-      "height": 2560,
-      "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBACdASoQABMAPu1iqU2ppaQiMAgBMB2JaACdACPYL7a5osEqe5KRu/QA/tlnN6mYMhZ7oZqv3mVeK7hEXYqc1YEVrC1AxvMwqFSXPCeVmzDJhJnZZu1kVTbDoQf7o4nkv+96rcwSPzKLMzCo01LboEH72z4fukAAAA==",
-      "alt": {
-        "sq": "Banaku prej druri masiv në dritën e pasdites",
-        "en": "The solid wood counter in afternoon light"
-      }
-    },
-    {
       "file": "terrace-planters.jpg",
       "slot": "terrace",
       "src": "/media/web/terrace-planters",

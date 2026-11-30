@@ -4,6 +4,7 @@ import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 import { Analytics } from "@vercel/analytics/next";
 import "../site.css";
+import "@/components/card.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ActionBar } from "@/components/ActionBar";

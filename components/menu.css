@@ -1,71 +1,50 @@
-/* Menu page: printed-card look for dishes, and the photo lightbox.
-   Scoped under .menulist and .lb so it only overrides the menu page (site.css stays untouched). */
+/* Menu page: category headings over the shared Card grid (components/Card.tsx, card.css),
+   and the photo lightbox. Scoped under .menulist and .lb so it only overrides the menu page (site.css stays untouched). */
 
-/* Category sheet: a warm paper card, like one page of a printed menu. */
-.menulist .menucat {
-  margin-bottom: 40px;
-  padding: 36px clamp(20px, 4vw, 48px) 28px;
-  background: var(--paper);
-  border: 1px solid var(--stone-1);
-  border-radius: 4px;
-}
+/* Category: heading, then its cards. Space between categories is the shared section padding. */
+.menulist .menucat { margin-bottom: var(--sec-pad); }
+.menulist .menucat:last-child { margin-bottom: 0; }
 .menulist .menucat h2 {
   font-family: var(--font-fraunces), Georgia, serif;
-  font-size: 2rem;
+  font-size: var(--h2-size);
   font-weight: 600;
+  line-height: 1.2;
   color: var(--navy);
-  padding-bottom: 14px;
-  margin-bottom: 8px;
-  border-bottom: 1px solid var(--stone-2);
+  margin: 0 0 12px;
 }
 
-/* One dish per row, like a printed menu. */
-.menulist .mitems { display: block; gap: 0; }
-@media (min-width: 900px) { .menulist .mitems { display: block; } }
-
-.menulist .mitem {
-  display: block;
-  padding: 22px 0 20px;
-  border-bottom: 1px dashed var(--stone-2);
-}
-.menulist .mitem:last-child { border-bottom: 0; }
-
-/* Name, dotted leader, price on one line. */
-.menulist .mitem__line {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  min-width: 0;
-}
-.menulist .mitem__name {
-  font-family: var(--font-fraunces), Georgia, serif;
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--navy);
-}
-.menulist .mitem__leader {
-  flex: 1 1 24px;
-  min-width: 24px;
-  border-bottom: 2px dotted var(--stone-2);
-  transform: translateY(-5px);
-}
+/* Price sits under the dish name, in the accent colour. */
 .menulist .mitem__price {
-  flex: none;
-  font-variant-numeric: tabular-nums;
+  margin: 0;
   font-weight: 600;
-  color: var(--navy);
-  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
 }
-.menulist .mitem[data-out="true"] .mitem__name,
-.menulist .mitem[data-out="true"] .mitem__price { color: var(--stone-3); }
 
-.menulist .mitem__desc {
-  margin: 6px 0 0;
-  color: var(--stone-3);
-  font-size: 0.9375rem;
-  line-height: 1.5;
+/* Sold out: name and price in muted stone; the "sold out" tag stays visible. */
+.menulist .mitem--out .card__title,
+.menulist .mitem--out .mitem__price { color: var(--stone-3); }
+
+/* Photo button: fills the card image and opens the lightbox. */
+.menulist .mitem__imgbtn {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  display: block;
 }
+.menulist .mitem__imgbtn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.menulist .mitem__imgbtn:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 
 /* Labels: small, outlined, square corners (3px). Never pills. */
 .menulist .tags { margin-top: 10px; gap: 6px; align-items: center; }
@@ -88,39 +67,6 @@
   color: var(--stone-3);
   margin-right: 2px;
 }
-
-/* Photo: small, inside the card, opens the lightbox. */
-.menulist .mitem__img {
-  grid-column: auto;
-  width: 100%;
-  max-width: 420px;
-  aspect-ratio: 4 / 3;
-  margin: 0 0 14px;
-  background: var(--snow-2, var(--stone-1));
-  border: 1px solid var(--stone-1);
-  border-radius: 3px;
-  overflow: hidden;
-  position: relative;
-}
-.menulist .mitem__imgbtn {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: zoom-in;
-  display: block;
-}
-.menulist .mitem__imgbtn img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.menulist .mitem__imgbtn:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 
 /* Lightbox */
 .lb {

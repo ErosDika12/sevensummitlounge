@@ -18,8 +18,8 @@
   line-height: 1.6;
 }
 
-.home-wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
-.home-sec { padding: 72px 0; position: relative; }
+.home-wrap { max-width: 980px; margin: 0 auto; }
+.home-sec { padding: var(--sec-pad) var(--side-pad); position: relative; }
 .home-paper {
   background-color: var(--paper-2);
   /* Subtle paper grain, drawn as an inline SVG noise tile. */
@@ -30,13 +30,12 @@
 .home-label { font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; margin: 0 0 14px; color: var(--gold); }
 .home-h1, .home-h2, .home-h3 { font-family: var(--font-fraunces), Georgia, serif; font-weight: 400; line-height: 1.08; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
 .home-h1 { font-size: clamp(2.4rem, 9vw, 4.75rem); max-width: 14ch; }
-.home-h2 { font-size: clamp(1.9rem, 6vw, 3rem); max-width: 18ch; margin-bottom: 14px; }
+.home-h2 { font-size: var(--h2-size); max-width: 18ch; margin: 0 0 12px; text-align: left; }
 .home-h3 { font-size: 1.6rem; margin-bottom: 8px; }
 .home-lead { font-size: 1.125rem; max-width: 34em; margin: 0 0 28px; opacity: 0.9; }
 .home-body { margin: 12px 0 0; max-width: 38em; }
 .home-meta { margin: 12px 0 0; font-variant-numeric: tabular-nums; }
 .home-muted { opacity: 0.8; }
-.home-cap { font-size: 0.9rem; margin: 10px 2px 0; opacity: 0.8; }
 .home-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .home-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 16px 0 0; }
 
@@ -70,36 +69,17 @@
   content: ""; position: absolute; inset: 0; z-index: 0;
   background: linear-gradient(180deg, rgba(31, 18, 10, 0.25) 0%, rgba(31, 18, 10, 0.55) 45%, rgba(31, 18, 10, 0.88) 100%);
 }
-.home-hero__body { position: relative; z-index: 1; padding-bottom: 56px; width: 100%; }
+.home-hero__body { position: relative; z-index: 1; padding: 0 var(--side-pad) 56px; width: 100%; }
 .home-hero__status { margin-top: 22px; font-size: 0.95rem; }
 .home-hero .hero__status { margin-top: 0; min-height: 0; }
 
-/* Food */
-.home-dishes { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; grid-template-columns: 1fr 1fr; }
-.home-dish--big { grid-column: 1 / -1; }
-.home-dish__media { position: relative; aspect-ratio: 1 / 1; overflow: hidden; border-radius: var(--radius); background: var(--paper); box-shadow: 0 10px 30px -14px rgba(42, 27, 20, 0.45); }
-.home-dish--big .home-dish__media { aspect-ratio: 4 / 5; }
-.home-dish__media img { object-fit: cover; }
-
-/* Place: cards without a photo are not rendered at all */
-.home-places { display: grid; gap: 40px; margin-top: 28px; }
-.home-place { display: grid; gap: 18px; align-items: center; }
-.home-place__media { position: relative; overflow: hidden; border-radius: var(--radius); box-shadow: 0 10px 30px -14px rgba(42, 27, 20, 0.45); }
-.home-place__text p { margin: 0; max-width: 30em; }
-
-/* Mosaic: the shared gallery grid, softened */
-.home-mosaic .grid { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.home-mosaic .grid__btn { border: 0; padding: 0; border-radius: var(--radius); overflow: hidden; cursor: zoom-in; aspect-ratio: 1; background: var(--paper); }
-.home-mosaic .grid__btn:first-child { grid-column: span 2; aspect-ratio: 16 / 10; }
+/* Gallery: Menata's 3-column 4/5 grid (same values as .gallery3 in components/card.css). Gallery() renders .grid and .grid__btn. */
+.home-mosaic .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gallery-gap); max-width: 980px; }
+.home-mosaic .grid__btn { border: 0; padding: 0; border-radius: 14px; overflow: hidden; cursor: zoom-in; aspect-ratio: 4 / 5; background: var(--paper); box-shadow: 0 2px 12px rgba(43, 29, 22, 0.08); }
 .home-mosaic .grid__btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-/* Shared frame for photo slots */
-.home .slot { border-radius: var(--radius); overflow: hidden; box-shadow: 0 10px 30px -14px rgba(42, 27, 20, 0.45); }
-.home .slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* Story, booking, find us */
 .home-split { display: grid; gap: 32px; align-items: center; }
-.home-tilt { transform: none; }
 .home-book { background: var(--paper); }
 .home-card { background: var(--card); border-radius: var(--radius); padding: 28px 20px; box-shadow: 0 18px 40px -24px rgba(42, 27, 20, 0.5); }
 /* The shared booking form was styled for a dark section; make it readable on the light card. */
@@ -117,7 +97,7 @@
 .home-hours td:last-child { text-align: right; padding-left: 16px; }
 
 /* Events: posters, the plain list, rituals and the chalkboard */
-.home-events { padding: 72px 0; background: var(--paper); }
+.home-events { padding: var(--sec-pad) var(--side-pad); background: var(--paper); }
 .home-ev-list { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid rgba(42, 27, 20, 0.2); }
 .home-ev { display: grid; gap: 16px; padding: 28px 0; border-bottom: 1px solid rgba(42, 27, 20, 0.2); }
 .home-ev__date { font-variant-numeric: tabular-nums; display: grid; gap: 2px; align-content: start; }
@@ -131,16 +111,13 @@
 .home-slider { margin-top: 40px; }
 .home-slider__stage { display: grid; }
 .home-slide {
-  grid-area: 1 / 1; display: grid; gap: 16px; align-content: start;
+  grid-area: 1 / 1; display: grid; gap: 16px; align-content: start; max-width: 310px;
   opacity: 0; visibility: hidden; transition: opacity 400ms ease, visibility 400ms ease;
 }
 .home-slide[data-active="true"] { opacity: 1; visibility: visible; }
-.home-poster {
-  position: relative; display: block; width: 100%; max-width: 340px; aspect-ratio: 4 / 5; padding: 0; border: 0;
-  border-radius: var(--radius); overflow: hidden; background: var(--paper-2); cursor: zoom-in;
-  box-shadow: 0 14px 36px -18px rgba(42, 27, 20, 0.55);
-}
-.home-slide__text .home-h3 { margin-top: 4px; }
+/* The poster button fills the card's 4/5 image area and opens the dialog */
+.home-poster { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.home-poster img { object-fit: cover; }
 .home-slider__controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; }
 .home-dots { display: flex; gap: 4px; }
 .home-dot { width: 28px; height: 28px; padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
@@ -168,7 +145,7 @@
 @media (min-width: 640px) { .home-dialog__grid { grid-template-columns: 300px 1fr; align-items: start; } }
 
 /* Rituals (light cards under the events) */
-.home-rituals { margin-top: 72px; }
+.home-rituals { margin-top: var(--sec-pad); }
 .home-rituals__title { margin-bottom: 0; }
 .home-rituals__list { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 16px; }
 @media (min-width: 768px) { .home-rituals__list { grid-template-columns: repeat(2, 1fr); } }
@@ -177,7 +154,7 @@
 
 /* Seasonal chalkboard: espresso board, chalky off-white display text */
 .home-chalk {
-  margin-top: 56px; display: grid; gap: 28px; align-items: center; padding: 36px 24px;
+  margin-top: var(--sec-pad); display: grid; gap: 28px; align-items: center; padding: 36px 24px;
   background: var(--navy); color: var(--dark-ink); border-radius: var(--radius);
   border: 1px solid rgba(241, 227, 204, 0.18); box-shadow: inset 0 0 0 6px rgba(31, 21, 17, 0.9), inset 0 0 0 7px rgba(241, 227, 204, 0.12);
 }
@@ -190,22 +167,10 @@
 
 /* Wide layouts */
 @media (min-width: 768px) {
-  .home-sec { padding: 96px 0; }
-  .home-events { padding: 96px 0; }
-  .home-dishes { grid-template-columns: 1.3fr 1fr 1fr; }
-  .home-dish--big { grid-column: auto; grid-row: span 2; }
-  .home-mosaic .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .home-place { grid-template-columns: 1.2fr 1fr; gap: 40px; }
-  .home-place--flip .home-place__media { order: 2; }
   .home-card { padding: 40px; }
-  .home-book__img { margin-left: -60px; position: relative; }
 }
 @media (min-width: 1024px) {
   .home-split { grid-template-columns: 1fr 1fr; gap: 56px; }
   .home-split--book { grid-template-columns: 1.1fr 0.9fr; }
-  .home-tilt { transform: rotate(-1.5deg); }
   .home-ev { grid-template-columns: 160px 1fr; gap: 32px; align-items: start; }
-}
-@media (max-width: 767px) {
-  .home-dish:last-child:nth-child(even) { grid-column: 1 / -1; }
 }

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
 import { ChevronLeft, ChevronRight, LayoutGrid, Search, SearchX, X } from "lucide-react";
 import { CategoryIcon, STROKE } from "./Icon";
+import { Card, CardGrid, CardNoPhoto, CardUpload } from "./Card";
 import { formatPrice, tr } from "@/lib/i18n";
 import { ALLERGEN_LABEL, type Category, type ImageRef, type ItemTag, type Lang, type MenuItem } from "@/lib/types";
 import type { T } from "@/lib/site";
@@ -180,11 +181,14 @@ export function MenuBrowser({ categories, items, lang, t }: { categories: Catego
                   <CategoryIcon name={c.icon} size={24} />
                   {tr(c.name, lang)}
                 </h2>
-                <ul className="mitems">
+                <CardGrid>
                   {list.map((i) => (
-                    <li key={i.id} className="mitem" data-out={i.sold_out}>
-                      {i.image ? (
-                        <div className="mitem__img">
+                    <Card
+                      key={i.id}
+                      className={i.sold_out ? "mitem mitem--out" : "mitem"}
+                      title={tr(i.name, lang)}
+                      media={
+                        i.image ? (
                           <button
                             type="button"
                             className="mitem__imgbtn"
@@ -192,47 +196,40 @@ export function MenuBrowser({ categories, items, lang, t }: { categories: Catego
                             aria-haspopup="dialog"
                             aria-label={`${tr(i.name, lang)} (${t.photo})`}
                           >
-                            <Image src={i.image.url} alt="" width={i.image.width} height={i.image.height} sizes="(min-width: 900px) 420px, 100vw" />
+                            <CardUpload image={i.image} alt="" />
                           </button>
-                        </div>
-                      ) : null}
-                      <div className="mitem__body">
-                        <div className="mitem__line">
-                          <span className="mitem__name">{tr(i.name, lang)}</span>
-                          {i.price_cents !== null ? (
-                            <>
-                              <span className="mitem__leader" aria-hidden="true" />
-                              <span className="mitem__price">{formatPrice(i.price_cents, lang)}</span>
-                            </>
-                          ) : null}
-                        </div>
-                        {tr(i.description, lang) ? <p className="mitem__desc">{tr(i.description, lang)}</p> : null}
-                        {i.sold_out || i.tags.some((x) => SHOWN_TAGS.includes(x)) ? (
-                          <div className="tags">
-                            {i.sold_out ? <span className="tag tag--out">{t.soldOut}</span> : null}
-                            {i.tags
-                              .filter((x) => SHOWN_TAGS.includes(x))
-                              .map((x) => (
-                                <span key={x} className="tag">
-                                  {tagLabel(x)}
-                                </span>
-                              ))}
-                          </div>
-                        ) : null}
-                        {i.allergens?.length ? (
-                          <div className="tags tags--alg">
-                            <span className="mitem__alg-label">{lang === "sq" ? "Alergjenë:" : "Allergens:"}</span>
-                            {i.allergens.map((a) => (
-                              <span key={a} className="tag tag--alg">
-                                {ALLERGEN_LABEL[a][lang]}
+                        ) : (
+                          <CardNoPhoto />
+                        )
+                      }
+                    >
+                      {i.price_cents !== null ? <p className="mitem__price">{formatPrice(i.price_cents, lang)}</p> : null}
+                      {tr(i.description, lang) ? <p className="card__text">{tr(i.description, lang)}</p> : null}
+                      {i.sold_out || i.tags.some((x) => SHOWN_TAGS.includes(x)) ? (
+                        <div className="tags">
+                          {i.sold_out ? <span className="tag tag--out">{t.soldOut}</span> : null}
+                          {i.tags
+                            .filter((x) => SHOWN_TAGS.includes(x))
+                            .map((x) => (
+                              <span key={x} className="tag">
+                                {tagLabel(x)}
                               </span>
                             ))}
-                          </div>
-                        ) : null}
-                      </div>
-                    </li>
+                        </div>
+                      ) : null}
+                      {i.allergens?.length ? (
+                        <div className="tags tags--alg">
+                          <span className="mitem__alg-label">{lang === "sq" ? "Alergjenë:" : "Allergens:"}</span>
+                          {i.allergens.map((a) => (
+                            <span key={a} className="tag tag--alg">
+                              {ALLERGEN_LABEL[a][lang]}
+                            </span>
+                          ))}
+                        </div>
+                      ) : null}
+                    </Card>
                   ))}
-                </ul>
+                </CardGrid>
               </section>
             ))
           ) : (

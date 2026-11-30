@@ -57,17 +57,7 @@ export function Header({ lang, t, phone, phoneE164 }: Props) {
               lounge
             </span>
           </Link>
-          <nav className="nav" aria-label={lang === "en" ? "Main" : "Kryesore"}>
-            {links.map((l) => (
-              <Link key={l.label} href={l.href} onClick={() => setOpen(false)}>
-                {l.label}
-              </Link>
-            ))}
-          </nav>
           <LangSwitch lang={lang} label={t.language} />
-          <Link href={a("reserve")} className="btn btn--reserve header__cta">
-            {t.reserve}
-          </Link>
           <button
             type="button"
             className="menubtn"

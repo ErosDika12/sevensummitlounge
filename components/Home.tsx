@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Navigation, Phone } from "lucide-react";
 import "./home.css";
 import { HeroMedia } from "./HeroMedia";
-import { PhotoSlot } from "./PhotoSlot";
+import { Card, CardGrid, CardPhoto, CardUpload } from "./Card";
 import { OpenBadge } from "./client";
 import { ReserveForm } from "./ReserveForm";
 import { Gallery, MapEmbed } from "./Widgets";
@@ -30,17 +30,8 @@ const ref = (p: Photo): ImageRef => ({ url: largest(p), width: p.width, height: 
 
 /** Which photo file belongs to each venue space. Riverside has none, so its card stays hidden. */
 const PLACE_PHOTO: Record<string, string | undefined> = { terrace: "terrace-planters", interior: "interior-wood-bar" };
-const MOSAIC = [
-  "interior-candlelit-dinner",
-  "interior-wood-detail",
-  "food-coffee",
-  "food-crepes",
-  "food-cocktail",
-  "food-omelette",
-  "food-pasta",
-  "food-risotto",
-];
-const DISH_PHOTOS = ["food-risotto-served", "food-mixed-platter", "food-pizza", "food-breakfast-pan"];
+const MOSAIC = ["food-coffee", "food-cocktail", "food-omelette"];
+const DISH_PHOTOS = ["food-risotto-served", "food-mixed-platter", "food-pizza", "food-breakfast-pan", "food-pasta", "food-crepes"];
 
 /** Hand-drawn: seven peaks that run down into a river. */
 function MountainLine({ className = "" }: { className?: string }) {
@@ -107,27 +98,23 @@ function Hero({ d, lang, t }: P) {
   );
 }
 
-type Dish = { key: string; url: string; width: number; height: number; alt: string };
-
-/** Menu items with photos when the public menu is live (four of them), otherwise the kitchen photos. */
-function dishesFor(d: SiteData, lang: Lang): Dish[] {
-  if (menuIsPublic(d)) {
-    const items = d.items
-      .filter((i): i is MenuItem & { image: ImageRef } => !!i.image)
-      .sort((a, b) => (a.signature_order ?? 1e9) - (b.signature_order ?? 1e9) || a.sort - b.sort)
-      .slice(0, 4);
-    if (items.length === 4)
-      return items.map((i) => ({ key: `item-${i.id}`, url: i.image.url, width: i.image.width, height: i.image.height, alt: tr(i.name, lang) }));
-  }
-  return DISH_PHOTOS.flatMap((prefix) => {
-    const p = pick(prefix);
-    return p ? [{ key: prefix, url: largest(p), width: p.width, height: p.height, alt: p.alt[lang] }] : [];
-  });
+/** Six menu items with photos when the public menu is live, otherwise the six kitchen photos. */
+function publicDishes(d: SiteData, lang: Lang): { key: string; image: ImageRef; title: string }[] {
+  if (!menuIsPublic(d)) return [];
+  const items = d.items
+    .filter((i): i is MenuItem & { image: ImageRef } => !!i.image)
+    .sort((a, b) => (a.signature_order ?? 1e9) - (b.signature_order ?? 1e9) || a.sort - b.sort)
+    .slice(0, 6);
+  return items.length === 6 ? items.map((i) => ({ key: `item-${i.id}`, image: i.image, title: tr(i.name, lang) })) : [];
 }
 
 function Food({ d, lang }: P) {
   const sq = lang === "sq";
-  const dishes = dishesFor(d, lang);
+  const items = publicDishes(d, lang);
+  const photos = items.length ? [] : DISH_PHOTOS.flatMap((prefix) => {
+    const p = pick(prefix);
+    return p ? [p] : [];
+  });
   return (
     <section className="home-sec home-paper" id="menu" aria-labelledby="home-food">
       <div className="home-wrap">
@@ -140,18 +127,12 @@ function Food({ d, lang }: P) {
             ? "Mëngjes në tigan, pica nga furra, rizoto që vjen me avull. Pak gjëra, të bëra mirë."
             : "Breakfast in the pan, pizza from the oven, risotto that arrives steaming. A few things, done well."}
         </p>
-        {dishes.length ? (
-          <ul className="home-dishes">
-            {dishes.map((dish, i) => (
-              <li key={dish.key} className={`home-dish${i === 0 ? " home-dish--big" : ""}`}>
-                <div className="home-dish__media">
-                  {/* The caption below describes the dish, so the image itself is decorative. */}
-                  <Image src={dish.url} alt="" fill sizes="(min-width: 1024px) 30vw, 90vw" />
-                </div>
-                <p className="home-cap">{dish.alt}</p>
-              </li>
-            ))}
-          </ul>
+        {items.length || photos.length ? (
+          <CardGrid>
+            {items.length
+              ? items.map((i) => <Card key={i.key} media={<CardUpload image={i.image} alt="" />} title={i.title} />)
+              : photos.map((p) => <Card key={p.file} media={<CardPhoto photo={p} lang={lang} decorative />} title={p.alt[lang]} />)}
+          </CardGrid>
         ) : null}
         <Link href={href(lang, "/menu")} className="home-link">
           {sq ? "Menyja e plotë" : "The full menu"}
@@ -175,19 +156,13 @@ function Place({ d, lang }: P) {
         <h2 className="home-h2" id="home-place">
           {sq ? "Ku do të uleni sot?" : "Where will you sit today?"}
         </h2>
-        <div className="home-places">
-          {places.map((p, i) => (
-            <article key={p.key} className={`home-place${i % 2 ? " home-place--flip" : ""}`}>
-              <div className="home-place__media">
-                <PhotoSlot photo={p.photo} ratio="4 / 3" lang={lang} alt="" decorative sizes="(min-width: 1024px) 50vw, 100vw" />
-              </div>
-              <div className="home-place__text">
-                <h3 className="home-h3">{p.name}</h3>
-                <p>{p.text}</p>
-              </div>
-            </article>
+        <CardGrid cols="2">
+          {places.map((p) => (
+            <Card key={p.key} media={<CardPhoto photo={p.photo} lang={lang} decorative />} title={p.name}>
+              <p className="card__text">{p.text}</p>
+            </Card>
           ))}
-        </div>
+        </CardGrid>
       </div>
     </section>
   );
@@ -226,7 +201,11 @@ function Story({ lang }: { lang: Lang }) {
   return (
     <section className="home-sec home-dark" id="story" aria-labelledby="home-story">
       <div className="home-wrap home-split">
-        {photo ? <PhotoSlot photo={photo} ratio="4 / 5" lang={lang} alt="" decorative sizes="(min-width: 1024px) 40vw, 100vw" className="home-tilt" /> : null}
+        {photo ? (
+          <div className="card__media">
+            <CardPhoto photo={photo} lang={lang} decorative sizes="(min-width: 1024px) 40vw, 100vw" />
+          </div>
+        ) : null}
         <div>
           <MountainLine className="home-draw--peaks" />
           <h2 className="home-h2" id="home-story">
@@ -327,7 +306,11 @@ function Booking({ d, lang, t }: P) {
             phoneE164={b.phoneE164}
           />
         </div>
-        {table ? <PhotoSlot photo={table} ratio="3 / 4" lang={lang} alt="" decorative sizes="(min-width: 1024px) 40vw, 100vw" className="home-book__img" /> : null}
+        {table ? (
+          <div className="card__media">
+            <CardPhoto photo={table} lang={lang} decorative sizes="(min-width: 1024px) 40vw, 100vw" />
+          </div>
+        ) : null}
       </div>
     </section>
   );

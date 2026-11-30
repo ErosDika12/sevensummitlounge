@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { STROKE } from "./Icon";
+import { Card, CardUpload } from "./Card";
 import { useKosovoStamp } from "@/lib/use-client";
 import { href, tr } from "@/lib/i18n";
 import { FACTS } from "@/lib/facts";
@@ -209,22 +210,19 @@ function PosterSlider({ posters, lang, t, label }: { posters: PosterEvent[]; lan
                 aria-label={`${i + 1} ${t.fytOf} ${n}`}
                 data-active={i === active}
               >
-                <button type="button" className="home-poster" onClick={() => setOpenId(e.id)} aria-haspopup="dialog">
-                  <Image
-                    src={e.poster.url}
-                    alt={tr(e.alt, lang) || tr(e.title, lang)}
-                    fill
-                    sizes="(min-width: 768px) 340px, 80vw"
-                    style={{ objectFit: "cover" }}
-                  />
-                </button>
-                <div className="home-slide__text">
+                <Card
+                  media={
+                    <button type="button" className="home-poster" onClick={() => setOpenId(e.id)} aria-haspopup="dialog">
+                      <CardUpload image={e.poster} alt={tr(e.alt, lang) || tr(e.title, lang)} />
+                    </button>
+                  }
+                  title={tr(e.title, lang)}
+                >
                   <p className="home-tag">{EVENT_KIND_LABEL[e.kind ?? "evening"][lang]}</p>
-                  <h3 className="home-h3">{tr(e.title, lang)}</h3>
-                  <p className="home-muted">
+                  <p className="card__text">
                     {w.weekday}, {w.day} {w.month} {w.year}, {t.eventAt} {w.time}
                   </p>
-                </div>
+                </Card>
               </div>
             );
           })}
