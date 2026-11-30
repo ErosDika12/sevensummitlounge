@@ -169,7 +169,9 @@
 .home .card__media:not(.card .card__media) { box-shadow: 0 4px 16px rgba(14, 24, 40, 0.07); }
 
 /* Sections below the hero skip layout and paint until they near the viewport (shorter render delay for the hero). Height only, never width. */
-.home-sec, .home-events, .team { content-visibility: auto; contain-intrinsic-block-size: auto 900px; }
+.home-sec, .team { content-visibility: auto; contain-intrinsic-block-size: auto 900px; }
+/* Light cards on these two: painted normally so contrast checks see their real background. */
+.home-visit { content-visibility: visible; }
 
 /* v7 hero: rotating word (components/RotatingWord.tsx) */
 .home-rot { margin: 0 0 6px; font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 8vw, 3.75rem); line-height: 1; text-transform: uppercase; color: var(--accent); }

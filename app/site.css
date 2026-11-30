@@ -488,7 +488,8 @@ p { margin: 0; text-wrap: pretty; }
   .actionbar a + a { border-left: 1px solid rgba(245,242,236,0.15); }
   .actionbar a.actionbar__cta { background: var(--accent); color: var(--navy); font-weight: 600; }
   .actionbar a:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: -4px; }
-  body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+  /* Room for the phone action bar, inside the navy footer so no beige strip shows under it. */
+  .footer { padding-bottom: calc(32px + 56px + env(safe-area-inset-bottom)); }
 }
 
 /* ===== v4: river, stone, wood ===== */
