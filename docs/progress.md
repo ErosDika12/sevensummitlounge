@@ -78,4 +78,4 @@ Status: merged to main 2026-11-30 (fast-forward to ebcf3d6); production checked:
 - [x] Step 4: type check, lint, build pass. Tester: 10 pages x 375/768/1440, 0 console errors, no overflow, no forms or admin links, old admin URLs 404. Found the #reserve jump bug (also in v7), fixed and rechecked.
 - [x] Home preview vs production screenshots: same except the booking card (form replaced) and the footer moving up; leftover pixel noise only in opacity-0.9 text.
 - [x] Lighthouse mobile on preview (noisy machine, bench 1260-1790): /menu 95, /story 90, /privacy 99, /terms 96; home 73-89 and /en 84, same range as production v7 measured alongside (80-82). a11y 100, best practices 100. SEO 61 on preview only (Vercel noindex), production 100.
-Status: preview ready, waiting for owner approval to merge.
+Status: merged to main 2026-12-05 (fast-forward to 424a8d4). Production checked: 7 pages 200, /admin and old API URLs 404, 21 page/width combos with 0 console errors and no overflow, Rezervo jump lands on the card. Owner to delete the old env vars in Vercel.
