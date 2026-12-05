@@ -75,14 +75,9 @@
 .home-book { background: var(--paper); }
 .home-card { background: var(--card); border-radius: var(--radius); padding: 28px 20px; box-shadow: 0 18px 40px -24px rgba(20, 33, 58, 0.5); }
 /* The shared booking form was styled for a dark section; make it readable on the light card. */
-.home .home-card .field input, .home .home-card .field select, .home .home-card .field textarea { background: #fff; color: var(--ink); border: 1px solid rgba(20, 33, 58, 0.28); border-radius: 4px; }
-.home .home-card .field input::placeholder, .home .home-card .field textarea::placeholder { color: rgba(20, 33, 58, 0.45); }
 .home .home-card label, .home .home-card .muted, .home .home-card small { color: var(--ink); }
 .home .home-card .btn--light, .home .home-card .btn--ghost { color: var(--ink); border-color: rgba(20, 33, 58, 0.4); background: var(--card); }
 .home .home-card .btn--reserve, .home .home-card button[type="submit"] { background: var(--accent); color: var(--navy); border-color: var(--accent-ink); }
-.home .home-card .form { margin-top: 24px; }
-.home .home-card .success { color: var(--ink); border-color: rgba(20, 33, 58, 0.3); }
-.home .home-card .success p { color: var(--ink); }
 
 .home-hours { width: 100%; border-collapse: collapse; margin-top: 28px; font-variant-numeric: tabular-nums; }
 .home-hours td { padding: 8px 0; border-bottom: 1px solid rgba(20, 33, 58, 0.15); }
@@ -171,7 +166,7 @@
 /* Sections below the hero skip layout and paint until they near the viewport (shorter render delay for the hero). Height only, never width. */
 .home-sec, .home-events, .team { content-visibility: auto; contain-intrinsic-block-size: auto 900px; }
 /* Contrast checkers misread the background under these (it is the card colour): state it on the element. No visible change. */
-.home-card .btn--light, .home-card .field__hint { background-color: var(--card); }
+.home-card .btn--light { background-color: var(--card); }
 
 /* v7 hero: rotating word (components/RotatingWord.tsx) */
 .home-rot { margin: 0 0 6px; font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 8vw, 3.75rem); line-height: 1; text-transform: uppercase; color: var(--accent); }

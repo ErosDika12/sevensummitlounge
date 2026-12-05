@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow, Barlow_Condensed } from "next/font/google";
-import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 import { Analytics } from "@vercel/analytics/next";
 import "../site.css";
@@ -41,7 +40,6 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
   if (!isLang(lang)) notFound();
   const { settings, hours } = await loadSite();
   const t = uiFor(settings.ui, lang);
-  const preview = (await draftMode()).isEnabled;
   const jsonLd = JSON.stringify(restaurantJsonLd(settings, hours, lang)).replace(/</g, "\\u003c");
 
   return (
@@ -60,15 +58,6 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
         <ActionBar b={settings.business} lang={lang} t={t} />
         <RevealObserver />
         <MotionReveal />
-        {preview ? (
-          <div className="previewbar" role="status">
-            {t.previewOn}
-            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- API route, needs a full navigation */}
-            <a className="btn btn--light" style={{ minHeight: 36 }} href="/api/admin/preview?off=1">
-              {t.previewExit}
-            </a>
-          </div>
-        ) : null}
         {/* Turn on after enabling Web Analytics in the Vercel project, otherwise the script 404s. */}
         {process.env.ENABLE_VERCEL_ANALYTICS === "1" ? <Analytics /> : null}
       </body>

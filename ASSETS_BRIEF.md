@@ -1,3 +1,5 @@
+> Note (v10, December 2026): the admin, database and booking form described below were removed. Content now lives in content/*.json; see README.md.
+
 # Assets brief: photos, menu and motion
 
 Status 29 Nov 2026. Instagram (@sevensummits.lounge) needs a login to show posts, reels and highlights, and the Google Maps place panel does not load without a session, so no photos or menu were collected automatically.

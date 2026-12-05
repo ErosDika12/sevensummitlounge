@@ -1,3 +1,5 @@
+> Note (v10, December 2026): the admin, database and booking form described below were removed. Content now lives in content/*.json; see README.md.
+
 # v6 grid plan (waiting for owner OK)
 
 Branch v6-grid, preview only. Layout only: no text, data or admin changes.

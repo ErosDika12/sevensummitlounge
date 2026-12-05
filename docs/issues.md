@@ -15,3 +15,7 @@
 - 2026-11-30 (v7): Lighthouse scores swing with machine load (benchmarkIndex 1290 vs 1800 gave 75 vs 91 on the same build). Check r.environment.benchmarkIndex before trusting a run.
 - 2026-11-30 (v7): axe reads the page background under content-visibility sections; light cards inside navy sections need their background stated on the text element itself.
 - 2026-11-30 (v7): Open: summit photos (summit-<slug>) missing, so all 7 climb cards are navy. WhatsApp still off until confirmed.
+
+## v10
+- Local screenshots differ slightly from production in images and text antialiasing (local sharp vs Vercel image optimizer). Compare preview against production instead.
+- document.body.innerText skips content-visibility:auto sections; check section textContent in browser tests.

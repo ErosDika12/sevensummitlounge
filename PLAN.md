@@ -1,3 +1,5 @@
+> Note (v10, December 2026): the admin, database and booking form described below were removed. Content now lives in content/*.json; see README.md.
+
 # PLAN: Seven Summits Lounge website
 
 Status: **approved by Eros on 28 Nov 2026, built.** Changes made during the build are listed in section 11.

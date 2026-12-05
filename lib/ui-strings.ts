@@ -1,8 +1,7 @@
 import type { Bi } from "./types";
 
 /**
- * Interface text (buttons, labels, messages). Defaults live here; the owner can
- * override any of them in Admin > Interface text (stored in settings.ui).
+ * Interface text (buttons, labels, messages). Edit the wording here.
  */
 export const UI_DEFAULTS = {
   navMenu: { sq: "Menyja", en: "Menu" },
@@ -47,27 +46,6 @@ export const UI_DEFAULTS = {
   reviewsCount: { sq: "vlerësime", en: "reviews" },
   checked: { sq: "Kontrolluar", en: "Checked" },
   readOn: { sq: "Lexo te", en: "Read on" },
-  formName: { sq: "Emri", en: "Name" },
-  formPhone: { sq: "Telefoni", en: "Phone" },
-  formDate: { sq: "Data", en: "Date" },
-  formTime: { sq: "Ora", en: "Time" },
-  formGuests: { sq: "Numri i personave", en: "Guests" },
-  formNote: { sq: "Shënim (opsional)", en: "Note (optional)" },
-  formNoteHint: { sq: "Alergji, karrige për fëmijë, tavolinë në taracë.", en: "Allergies, a high chair, a table on the terrace." },
-  formSend: { sq: "Dërgo kërkesën", en: "Send request" },
-  formSending: { sq: "Duke dërguar", en: "Sending" },
-  formPrivacy: { sq: "Të dhënat i përdorim vetëm për këtë rezervim.", en: "We use these details only for this reservation." },
-  errName: { sq: "Shkruani emrin tuaj.", en: "Please enter your name." },
-  errPhone: { sq: "Shkruani një numër telefoni të vlefshëm.", en: "Please enter a valid phone number." },
-  errDate: { sq: "Zgjidhni një datë nga sot e tutje.", en: "Choose a date from today on." },
-  errTime: { sq: "Zgjidhni orën.", en: "Choose a time." },
-  errTimeClosed: { sq: "Në këtë orë jemi mbyllur.", en: "We're closed at that time." },
-  errGuests: { sq: "Nga 1 deri në 40 persona. Për grupe më të mëdha, na telefononi.", en: "From 1 to 40 guests. For bigger groups, call us." },
-  errRate: { sq: "Shumë kërkesa. Na telefononi, ju lutem.", en: "Too many requests. Please call us instead." },
-  errGeneric: { sq: "Kërkesa nuk u dërgua. Provoni sërish ose na telefononi.", en: "The request didn't go through. Try again or call us." },
-  successTitle: { sq: "Në majë.", en: "Summit reached." },
-  newRequest: { sq: "Kërkesë tjetër", en: "Another request" },
-  orCall: { sq: "Ose na telefononi", en: "Or call us" },
   whatsapp: { sq: "WhatsApp", en: "WhatsApp" },
   viber: { sq: "Viber", en: "Viber" },
   instagram: { sq: "Instagram", en: "Instagram" },
@@ -131,8 +109,6 @@ export const UI_DEFAULTS = {
   notFoundTitle: { sq: "Keni marrë shtegun e gabuar.", en: "You took a wrong trail." },
   notFoundBody: { sq: "Kjo faqe nuk ekziston. Kampi bazë është këtu poshtë.", en: "This page doesn't exist. Base camp is just below." },
   backHome: { sq: "Kthehu në faqen kryesore", en: "Back to the homepage" },
-  previewOn: { sq: "Pamje paraprake: ndryshimet e papublikuara", en: "Preview: unpublished changes" },
-  previewExit: { sq: "Dil", en: "Exit" },
   eventAt: { sq: "ora", en: "at" },
 } satisfies Record<string, Bi>;
 

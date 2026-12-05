@@ -13,19 +13,14 @@ const nextConfig: NextConfig = {
   experimental: {
     // The stylesheet is small (about 8 KB), so inline it and skip a render-blocking request.
     inlineCss: true,
-    // Local builds use the embedded single-process database, so render pages in one worker.
-    ...(process.env.DATABASE_URL && process.env.PREVIEW_DB !== "pglite" ? {} : { cpus: 1 }),
   },
-  serverExternalPackages: ["@electric-sql/pglite", "sharp"],
   images: {
     formats: ["image/avif", "image/webp"],
-    remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
-    localPatterns: [{ pathname: "/uploads/**" }, { pathname: "/media/**" }],
+    localPatterns: [{ pathname: "/media/**" }],
   },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
-      { source: "/admin/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
     ];
   },
 };

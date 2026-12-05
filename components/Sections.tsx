@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ExternalLink, MessageCircle, Navigation, Phone } from "lucide-react";
-import { directionsUrl, whatsappUrl } from "./ActionBar";
+import { ArrowRight, ExternalLink, Phone } from "lucide-react";
 import { PhotoCaption, PhotoSlot } from "./PhotoSlot";
 import { FACTS } from "@/lib/facts";
 import { photosFor, videoFor } from "@/lib/media";
@@ -11,10 +10,8 @@ import { HeroMedia } from "./HeroMedia";
 import { PeakProfile } from "./PeakProfile";
 import { FindYourTableLazy as FindYourTable } from "./FindYourTableLazy";
 import { hasTaggedItems } from "@/lib/fyt";
-import { addressLines, HoursRows } from "./Footer";
-import { ReserveForm } from "./ReserveForm";
-import { EventsList, MapEmbed } from "./Widgets";
-import { formatDate, formatMeters, formatPrice, href, tr } from "@/lib/i18n";
+import { EventsList } from "./Widgets";
+import { formatMeters, formatPrice, href, tr } from "@/lib/i18n";
 import { filled, type Lang } from "@/lib/types";
 import type { SiteData } from "@/lib/content";
 import type { T } from "@/lib/site";
@@ -45,7 +42,7 @@ export function Hero({ d, lang, t }: P) {
   const h = d.settings.home;
   const b = d.settings.business;
   const media = d.settings.hero;
-  // Admin upload first, then photos/clips processed by `npm run media` (hero-*).
+  // Image from content/site.json (hero) first, then photos/clips processed by `npm run media` (hero-*).
   const hp = photosFor("hero")[0];
   const hv = videoFor("hero");
   const asRef = (p: typeof hp) => (p ? { url: `${p.src}-${p.widths[p.widths.length - 1]}.webp`, width: p.width, height: p.height } : null);
@@ -275,7 +272,7 @@ export function FindYourTableSection({ d, lang, t }: P) {
   );
 }
 
-/** Spaces: each part of the venue as its own destination (admin: Faqja > Hapësirat). */
+/** Spaces: each part of the venue as its own destination (content/site.json: spaces). */
 export function Spaces({ d, lang }: P) {
   const items = d.settings.spaces?.items ?? [];
   if (!items.length) return null;
@@ -321,7 +318,7 @@ function FoodStrip({ lang }: { lang: Lang }) {
   );
 }
 
-/** Weekly rituals: real recurring offers from the admin (Ofertat). Hidden until at least one exists. */
+/** Weekly rituals: real recurring offers from content/site.json (rituals). Hidden until at least one exists. */
 export function Rituals({ d, lang }: P) {
   if (!d.rituals.length) return null;
   return (
@@ -345,7 +342,7 @@ export function Rituals({ d, lang }: P) {
   );
 }
 
-/** One seasonal highlight the owners switch on in the admin (Ofertat). */
+/** One seasonal highlight the owners switch on in content/site.json (seasonal). */
 export function Seasonal({ d, lang }: P) {
   const s = d.settings.seasonal;
   if (!s?.active || !filled(tr(s.title, lang))) return null;
@@ -376,7 +373,7 @@ export function Evenings({ d, lang, t }: P) {
 
 /**
  * Reviews are never retyped on the site: guests read them on the official pages.
- * One link per platform whose page URL is set in the admin (Vlerësimet).
+ * One link per platform whose page URL is set in content/site.json (ratings).
  */
 export function Reviews({ d, lang }: P) {
   const links = d.ratings.filter((r) => filled(r.source_url));
@@ -405,96 +402,6 @@ export function Reviews({ d, lang }: P) {
             </li>
           ))}
         </ul>
-      </div>
-    </section>
-  );
-}
-
-export function Reserve({ d, lang, t }: P) {
-  const b = d.settings.business;
-  const h = d.settings.home;
-  const [l1, l2] = addressLines(b, lang);
-  const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Belgrade" });
-  const upcomingClosures = d.closures.filter((c) => c.date_to >= today);
-  return (
-    <section className="section section--dark on-dark" id="reserve" aria-labelledby="reserve-title">
-      <div className="wrap summit">
-        <div>
-          <Label alt={formatMeters(8848, lang)}>{lang === "sq" ? "Maja" : "Summit"}</Label>
-          <h2 className="h2" id="reserve-title">
-            {tr(h.reserveTitle, lang)}
-          </h2>
-          <p className="lead" style={{ marginTop: 20 }}>
-            {tr(h.reserveIntro, lang)}
-          </p>
-          <ReserveForm
-            lang={lang}
-            t={t}
-            hours={d.hours}
-            closures={d.closures}
-            success={tr(h.reserveSuccess, lang)}
-            phone={b.phone}
-            phoneE164={b.phoneE164}
-          />
-        </div>
-        <div className="info">
-          <div>
-            <h3>{t.phone}</h3>
-            <div className="contactrow">
-              <a href={`tel:${b.phoneE164}`} className="btn btn--light">
-                <Phone size={18} strokeWidth={STROKE} aria-hidden="true" /> {b.phone}
-              </a>
-              {FACTS.whatsappEnabled ? (
-                <a href={whatsappUrl(b, lang)}className="btn btn--light" rel="noopener" target="_blank">
-                  <MessageCircle size={18} strokeWidth={STROKE} aria-hidden="true" /> {t.whatsapp}
-                </a>
-              ) : null}
-              {filled(b.viber) ? (
-                <a href={`viber://chat?number=%2B${b.viber.replace(/\D/g, "")}`} className="btn btn--light">
-                  <MessageCircle size={18} strokeWidth={STROKE} aria-hidden="true" /> {t.viber}
-                </a>
-              ) : null}
-            </div>
-          </div>
-          <div>
-            <h3>{t.address}</h3>
-            <p>
-              {l1}
-              <br />
-              {l2}
-            </p>
-            <p className="muted" style={{ marginTop: 8 }}>
-              {lang === "sq"
-                ? "Në qendër të Pejës, buzë Lumbardhit. Gryka e Rugovës fillon rreth 2 km më tej."
-                : "In the centre of Peja, on the Lumbardhi river. Rugova Gorge starts about 2 km further on."}
-            </p>
-            <div className="contactrow" style={{ marginTop: 16 }}>
-              <a href={directionsUrl(b)} className="btn btn--light" rel="noopener" target="_blank">
-                <Navigation size={18} strokeWidth={STROKE} aria-hidden="true" /> {t.directions}
-              </a>
-            </div>
-          </div>
-          <MapEmbed lat={b.lat} lng={b.lng} t={t} />
-          <div>
-            <h3>{t.hours}</h3>
-            <table className="hours">
-              <tbody>
-                <HoursRows hours={d.hours} lang={lang} t={t} />
-              </tbody>
-            </table>
-            {upcomingClosures.length ? (
-              <ul style={{ listStyle: "none", padding: 0, margin: "12px 0 0", fontSize: "0.875rem" }} className="muted">
-                {upcomingClosures.map((c) => (
-                  <li key={c.id}>
-                    {t.closed}: {formatDate(c.date_from, lang)}
-                    {c.date_to !== c.date_from ? ` - ${formatDate(c.date_to, lang)}` : ""}
-                    {tr(c.note, lang) ? `, ${tr(c.note, lang)}` : ""}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </div>
-        </div>
       </div>
     </section>
   );

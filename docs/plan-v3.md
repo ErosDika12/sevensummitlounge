@@ -1,3 +1,5 @@
+> Note (v10, December 2026): the admin, database and booking form described below were removed. Content now lives in content/*.json; see README.md.
+
 # Redesign plan v3 (for approval)
 
 Audit: screenshots of the live site in `../screenshots/after` (mobile 375 and desktop 1440, 9 sections each). Live home Lighthouse mobile 88-91.

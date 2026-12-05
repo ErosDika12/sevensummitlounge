@@ -5,7 +5,7 @@ import { openState, type OpenState } from "@/lib/hours";
 import type { Closure, Hours } from "@/lib/types";
 import type { T } from "@/lib/site";
 
-/** "Open now" reads the admin hours and closures, in Kosovo time. Rendered after mount so cached pages stay correct. */
+/** "Open now" reads the hours and closures from content/site.json, in Kosovo time. Rendered after mount so cached pages stay correct. */
 export function OpenBadge({ hours, closures, t, lang, closes }: { hours: Hours[]; closures: Closure[]; t: T; lang: "sq" | "en"; closes: string }) {
   const [s, setS] = useState<OpenState | null>(null);
   useEffect(() => {

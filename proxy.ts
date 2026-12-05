@@ -20,6 +20,6 @@ export function proxy(req: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!api|admin|_next|uploads|favicon.ico|icon.svg|apple-icon.png|apple-touch-icon.png|site.webmanifest|manifest.webmanifest|robots.txt|sitemap.xml|opengraph-image|og|.*\\.[a-z0-9]+$).*)",
+    "/((?!_next|favicon.ico|icon.svg|apple-icon.png|apple-touch-icon.png|site.webmanifest|manifest.webmanifest|robots.txt|sitemap.xml|opengraph-image|og|.*\\.[a-z0-9]+$).*)",
   ],
 };

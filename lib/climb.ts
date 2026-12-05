@@ -1,6 +1,6 @@
 /**
  * The Seven Summits in climb order with exact summit dates.
- * Source: Wikipedia, Mrika Nikçi (see docs/research.md). Heights and continents come from the admin (story_peaks).
+ * Source: Wikipedia, Mrika Nikçi (see docs/research.md). Heights and continents come from content/site.json (peaks).
  */
 export const CLIMB: { peak: string; date: string; slug: string; sq: string }[] = [
   { peak: "Kilimanjaro", date: "2018-01-29", slug: "kilimanjaro", sq: "Kilimanxharo" },

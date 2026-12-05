@@ -1,0 +1,543 @@
+{
+  "currency": "EUR",
+  "categories": [
+    {
+      "slug": "breakfast",
+      "name": {
+        "en": "Breakfast",
+        "sq": "Mëngjesi"
+      },
+      "icon": "egg-fried",
+      "visible": false,
+      "dishes": [
+        {
+          "name": {
+            "en": "Poached eggs with avocado [CHECK]",
+            "sq": "Vezë poshé me avokado [CHECK]"
+          },
+          "description": {
+            "en": "",
+            "sq": ""
+          },
+          "price": null,
+          "allergens": [
+            "eggs"
+          ],
+          "allergensConfirmed": false,
+          "visible": false,
+          "soldOut": false,
+          "photo": null,
+          "photoAlt": null,
+          "tags": [],
+          "mealTimes": [],
+          "signatureOrder": null
+        },
+        {
+          "name": {
+            "en": "French toast [CHECK]",
+            "sq": "Bukë franceze [CHECK]"
+          },
+          "description": {
+            "en": "",
+            "sq": ""
+          },
+          "price": null,
+          "allergens": [
+            "gluten",
+            "eggs",
+            "milk"
+          ],
+          "allergensConfirmed": false,
+          "visible": false,
+          "soldOut": false,
+          "photo": null,
+          "photoAlt": null,
+          "tags": [],
+          "mealTimes": [],
+          "signatureOrder": null
+        },
+        {
+          "name": {
+            "en": "Granola with Greek yogurt [CHECK]",
+            "sq": "Granola me kos grek [CHECK]"
+          },
+          "description": {
+            "en": "",
+            "sq": ""
+          },
+          "price": null,
+          "allergens": [
+            "gluten",
+            "milk"
+          ],
+          "allergensConfirmed": false,
+          "visible": false,
+          "soldOut": false,
+          "photo": null,
+          "photoAlt": null,
+          "tags": [],
+          "mealTimes": [],
+          "signatureOrder": null
+        },
+        {
+          "name": {
+            "en": "Pancakes [CHECK]",
+            "sq": "Pankekë [CHECK]"
+          },
+          "description": {
+            "en": "",
+            "sq": ""
+          },
+          "price": null,
+          "allergens": [
+            "gluten",
+            "eggs",
+            "milk"
+          ],
+          "allergensConfirmed": false,
+          "visible": false,
+          "soldOut": false,
+          "photo": null,
+          "photoAlt": null,
+          "tags": [],
+          "mealTimes": [],
+          "signatureOrder": null
+        },
+        {
+          "name": {
+            "en": "Llokuma [CHECK]",
+            "sq": "Llokuma [CHECK]"
+          },
+          "description": {
+            "en": "",
+            "sq": ""
+          },
+          "price": null,
+          "allergens": [
+            "gluten"
+          ],
+          "allergensConfirmed": false,
+          "visible": false,
+          "soldOut": false,
+          "photo": null,
+          "photoAlt": null,
+          "tags": [],
+          "mealTimes": [],
+          "signatureOrder": null
+        }
+      ]
+    },
+    {
+      "slug": "starters",
+      "name": {
+        "en": "Starters",
+        "sq": "Paragjellat"
+      },
+      "icon": "soup",
+      "visible": false,
+      "dishes": [
+        {
+          "name": {
+            "en": "Oysters [CHECK]",
+            "sq": "Goca deti [CHECK]"
+          },
+          "description": {
+            "en": "",
+            "sq": ""
+          },
+          "price": null,
+          "allergens": [
+            "molluscs"
+          ],
+          "allergensConfirmed": false,
+          "visible": false,
+          "soldOut": false,
+          "photo": null,
+          "photoAlt": null,
+          "tags": [],
+          "mealTimes": [],
+          "signatureOrder": null
+        }
+      ]
+    },
+    {
+      "slug": "salads",
+      "name": {
+        "en": "Salads",
+        "sq": "Sallatat"
+      },
+      "icon": "salad",
+      "visible": false,
+      "dishes": [
+        {
+          "name": {
+            "en": "Chicken salad [CHECK]",
+            "sq": "Sallatë me pulë [CHECK]"
+          },
+          "description": {
+            "en": "",
+            "sq": ""
+          },
+          "price": null,
+          "allergens": [],
+          "allergensConfirmed": false,
+          "visible": false,
+          "soldOut": false,
+          "photo": null,
+          "photoAlt": null,
+          "tags": [],
+          "mealTimes": [],
+          "signatureOrder": null
+        }
+      ]
+    },
+    {
+      "slug": "pasta-risotto",
+      "name": {
+        "en": "Pasta and Risotto",
+        "sq": "Pasta dhe rizoto"
+      },
+      "icon": "cooking-pot",
+      "visible": false,
+      "dishes": [
+        {
+          "name": {
+            "en": "Risotto [CHECK]",
+            "sq": "Rizoto [CHECK]"
+          },
+          "description": {
+            "en": "",
+            "sq": ""
+          },
+          "price": null,
+          "allergens": [
+            "milk"
+          ],
+          "allergensConfirmed": false,
+          "visible": false,
+          "soldOut": false,
+          "photo": "/media/web/food-risotto-2000.webp",
+          "photoAlt": null,
+          "tags": [],
+          "mealTimes": [],
+          "signatureOrder": null
+        },
+        {
+          "name": {
+            "en": "Pasta arrabbiata [CHECK]",
+            "sq": "Pasta arrabbiata [CHECK]"
+          },
+          "description": {
+            "en": "",
+            "sq": ""
+          },
+          "price": null,
+          "allergens": [
+            "gluten"
+          ],
+          "allergensConfirmed": false,
+          "visible": false,
+          "soldOut": false,
+          "photo": null,
+          "photoAlt": null,
+          "tags": [],
+          "mealTimes": [],
+          "signatureOrder": null
+        }
+      ]
+    },
+    {
+      "slug": "pizza",
+      "name": {
+        "en": "Pizza",
+        "sq": "Pica"
+      },
+      "icon": "pizza",
+      "visible": false,
+      "dishes": [
+        {
+          "name": {
+            "en": "Pizza [CHECK]",
+            "sq": "Pica [CHECK]"
+          },
+          "description": {
+            "en": "",
+            "sq": ""
+          },
+          "price": null,
+          "allergens": [
+            "gluten",
+            "milk"
+          ],
+          "allergensConfirmed": false,
+          "visible": false,
+          "soldOut": false,
+          "photo": "/media/web/food-pizza-2000.webp",
+          "photoAlt": null,
+          "tags": [],
+          "mealTimes": [],
+          "signatureOrder": null
+        }
+      ]
+    },
+    {
+      "slug": "mains",
+      "name": {
+        "en": "Mains",
+        "sq": "Pjatat kryesore"
+      },
+      "icon": "utensils",
+      "visible": false,
+      "dishes": [
+        {
+          "name": {
+            "en": "Chicken with rice and peppers [CHECK]",
+            "sq": "Pulë me oriz dhe speca [CHECK]"
+          },
+          "description": {
+            "en": "",
+            "sq": ""
+          },
+          "price": null,
+          "allergens": [],
+          "allergensConfirmed": false,
+          "visible": false,
+          "soldOut": false,
+          "photo": null,
+          "photoAlt": null,
+          "tags": [],
+          "mealTimes": [],
+          "signatureOrder": null
+        },
+        {
+          "name": {
+            "en": "Mushroom fried rice [CHECK]",
+            "sq": "Oriz i skuqur me kërpudha [CHECK]"
+          },
+          "description": {
+            "en": "",
+            "sq": ""
+          },
+          "price": null,
+          "allergens": [],
+          "allergensConfirmed": false,
+          "visible": false,
+          "soldOut": false,
+          "photo": null,
+          "photoAlt": null,
+          "tags": [],
+          "mealTimes": [],
+          "signatureOrder": null
+        },
+        {
+          "name": {
+            "en": "Filet américain [CHECK]",
+            "sq": "Filet américain [CHECK]"
+          },
+          "description": {
+            "en": "",
+            "sq": ""
+          },
+          "price": null,
+          "allergens": [
+            "eggs",
+            "mustard"
+          ],
+          "allergensConfirmed": false,
+          "visible": false,
+          "soldOut": false,
+          "photo": null,
+          "photoAlt": null,
+          "tags": [],
+          "mealTimes": [],
+          "signatureOrder": null
+        },
+        {
+          "name": {
+            "en": "Seafood [CHECK]",
+            "sq": "Fruta deti [CHECK]"
+          },
+          "description": {
+            "en": "",
+            "sq": ""
+          },
+          "price": null,
+          "allergens": [
+            "crustaceans",
+            "molluscs"
+          ],
+          "allergensConfirmed": false,
+          "visible": false,
+          "soldOut": false,
+          "photo": null,
+          "photoAlt": null,
+          "tags": [],
+          "mealTimes": [],
+          "signatureOrder": null
+        }
+      ]
+    },
+    {
+      "slug": "desserts",
+      "name": {
+        "en": "Desserts",
+        "sq": "Ëmbëlsirat"
+      },
+      "icon": "cake-slice",
+      "visible": false,
+      "dishes": [
+        {
+          "name": {
+            "en": "Chocolate mousse [CHECK]",
+            "sq": "Mus me çokollatë [CHECK]"
+          },
+          "description": {
+            "en": "",
+            "sq": ""
+          },
+          "price": null,
+          "allergens": [
+            "eggs",
+            "milk"
+          ],
+          "allergensConfirmed": false,
+          "visible": false,
+          "soldOut": false,
+          "photo": null,
+          "photoAlt": null,
+          "tags": [],
+          "mealTimes": [],
+          "signatureOrder": null
+        },
+        {
+          "name": {
+            "en": "Baklava [CHECK]",
+            "sq": "Bakllava [CHECK]"
+          },
+          "description": {
+            "en": "",
+            "sq": ""
+          },
+          "price": null,
+          "allergens": [
+            "gluten",
+            "nuts"
+          ],
+          "allergensConfirmed": false,
+          "visible": false,
+          "soldOut": false,
+          "photo": null,
+          "photoAlt": null,
+          "tags": [],
+          "mealTimes": [],
+          "signatureOrder": null
+        }
+      ]
+    },
+    {
+      "slug": "coffee-tea",
+      "name": {
+        "en": "Coffee and Tea",
+        "sq": "Kafe dhe çaj"
+      },
+      "icon": "coffee",
+      "visible": false,
+      "dishes": [
+        {
+          "name": {
+            "en": "Coffee [CHECK]",
+            "sq": "Kafe [CHECK]"
+          },
+          "description": {
+            "en": "",
+            "sq": ""
+          },
+          "price": null,
+          "allergens": [],
+          "allergensConfirmed": false,
+          "visible": false,
+          "soldOut": false,
+          "photo": "/media/web/food-coffee-2000.webp",
+          "photoAlt": null,
+          "tags": [],
+          "mealTimes": [],
+          "signatureOrder": null
+        }
+      ]
+    },
+    {
+      "slug": "cocktails",
+      "name": {
+        "en": "Cocktails",
+        "sq": "Koktejet"
+      },
+      "icon": "martini",
+      "visible": false,
+      "dishes": [
+        {
+          "name": {
+            "en": "Strawberry mojito [CHECK]",
+            "sq": "Mojito me luleshtrydhe [CHECK]"
+          },
+          "description": {
+            "en": "",
+            "sq": ""
+          },
+          "price": null,
+          "allergens": [],
+          "allergensConfirmed": false,
+          "visible": false,
+          "soldOut": false,
+          "photo": null,
+          "photoAlt": null,
+          "tags": [],
+          "mealTimes": [],
+          "signatureOrder": null
+        }
+      ]
+    },
+    {
+      "slug": "beer-wine",
+      "name": {
+        "en": "Beer and Wine",
+        "sq": "Birra dhe verë"
+      },
+      "icon": "beer",
+      "visible": false,
+      "dishes": [
+        {
+          "name": {
+            "en": "Peja draught beer [CHECK]",
+            "sq": "Birra Peja e rubinetit [CHECK]"
+          },
+          "description": {
+            "en": "",
+            "sq": ""
+          },
+          "price": null,
+          "allergens": [
+            "gluten"
+          ],
+          "allergensConfirmed": false,
+          "visible": false,
+          "soldOut": false,
+          "photo": null,
+          "photoAlt": null,
+          "tags": [],
+          "mealTimes": [],
+          "signatureOrder": null
+        }
+      ]
+    },
+    {
+      "slug": "soft-drinks",
+      "name": {
+        "en": "Soft drinks",
+        "sq": "Pije freskuese"
+      },
+      "icon": "cup-soda",
+      "visible": false,
+      "dishes": []
+    }
+  ]
+}

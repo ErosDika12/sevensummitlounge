@@ -182,18 +182,6 @@ export type Rating = {
   visible: boolean;
   sort: number;
 };
-export type Reservation = {
-  id: number;
-  name: string;
-  phone: string;
-  res_date: string;
-  res_time: string;
-  guests: number;
-  note: string;
-  lang: Lang;
-  status: "new" | "confirmed" | "declined";
-  created_at: string;
-};
 
 /** Values the owner still has to provide start with this marker and are never rendered publicly. */
 export const PLACEHOLDER_PREFIX = "[PLACEHOLDER:";

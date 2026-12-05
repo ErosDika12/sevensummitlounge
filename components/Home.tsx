@@ -6,10 +6,9 @@ import "./home.css";
 import { HeroMedia } from "./HeroMedia";
 import { Card, CardGrid, CardPhoto, CardUpload } from "./Card";
 import { OpenBadge } from "./client";
-import { ReserveForm } from "./ReserveForm";
 import { Gallery, MapEmbed } from "./Widgets";
 import { addressLines, HoursRows } from "./Footer";
-import { directionsUrl, whatsappUrl } from "./ActionBar";
+import { directionsUrl, whatsappOn, whatsappUrl } from "./ActionBar";
 import { menuIsPublic } from "./Sections";
 import { Team } from "./Team";
 import { EventsSection } from "./PosterSlider";
@@ -204,7 +203,7 @@ function Rituals({ d, lang }: P) {
   );
 }
 
-/** The chalkboard: one seasonal highlight the owners switch on in the admin. */
+/** The chalkboard: one seasonal highlight the owners switch on in content/site.json (seasonal). */
 function Chalkboard({ d, lang }: P) {
   const s = d.settings.seasonal;
   if (!s?.active || !filled(tr(s.title, lang))) return null;
@@ -244,7 +243,7 @@ function Events({ d, lang, t }: P) {
   );
 }
 
-/** Visit us: address, hours, call / WhatsApp / directions, map, and the reservation form. */
+/** Visit us: address, hours, call / WhatsApp / directions, map, and the call / WhatsApp booking block. */
 function Visit({ d, lang, t }: P) {
   const b = d.settings.business;
   const sq = lang === "sq";
@@ -267,7 +266,7 @@ function Visit({ d, lang, t }: P) {
               <a href={`tel:${b.phoneE164}`} className="home-btn home-btn--main">
                 <Phone size={18} strokeWidth={STROKE} aria-hidden="true" /> {t.callUs}
               </a>
-              {FACTS.whatsappEnabled ? (
+              {whatsappOn() ? (
                 <a href={whatsappUrl(b, lang)} className="home-btn home-btn--ghost" rel="noopener" target="_blank">
                   <MessageCircle size={18} strokeWidth={STROKE} aria-hidden="true" /> {t.whatsapp}
                 </a>
@@ -290,17 +289,18 @@ function Visit({ d, lang, t }: P) {
             {sq ? "Ju ruajmë një tavolinë" : "We'll keep a table for you"}
           </h3>
           <p className="home-lead">
-            {sq ? "Na thoni kur vini dhe sa veta jeni. Ju konfirmojmë me telefon." : "Tell us when you're coming and how many you are. We confirm by phone."}
+            {sq ? "Na telefononi, na thoni kur vini dhe sa veta jeni." : "Give us a call and tell us when you're coming and how many you are."}
           </p>
-          <ReserveForm
-            lang={lang}
-            t={t}
-            hours={d.hours}
-            closures={d.closures}
-            success={tr(d.settings.home.reserveSuccess, lang)}
-            phone={b.phone}
-            phoneE164={b.phoneE164}
-          />
+          <div className="home-row home-visit__book-row">
+            <a href={`tel:${b.phoneE164}`} className="home-btn home-btn--main">
+              <Phone size={18} strokeWidth={STROKE} aria-hidden="true" /> {sq ? "Telefono" : "Call"} {b.phone}
+            </a>
+            {whatsappOn() ? (
+              <a href={whatsappUrl(b, lang)} className="home-btn home-btn--line" rel="noopener" target="_blank">
+                <MessageCircle size={18} strokeWidth={STROKE} aria-hidden="true" /> {t.whatsapp}
+              </a>
+            ) : null}
+          </div>
         </div>
       </div>
     </section>

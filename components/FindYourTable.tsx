@@ -5,7 +5,6 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, Coffee, Leaf, Moon, Soup, Sprout, Sun, Sunrise, UtensilsCrossed, Wine, Check } from "lucide-react";
 import { SummitFlag } from "./Logo";
 import { STROKE } from "./Icon";
-import { prefillReservation } from "./ReserveForm";
 import { isOpenAt, toMin } from "@/lib/hours";
 import { useKosovoStamp } from "@/lib/use-client";
 import { formatPrice, tr } from "@/lib/i18n";
@@ -40,7 +39,7 @@ export function FindYourTable({
   closures: Closure[];
   lang: Lang;
   t: T;
-  /** On the homepage the form is on the same page; elsewhere link to it. */
+  /** On the homepage the booking block (phone, WhatsApp) is on the same page; elsewhere link to it. */
   reserveHref: string | null;
 }) {
   const [step, setStep] = useState(0); // 0 intro, 1-3 questions, 4 result
@@ -182,7 +181,7 @@ export function FindYourTable({
               )}
               <div style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center" }}>
                 {reserveHref ? (
-                  <a className="btn btn--solid" href={`${reserveHref}${when ? `?time=${TIMES[when]}` : ""}#reserve`}>
+                  <a className="btn btn--solid" href={`${reserveHref}#reserve`}>
                     <Check size={18} strokeWidth={STROKE} aria-hidden="true" />
                     {t.fytReserve}
                   </a>
@@ -190,7 +189,6 @@ export function FindYourTable({
                   <a
                     className="btn btn--solid"
                     href="#reserve"
-                    onClick={() => prefillReservation({ time: when ? TIMES[when] : undefined })}
                   >
                     <Check size={18} strokeWidth={STROKE} aria-hidden="true" />
                     {t.fytReserve}

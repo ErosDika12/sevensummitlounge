@@ -1,3 +1,5 @@
+> Note (v10, December 2026): the admin, database and booking form described below were removed. Content now lives in content/*.json; see README.md.
+
 # MASTER PROMPT: Seven Summits Lounge website (Peja, Kosovo)
 
 You are building a production website plus an admin editor for **Seven Summits Lounge**, a restaurant, cafe and lounge bar in Peja (Pejë), Kosovo. The client's brand comes from the **Mrika Seven Summits** project. Read this whole file before writing any code. When this file conflicts with your own habits, this file wins.

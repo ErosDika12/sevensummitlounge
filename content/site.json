@@ -1,0 +1,578 @@
+{
+  "whatsappEnabled": false,
+  "business": {
+    "lat": 42.6578923,
+    "lng": 20.2932307,
+    "city": {
+      "en": "Peja",
+      "sq": "Pejë"
+    },
+    "name": "Seven Summits Lounge",
+    "email": "arianitnikqi@gmail.com",
+    "phone": "+383 49 947 666",
+    "viber": "[PLACEHOLDER: Viber number, digits only, e.g. 38349947666]",
+    "mapUrl": "https://www.google.com/maps/place/Seven+Summits+Lounge/@42.6578923,20.2932307,17z",
+    "street": "Bukureshes, nr. 9",
+    "country": {
+      "en": "Kosovo",
+      "sq": "Kosovë"
+    },
+    "plusCode": "M75V+57 Peja",
+    "toursUrl": "[PLACEHOLDER: URL of the Mrika Seven Summits tours website]",
+    "whatsapp": "38349947666",
+    "instagram": "https://www.instagram.com/sevensummits.lounge/",
+    "phoneE164": "+38349947666",
+    "ownerEmail": "[PLACEHOLDER: Email address that receives new reservation notifications]",
+    "postalCode": "30000",
+    "priceRange": "€5-10",
+    "emailPublic": false
+  },
+  "hours": [
+    {
+      "weekday": 0,
+      "opens": "07:00",
+      "closes": "23:30",
+      "closed": false
+    },
+    {
+      "weekday": 1,
+      "opens": "07:00",
+      "closes": "23:30",
+      "closed": false
+    },
+    {
+      "weekday": 2,
+      "opens": "07:00",
+      "closes": "23:30",
+      "closed": false
+    },
+    {
+      "weekday": 3,
+      "opens": "07:00",
+      "closes": "23:30",
+      "closed": false
+    },
+    {
+      "weekday": 4,
+      "opens": "07:00",
+      "closes": "23:30",
+      "closed": false
+    },
+    {
+      "weekday": 5,
+      "opens": "07:00",
+      "closes": "23:30",
+      "closed": false
+    },
+    {
+      "weekday": 6,
+      "opens": "08:00",
+      "closes": "23:30",
+      "closed": false
+    }
+  ],
+  "closures": [],
+  "hero": {
+    "alt": {
+      "en": "[PLACEHOLDER: Description of the hero photo]",
+      "sq": "[PLACEHOLDER: Përshkrimi i fotos kryesore]"
+    },
+    "image": null,
+    "poster": null,
+    "videoMp4": "",
+    "videoWebm": ""
+  },
+  "home": {
+    "heroTitle": {
+      "en": "The Lumbardhi flows past the glass. You choose the table.",
+      "sq": "Lumbardhi rrjedh pranë xhamit. Tavolinën e zgjidhni ju."
+    },
+    "menuIntro": {
+      "en": "A few of the dishes guests order most.",
+      "sq": "Disa nga pjatat që mysafirët porosisin më shpesh."
+    },
+    "menuTitle": {
+      "en": "From the menu",
+      "sq": "Nga menyja"
+    },
+    "storyBody": {
+      "en": "Mrika Nikçi and her father Arianit are from Peja. On 15 August 2019, at 17, Mrika became the youngest woman in the world to climb the Seven Summits, the highest peak on each continent. Together they became the first Albanians to do it.\n\nSome of the gear they carried on the expeditions hangs on our walls. Ask us about it.",
+      "sq": "Mrika Nikçi dhe babai i saj, Arianiti, janë nga Peja. Më 15 gusht 2019, në moshën 17-vjeçare, Mrika u bë gruaja më e re në botë që ka ngjitur Shtatë Majat, majën më të lartë të secilit kontinent. Bashkë, ata u bënë shqiptarët e parë që e kanë arritur këtë.\n\nNë muret tona janë disa nga pajisjet që i kanë mbajtur me vete gjatë ekspeditave. Na pyetni për to."
+    },
+    "placeIntro": {
+      "en": "A terrace by the river for warm days, a warm room inside for winter.",
+      "sq": "Tarracë buzë lumit për ditët e ngrohta, sallë e ngrohtë për dimër."
+    },
+    "placeTitle": {
+      "en": "The place",
+      "sq": "Vendi"
+    },
+    "storyLabel": {
+      "en": "The story",
+      "sq": "Historia"
+    },
+    "storyTitle": {
+      "en": "Seven summits, one family from Peja.",
+      "sq": "Shtatë maja, një familje nga Peja."
+    },
+    "eventsTitle": {
+      "en": "Evenings",
+      "sq": "Mbrëmjet"
+    },
+    "heroEyebrow": {
+      "en": "Peja, by the river",
+      "sq": "Pejë, buzë lumit"
+    },
+    "heroSubtitle": {
+      "en": "Breakfast, lunch and evenings. Named after the climb to the highest peak on every continent.",
+      "sq": "Mëngjes, drekë dhe mbrëmje. Emri vjen nga ngjitja në majën më të lartë të çdo kontinenti."
+    },
+    "reserveIntro": {
+      "en": "Tell us when you're coming and how many you are. We'll confirm by phone.",
+      "sq": "Na shkruani kur vini dhe sa veta jeni. Ju konfirmojmë me telefon."
+    },
+    "reserveTitle": {
+      "en": "Reserve a table",
+      "sq": "Rezervo një tavolinë"
+    },
+    "reviewsTitle": {
+      "en": "What guests say",
+      "sq": "Çfarë thonë mysafirët"
+    },
+    "reserveSuccess": {
+      "en": "Table requested. We'll confirm by phone. See you at the summit.",
+      "sq": "Kërkesa u dërgua. Ju konfirmojmë me telefon. Shihemi në majë."
+    }
+  },
+  "spaces": [
+    {
+      "name": {
+        "en": "THE TERRACE",
+        "sq": "TARACA"
+      },
+      "slot": "terrace",
+      "text": {
+        "en": "Tables in the sun and walls of glass. When it turns cold, the glass keeps it warm.",
+        "sq": "Tavolina në diell dhe mure xhami. Kur bie ftohtë, xhami e mban ngrohtë."
+      },
+      "placeholder": {
+        "en": "Photo: the glass terrace",
+        "sq": "Foto: taraca me mure xhami"
+      }
+    },
+    {
+      "name": {
+        "en": "BY THE RIVER",
+        "sq": "BUZË LUMIT"
+      },
+      "slot": "riverside",
+      "text": {
+        "en": "The Lumbardhi runs alongside. Coffee goes slower to the sound of water.",
+        "sq": "Lumbardhi kalon pranë. Kafeja pihet ngadalë me zhurmën e ujit."
+      },
+      "placeholder": {
+        "en": "Photo: the river by the terrace",
+        "sq": "Foto: lumi pranë taracës"
+      }
+    },
+    {
+      "name": {
+        "en": "INSIDE",
+        "sq": "BRENDA"
+      },
+      "slot": "interior",
+      "text": {
+        "en": "Solid wood, candles and the expedition gear on the walls.",
+        "sq": "Dru masiv, qirinj dhe pajisjet e ekspeditave në mure."
+      },
+      "placeholder": {
+        "en": "Photo: the room inside",
+        "sq": "Foto: salla brenda"
+      }
+    }
+  ],
+  "story": {
+    "body": {
+      "en": "[PLACEHOLDER: Full story text, in Arianit and Mrika's own words]",
+      "sq": "[PLACEHOLDER: Teksti i plotë i historisë, me fjalët e Arianitit dhe Mrikës]"
+    },
+    "intro": {
+      "en": "A father and daughter from Peja, seven continents, a climb that ended on 15 August 2019.",
+      "sq": "Babë e bijë nga Peja, shtatë kontinente, një ngjitje që përfundoi më 15 gusht 2019."
+    },
+    "title": {
+      "en": "The Seven Summits story",
+      "sq": "Historia e Shtatë Majave"
+    },
+    "opening": {
+      "en": "From Peja to seven summits, and then back to the river.",
+      "sq": "Nga Peja në shtatë maja, e pastaj kthim te lumi."
+    }
+  },
+  "seasonal": {
+    "text": {
+      "en": "",
+      "sq": ""
+    },
+    "image": null,
+    "label": {
+      "en": "",
+      "sq": ""
+    },
+    "title": {
+      "en": "",
+      "sq": ""
+    },
+    "active": false
+  },
+  "rituals": [],
+  "peaks": [
+    {
+      "peak": "Kilimanjaro",
+      "continent": {
+        "en": "Africa",
+        "sq": "Afrikë"
+      },
+      "height_m": 5895,
+      "year": 2018,
+      "sort": 0
+    },
+    {
+      "peak": "Vinson",
+      "continent": {
+        "en": "Antarctica",
+        "sq": "Antarktidë"
+      },
+      "height_m": 4892,
+      "year": 2018,
+      "sort": 1
+    },
+    {
+      "peak": "Aconcagua",
+      "continent": {
+        "en": "South America",
+        "sq": "Amerika e Jugut"
+      },
+      "height_m": 6961,
+      "year": 2019,
+      "sort": 2
+    },
+    {
+      "peak": "Everest",
+      "continent": {
+        "en": "Asia",
+        "sq": "Azi"
+      },
+      "height_m": 8848,
+      "year": 2019,
+      "sort": 3
+    },
+    {
+      "peak": "Denali",
+      "continent": {
+        "en": "North America",
+        "sq": "Amerika e Veriut"
+      },
+      "height_m": 6190,
+      "year": 2019,
+      "sort": 4
+    },
+    {
+      "peak": "Elbrus",
+      "continent": {
+        "en": "Europe",
+        "sq": "Evropë"
+      },
+      "height_m": 5642,
+      "year": 2019,
+      "sort": 5
+    },
+    {
+      "peak": "Carstensz Pyramid",
+      "continent": {
+        "en": "Oceania",
+        "sq": "Oqeani"
+      },
+      "height_m": 4884,
+      "year": 2019,
+      "sort": 6
+    }
+  ],
+  "ratings": [
+    {
+      "platform": "Google",
+      "score": "4.9",
+      "review_count": 423,
+      "checked_on": "2026-11-28",
+      "source_url": "https://www.google.com/maps/place/Seven+Summits+Lounge/@42.6578923,20.2932307,17z",
+      "note": {
+        "en": "391 five-star, 19 four-star, 6 three-star, 6 one-star",
+        "sq": "391 me pesë yje, 19 me katër, 6 me tre, 6 me një"
+      },
+      "visible": true,
+      "sort": 0
+    },
+    {
+      "platform": "TripAdvisor",
+      "score": "5.0",
+      "review_count": 61,
+      "checked_on": "2026-11-28",
+      "source_url": "https://www.tripadvisor.com/Restaurant_Review-g737141-d33255359-Reviews-Seven_Summits_Lounge-Peje.html",
+      "note": {
+        "en": "Travelers' Choice 2026",
+        "sq": "Travelers' Choice 2026"
+      },
+      "visible": true,
+      "sort": 1
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer_name": "Ruben van S",
+      "platform": "Google",
+      "review_month": "2026-10",
+      "rating": 5,
+      "text": "Awesome cafe with a great story! Peja draught beer is served here! Honestly thats quite unique here, most are from bottle. Food is also nice and cheap. Good service from Ditori",
+      "source_url": "https://www.google.com/maps/place/Seven+Summits+Lounge/@42.6578923,20.2932307,17z",
+      "visible": false,
+      "sort": 0
+    },
+    {
+      "reviewer_name": "J",
+      "platform": "Google",
+      "review_month": "2026-11",
+      "rating": 5,
+      "text": "Had a fabulous meal here whilst Hiking in the Rugova Valley. Ditori served us, his english was perfect and he really made our evening special. The food was fantastic and insanely cheap for the quality. If we'd stayed another night we would have gone back!",
+      "source_url": "https://www.google.com/maps/place/Seven+Summits+Lounge/@42.6578923,20.2932307,17z",
+      "visible": false,
+      "sort": 1
+    },
+    {
+      "reviewer_name": "Heather P",
+      "platform": "TripAdvisor",
+      "review_month": "2026-05",
+      "rating": 5,
+      "text": "Great lunch spot by the river. Vibrant but chilled atmosphere and super food. Love the underlying theme of the place - the owner came over and chatted and even insisted on treating me to a baklava on the house! A true Peja gem!",
+      "source_url": "[PLACEHOLDER: TripAdvisor page URL of Seven Summits Lounge]",
+      "visible": false,
+      "sort": 2
+    },
+    {
+      "reviewer_name": "Brenda W",
+      "platform": "TripAdvisor",
+      "review_month": "2025-12",
+      "rating": 5,
+      "text": "This is a favorite when visiting Peja. Good service and good. Great warm weather location along the river. Warm and toasty indoors in the winter. Staff speaks English if you need it.",
+      "source_url": "[PLACEHOLDER: TripAdvisor page URL of Seven Summits Lounge]",
+      "visible": false,
+      "sort": 3
+    }
+  ],
+  "team": [],
+  "gallery": [],
+  "storyPhotos": [],
+  "seo": {
+    "home": {
+      "title": {
+        "en": "Seven Summits Lounge | Restaurant and lounge by the river in Peja",
+        "sq": "Seven Summits Lounge | Restorant dhe lounge buzë lumit në Pejë"
+      },
+      "description": {
+        "en": "Breakfast, lunch, cocktails and Peja draught beer by the river in Peja, Kosovo. Open every day. Reserve by phone or online.",
+        "sq": "Mëngjes, drekë, koktej dhe birrë Peja e rubinetit, buzë lumit në Pejë. E hapur çdo ditë. Rezervo me telefon ose online."
+      }
+    },
+    "menu": {
+      "title": {
+        "en": "Menu | Seven Summits Lounge, Peja",
+        "sq": "Menyja | Seven Summits Lounge, Pejë"
+      },
+      "description": {
+        "en": "The Seven Summits Lounge menu: breakfast, risotto, pizza, pasta, cocktails, coffee and tea. Vegetarian and vegan options.",
+        "sq": "Menyja e Seven Summits Lounge: mëngjes, rizoto, pica, pasta, koktej, kafe dhe çaj. Opsione vegjetariane dhe vegane."
+      }
+    },
+    "story": {
+      "title": {
+        "en": "The story | Seven Summits Lounge, Peja",
+        "sq": "Historia | Seven Summits Lounge, Pejë"
+      },
+      "description": {
+        "en": "Mrika and Arianit Nikçi, the first Albanians to climb the Seven Summits, and the lounge in Peja named after the climb.",
+        "sq": "Mrika dhe Arianit Nikçi, shqiptarët e parë që kanë ngjitur Shtatë Majat, dhe lounge-i në Pejë që mban emrin e tyre."
+      }
+    },
+    "terms": {
+      "title": {
+        "en": "Terms and Conditions | Seven Summits Lounge",
+        "sq": "Kushtet e përdorimit | Seven Summits Lounge"
+      },
+      "description": {
+        "en": "Reservations, cancellations, prices and allergens.",
+        "sq": "Rezervimet, anulimet, çmimet dhe alergjenët."
+      }
+    },
+    "privacy": {
+      "title": {
+        "en": "Privacy Policy | Seven Summits Lounge",
+        "sq": "Politika e privatësisë | Seven Summits Lounge"
+      },
+      "description": {
+        "en": "How we use the details you give us when you reserve a table.",
+        "sq": "Si i përdorim të dhënat që na jepni kur rezervoni."
+      }
+    }
+  },
+  "legal": {
+    "terms": {
+      "updated": "2026-12-05",
+      "sections": [
+        {
+          "body": {
+            "en": "You can reserve by phone on +383 49 947 666.\n\nPlease arrive at the booked time. If you are very late, we may not be able to hold the table.",
+            "sq": "Mund të rezervoni me telefon në +383 49 947 666.\n\nJu lutemi vini në orën e rezervuar. Nëse vonoheni shumë, mund të mos e mbajmë dot tavolinën."
+          },
+          "heading": {
+            "en": "Reservations",
+            "sq": "Rezervimet"
+          }
+        },
+        {
+          "body": {
+            "en": "If your plans change, call us as early as you can so we can give the table to someone else.",
+            "sq": "Nëse planet ndryshojnë, na telefononi sa më herët që të mundeni, që tavolinën t'ia japim dikujt tjetër."
+          },
+          "heading": {
+            "en": "Cancellations",
+            "sq": "Anulimet"
+          }
+        },
+        {
+          "body": {
+            "en": "Prices on this site are in euro and may change. The prices on the menu at the lounge on the day of your visit apply.",
+            "sq": "Çmimet në këtë faqe janë në euro dhe mund të ndryshojnë. Vlejnë çmimet në menynë e lokalit në ditën e vizitës."
+          },
+          "heading": {
+            "en": "Prices",
+            "sq": "Çmimet"
+          }
+        },
+        {
+          "body": {
+            "en": "Our dishes may contain or come into contact with allergens such as gluten, milk, eggs, nuts, sesame or fish. If you have an allergy or intolerance, tell our staff before you order. Vegan options are prepared in a kitchen that also handles animal products.",
+            "sq": "Pjatat tona mund të përmbajnë ose të bien në kontakt me alergjenë, si gluten, qumësht, vezë, arra, susam ose peshk. Nëse keni alergji ose intolerancë, tregojini stafit para se të porosisni. Opsionet vegane përgatiten në një kuzhinë ku përdoren edhe produkte shtazore."
+          },
+          "heading": {
+            "en": "Allergens",
+            "sq": "Alergjenët"
+          }
+        },
+        {
+          "body": {
+            "en": "Alcoholic drinks are served only to guests aged 18 or over.",
+            "sq": "Pijet alkoolike u shërbehen vetëm personave mbi 18 vjeç."
+          },
+          "heading": {
+            "en": "Alcohol",
+            "sq": "Alkooli"
+          }
+        },
+        {
+          "body": {
+            "en": "The texts, photos and logo on this site belong to Seven Summits Lounge or their authors. Please don't reuse them without written permission.\n\nWe try to keep hours and details accurate, but they can change. If in doubt, give us a call.",
+            "sq": "Tekstet, fotot dhe logoja në këtë faqe u përkasin Seven Summits Lounge ose autorëve të tyre. Mos i përdorni pa leje me shkrim.\n\nPërpiqemi që orari dhe informatat të jenë gjithmonë të sakta, por ato mund të ndryshojnë. Nëse keni dyshime, na telefononi."
+          },
+          "heading": {
+            "en": "Use of content",
+            "sq": "Përmbajtja e faqes"
+          }
+        },
+        {
+          "body": {
+            "en": "These terms are governed by the law of the Republic of Kosovo.",
+            "sq": "Për këto kushte vlen ligji i Republikës së Kosovës."
+          },
+          "heading": {
+            "en": "Governing law",
+            "sq": "Ligji në fuqi"
+          }
+        }
+      ]
+    },
+    "privacy": {
+      "updated": "2026-12-05",
+      "sections": [
+        {
+          "body": {
+            "en": "Seven Summits Lounge, Bukureshes, nr. 9, 30000 Peja, Kosovo. Phone: +383 49 947 666. We are responsible for the personal data collected through this website.",
+            "sq": "Seven Summits Lounge, Bukureshes, nr. 9, 30000 Pejë, Kosovë. Telefon: +383 49 947 666. Ne jemi përgjegjës për të dhënat personale që mblidhen përmes kësaj faqeje."
+          },
+          "heading": {
+            "en": "Who we are",
+            "sq": "Kush jemi"
+          }
+        },
+        {
+          "body": {
+            "en": "This website has no forms and stores no personal data. When you call us or message us on WhatsApp, the call or message comes straight to our phone. WhatsApp messages are also covered by WhatsApp's own privacy policy.\n\nYou don't need an account, and we never use your details for advertising.",
+            "sq": "Kjo faqe nuk ka formularë dhe nuk ruan të dhëna personale. Kur na telefononi ose na shkruani në WhatsApp, thirrja ose mesazhi vjen drejt në telefonin tonë. Për mesazhet në WhatsApp vlen edhe politika e privatësisë e WhatsApp.\n\nNuk ju kërkojmë të krijoni llogari dhe nuk i përdorim të dhënat tuaja për reklama."
+          },
+          "heading": {
+            "en": "What we collect",
+            "sq": "Çfarë mbledhim"
+          }
+        },
+        {
+          "body": {
+            "en": "If you give us your name and number to reserve a table, we use them only for that reservation, in line with Law No. 06/L-082 on Protection of Personal Data of the Republic of Kosovo. We also follow GDPR best practice.",
+            "sq": "Nëse na jepni emrin dhe numrin për të rezervuar një tavolinë, i përdorim vetëm për atë rezervim, në përputhje me Ligjin Nr. 06/L-082 për Mbrojtjen e të Dhënave Personale të Republikës së Kosovës. Ndjekim edhe praktikat e mira të GDPR-së."
+          },
+          "heading": {
+            "en": "Legal basis",
+            "sq": "Baza ligjore"
+          }
+        },
+        {
+          "body": {
+            "en": "Only the owners and staff of Seven Summits Lounge. The site is hosted by Vercel. We never sell your data or share it for marketing.",
+            "sq": "Vetëm pronarët dhe stafi i Seven Summits Lounge. Faqja hostohet nga Vercel. Të dhënat nuk i shesim dhe nuk ia japim askujt për marketing."
+          },
+          "heading": {
+            "en": "Who can see it",
+            "sq": "Kush i sheh"
+          }
+        },
+        {
+          "body": {
+            "en": "This site uses no tracking cookies. To count visits we use Vercel Web Analytics, which works without cookies and without personal identifiers.\n\nThe Google map loads only when you click it. At that point Google may set cookies under its own policy.",
+            "sq": "Faqja nuk përdor cookies për gjurmim. Për të numëruar vizitat përdorim Vercel Web Analytics, që punon pa cookies dhe pa identifikues personalë.\n\nHarta e Google ngarkohet vetëm kur klikoni mbi të. Në atë moment Google mund të vendosë cookies sipas politikës së vet."
+          },
+          "heading": {
+            "en": "Cookies and analytics",
+            "sq": "Cookies dhe statistika"
+          }
+        },
+        {
+          "body": {
+            "en": "You can ask to see, correct or delete your data at any time. Call us on +383 49 947 666 or ask us at the lounge. You also have the right to complain to the Information and Privacy Agency of Kosovo.",
+            "sq": "Mund të kërkoni t'i shihni, t'i korrigjoni ose t'i fshini të dhënat tuaja në çdo kohë. Na telefononi në +383 49 947 666 ose na vizitoni në lokal. Keni të drejtë të ankoheni edhe te Agjencia për Informim dhe Privatësi e Kosovës."
+          },
+          "heading": {
+            "en": "Your rights",
+            "sq": "Të drejtat tuaja"
+          }
+        },
+        {
+          "body": {
+            "en": "If we change this policy, the date at the top of this page is updated.",
+            "sq": "Nëse e ndryshojmë këtë politikë, data në krye të faqes përditësohet."
+          },
+          "heading": {
+            "en": "Changes",
+            "sq": "Ndryshimet"
+          }
+        }
+      ]
+    }
+  }
+}

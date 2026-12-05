@@ -35,7 +35,7 @@ export function pageMetadata(settings: Settings, page: PageKey, lang: Lang): Met
 
 const DAY_IDS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
-/** schema.org Restaurant, built from the same admin data the pages show. */
+/** schema.org Restaurant, built from the same content/*.json data the pages show. */
 export function restaurantJsonLd(settings: Settings, hours: Hours[], lang: Lang) {
   const b = settings.business;
   return {

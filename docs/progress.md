@@ -69,3 +69,10 @@ Status: built and verified on preview, not merged (no migrations in v6).
 - [x] Lighthouse mobile on preview (quiet machine, benchmark ~1750): home 88/91/91, /en 91/94, /menu 97, /privacy 96; a11y 100, best practices 100.
 - [x] Preview pushed; climb scroll recording in screenshots/v7-climb-scroll.mp4.
 Status: merged to main 2026-11-30 (fast-forward to ebcf3d6); production checked: 8 pages 200, 27 page/width combos clean, climb pins with no console errors.
+
+## v10-no-admin (branch v10-no-admin, from main/v7, preview only)
+- [x] Step 1: production data exported read-only (read-only transaction) to content/menu.json, events.json, site.json. Owner OK.
+- [x] Step 2: delete list approved.
+- [x] Step 3: 36 admin/auth/db/booking files deleted; 7 packages removed; site reads only content/*.json; booking = Telefono + WhatsApp (off); /admin and old API URLs 404.
+- [x] Filters tested with a temporary build: ready dish shows with price, [CHECK] dish hidden even when switched on; past event hidden, upcoming shown.
+- [ ] Step 4: preview vs production screenshots, 375/768/1440 sweep, Lighthouse, tester.

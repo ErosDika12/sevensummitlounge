@@ -41,7 +41,7 @@ export function CardPhoto({ photo, lang, decorative = false, sizes = CARD_SIZES,
   );
 }
 
-/** An uploaded image (poster, team portrait, dish photo from the admin). */
+/** An uploaded image (poster, team portrait, dish photo from content/*.json). */
 export function CardUpload({ image, alt, sizes = CARD_SIZES }: { image: ImageRef; alt: string; sizes?: string }) {
   return <Image src={image.url} alt={alt} fill sizes={sizes} />;
 }

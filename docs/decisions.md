@@ -23,3 +23,12 @@
 - 2026-11-30: Home: booking form moved into Visit us (#reserve kept). The booking photo now sits in the terrace gallery (candlelit dinner, coffee, cocktail); food-omelette left out.
 - 2026-11-30: Home below-the-fold sections wrapped in <Suspense> so React hydrates them in separate short tasks (home TBT ~550 ms to ~300 ms).
 - 2026-11-30: Climb line: no vector-effect non-scaling-stroke, or the dash length is measured in screen pixels and the line runs ahead of the peaks on phones.
+
+## v10 (2026-12-05)
+- Admin, database, uploads and booking form removed. Content lives in content/*.json, edited by hand and deployed by git push.
+- lib/content.ts keeps the old SiteData shape (generated ids, price in cents) so no page component had to change.
+- Dish rule (isDishShown): visible AND allergensConfirmed AND name without [CHECK]. Sold-out and price-less dishes still show.
+- Prices in menu.json are euros (8.5), not cents, for hand editing.
+- WhatsApp switch moved from lib/facts.ts to content/site.json (whatsappEnabled), read only in server components.
+- Privacy/terms rewritten for a site with no forms; the 90-day retention section was removed rather than guessed.
+- Reservations, admins and rate limits were not exported; they stay in the untouched Neon database.
