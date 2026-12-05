@@ -65,6 +65,10 @@ export function ClimbStage({ peaks, lang, outro, badge, mark, intro }: { peaks: 
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let cleanup = () => {};
     let cancelled = false;
+    // When an anchor jump was last started (page load with a hash, or a "#reserve" link), see realign below.
+    let jumpedAt = location.hash ? 0 : -Infinity;
+    const onHash = () => (jumpedAt = performance.now());
+    window.addEventListener("hashchange", onHash);
     const io = new IntersectionObserver(
       async ([entry]) => {
         if (!entry.isIntersecting) return;
@@ -92,12 +96,19 @@ export function ClimbStage({ peaks, lang, outro, badge, mark, intro }: { peaks: 
           });
         }, el);
         cleanup = () => ctx.revert();
+        // A smooth jump to an anchor below (bottom bar "Rezervo" -> #reserve) passes this section and loads the pin
+        // mid-scroll; the pin then adds its scroll length above the target and the jump stops short. Realign once.
+        const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+        if (target && performance.now() - jumpedAt < 3000 && el.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING) {
+          requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+        }
       },
       { rootMargin: "600px 0px" },
     );
     io.observe(el);
     return () => {
       cancelled = true;
+      window.removeEventListener("hashchange", onHash);
       io.disconnect();
       cleanup();
     };

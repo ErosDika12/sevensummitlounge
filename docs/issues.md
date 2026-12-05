@@ -19,3 +19,4 @@
 ## v10
 - Local screenshots differ slightly from production in images and text antialiasing (local sharp vs Vercel image optimizer). Compare preview against production instead.
 - document.body.innerText skips content-visibility:auto sections; check section textContent in browser tests.
+- Fixed (also in v7): "Rezervo" / #reserve jumps stopped short. Smooth scroll passes the climb, the lazy pin loads mid-scroll and adds ~4,000 px above the target. ClimbStage now realigns to the hash once the pin exists (only within 3 s of the jump).
