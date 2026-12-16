@@ -3743,3 +3743,10 @@ main {
 
 /* Not-found page */
 .not-found-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 32px; }
+
+/* The long name takes two lines where there is no room for one, instead of being cut off. */
+.topbar-brand span { max-width: none; line-height: 1.15; white-space: normal; }
+
+/* On short pages the footer stays at the bottom of the window. */
+#root:has(> .footer) { display: flex; flex-direction: column; min-height: 100dvh; }
+#root > main { flex: 1 0 auto; width: 100%; }

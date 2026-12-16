@@ -36,10 +36,10 @@ module.exports = {
     home_intro_sq: 'Mëngjes, drekë, darkë dhe pije në Bukureshes nr. 9, çdo ditë të javës.',
     home_intro_en: 'Breakfast, lunch, dinner and drinks at Bukureshes nr. 9, every day of the week.',
     about_text_sq:
-      'Seven Summits Lounge e ka marrë emrin nga ngjitja e babait dhe vajzës, Arianit dhe Mrika Nikçi nga Peja. Në vitin 2019, në moshën 17-vjeçare, Mrika u bë femra më e re në botë që ka ngjitur Shtatë Majat, malin më të lartë të çdo kontinenti, dhe bashkë u bënë shqiptarët e parë që ia dolën.',
+      'Seven Summits Lounge e ka marrë emrin nga ngjitja e babait dhe vajzës, Arianit dhe Mrika Nikçi nga Peja. Në vitin 2019, në moshën 17-vjeçare, Mrika u bë gruaja më e re në botë që ka ngjitur Shtatë Majat, malin më të lartë të çdo kontinenti, dhe bashkë u bënë shqiptarët e parë që ia dolën.',
     about_text_en:
       'Seven Summits Lounge is named after the climb of father and daughter Arianit and Mrika Nikçi from Peja. In 2019, at 17, Mrika became the youngest woman in the world to climb the Seven Summits, the highest mountain on every continent, and together they became the first Albanians to do it.',
-    hours_sq: 'E hënë deri të shtunë: 07:00 deri 23:00\nE diel: 08:00 deri 23:00',
+    hours_sq: 'Nga e hëna deri të shtunën: 07:00 deri 23:00\nE diel: 08:00 deri 23:00',
     hours_en: 'Monday to Saturday: 07:00 to 23:00\nSunday: 08:00 to 23:00',
     phone: '+383 49 947 666',
     whatsapp: '',
