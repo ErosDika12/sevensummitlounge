@@ -1757,3 +1757,6 @@
 /* Crop window: the two button rows keep clear of the text below them. */
 .cropper-dialog > div:not(.cropper-area) { display: flex; flex-wrap: wrap; gap: 8px; }
 .cropper-dialog > .admin-hint { margin-top: 10px; }
+
+/* Eight links on a phone: slightly smaller words so they do not touch. */
+@media (max-width: 430px) { .admin-mobile-nav a { font-size: 0.56rem; } }

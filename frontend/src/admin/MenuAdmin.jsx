@@ -350,7 +350,8 @@ Emrat, përshkrimet, fotot dhe çmimet e ruajtura nuk ndryshojnë.`)) return;
     closeForms();
     // variants arrive as JSON text: parse them, otherwise 'text'.small is String.prototype.small
     // (a function) and the photo thumbnails crash the editor.
-    setForm({ ...item, variants: parseVariants(item.variants), available: item.available ? 1 : 0 });
+    const price = item.price > 0 ? Number(item.price).toFixed(2).replace('.', ',') : '';
+    setForm({ ...item, price, variants: parseVariants(item.variants), available: item.available ? 1 : 0 });
   }
 
   function openNewCategory() {
