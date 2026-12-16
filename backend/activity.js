@@ -42,27 +42,6 @@ function buildNotificationMessage(admin, section, action, details, now) {
   return `${who} ${verb} ${sectionLabel} at ${time}.`;
 }
 
-async function ensureAdminRecord(admin) {
-  if (!admin?.id) return;
-  const existing = await db.prepare('SELECT id FROM admins WHERE id = ?').get(admin.id);
-  if (existing) return;
-
-  const now = Date.now();
-  await db.prepare(
-    `INSERT INTO admins (id, email, name, password_hash, role, status, created_at, updated_at)
-     VALUES (?, ?, ?, '', ?, ?, ?, ?)
-     ON CONFLICT(id) DO NOTHING`
-  ).run(
-    admin.id,
-    admin.email || `admin-${admin.id}@sevensummits.local`,
-    admin.name || admin.email || 'Website Editor',
-    admin.role || 'website_editor',
-    admin.status || 'active',
-    now,
-    now
-  );
-}
-
 async function exportNotificationsRegistry() {
   const rows = await db
     .prepare(
@@ -133,8 +112,8 @@ function formatNotificationRow(row) {
 async function logAdminActivity(admin, section, action, details = '') {
   if (!admin?.id) return;
 
+  // An account deleted in the meantime is never created again here: its entry is simply not stored.
   const now = Date.now();
-  await ensureAdminRecord(admin);
 
   try {
     await db.prepare(

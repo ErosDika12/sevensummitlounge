@@ -1,4 +1,4 @@
-// Starting content for a NEW database only. Migration 004_initial_seed inserts it once; a database
+// Starting content for a NEW database only. Migration 002_initial_seed inserts it once; a database
 // that already has content never runs it again: there the content lives in the database and is
 // edited in the Admin.
 //

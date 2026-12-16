@@ -24,48 +24,39 @@ function normalizeEmail(req) {
 }
 
 const ipKey = (req) => `ip:${clientIp(req)}`;
-const emailKey = (req) => (normalizeEmail(req) ? `email:${normalizeEmail(req)}` : null);
-
-/** Failed logins for one key inside the current window; undefined when there are none. */
-const getRecord = (key) =>
-  db.prepare('SELECT started_at, count FROM login_attempts WHERE key = ? AND started_at > ?').get(key, Date.now() - LOGIN_WINDOW_MS);
-
-const msUntilReset = (record) => Math.max(0, LOGIN_WINDOW_MS - (Date.now() - record.started_at));
+const emailKey = (req) => `email:${normalizeEmail(req)}`;
 
 /**
- * Only FAILED login attempts count toward the lockout: this middleware
- * just checks the current state, it never increments anything. A burst of
- * successful logins (e.g. this account being used for routine admin work,
- * or test scripts) must never trip the limiter; only wrong-password/
- * wrong-email attempts should. See recordLoginFailure/recordLoginSuccess.
+ * Counts one attempt for a key and returns its counter, in one statement: parallel requests each
+ * get their own number, so a burst cannot pass the limit together.
  */
-async function loginRateLimit(req, res, next) {
-  const ipRecord = await getRecord(ipKey(req));
-  const emailRecord = emailKey(req) ? await getRecord(emailKey(req)) : null;
-
-  const ipBlocked = ipRecord && ipRecord.count >= LOGIN_MAX_ATTEMPTS_PER_IP;
-  const emailBlocked = emailRecord && emailRecord.count >= LOGIN_MAX_ATTEMPTS_PER_EMAIL;
-
-  if (ipBlocked || emailBlocked) {
-    const retryMs = Math.max(ipBlocked ? msUntilReset(ipRecord) : 0, emailBlocked ? msUntilReset(emailRecord) : 0);
-    res.setHeader('Retry-After', String(Math.ceil(retryMs / 1000)));
-    return res.status(429).json({ error: 'Shumë përpjekje. Provoni përsëri më vonë.', retryAfterSeconds: Math.ceil(retryMs / 1000) });
-  }
-  next();
+function countAttempt(key) {
+  const now = Date.now();
+  return db.prepare(
+    `INSERT INTO login_attempts (key, started_at, count) VALUES (?, ?, 1)
+     ON CONFLICT (key) DO UPDATE SET
+       count = CASE WHEN login_attempts.started_at > ? THEN login_attempts.count + 1 ELSE 1 END,
+       started_at = CASE WHEN login_attempts.started_at > ? THEN login_attempts.started_at ELSE excluded.started_at END
+     RETURNING started_at, count`
+  ).get(key, now, now - LOGIN_WINDOW_MS, now - LOGIN_WINDOW_MS);
 }
 
-/** Call on a failed login (wrong password, unknown email, suspended account). */
-async function recordLoginFailure(req) {
-  const now = Date.now();
-  for (const key of [ipKey(req), emailKey(req)].filter(Boolean)) {
-    // One statement, so two failures at the same moment are both counted.
-    await db.prepare(
-      `INSERT INTO login_attempts (key, started_at, count) VALUES (?, ?, 1)
-       ON CONFLICT (key) DO UPDATE SET
-         count = CASE WHEN login_attempts.started_at > ? THEN login_attempts.count + 1 ELSE 1 END,
-         started_at = CASE WHEN login_attempts.started_at > ? THEN login_attempts.started_at ELSE excluded.started_at END`
-    ).run(key, now, now - LOGIN_WINDOW_MS, now - LOGIN_WINDOW_MS);
+/**
+ * Every login is counted BEFORE the password is checked, and a successful one clears the counters
+ * again (recordLoginSuccess). So only failed logins add up, and normal admin work never trips the limit.
+ */
+async function loginRateLimit(req, res, next) {
+  if (!normalizeEmail(req) || !req.body?.password) return next(); // the route answers "fill in both"
+  const ip = await countAttempt(ipKey(req));
+  const email = await countAttempt(emailKey(req));
+  const blocked = [ip.count > LOGIN_MAX_ATTEMPTS_PER_IP && ip, email.count > LOGIN_MAX_ATTEMPTS_PER_EMAIL && email].filter(Boolean);
+  if (blocked.length) {
+    const retryMs = Math.max(...blocked.map((r) => LOGIN_WINDOW_MS - (Date.now() - r.started_at)), 0);
+    const seconds = Math.ceil(retryMs / 1000);
+    res.setHeader('Retry-After', String(seconds));
+    return res.status(429).json({ error: 'Shumë përpjekje. Provoni përsëri më vonë.', retryAfterSeconds: seconds });
   }
+  next();
 }
 
 /**
@@ -87,4 +78,4 @@ async function forgetOldAttempts() {
   await db.prepare('DELETE FROM login_attempts WHERE started_at < ?').run(Date.now() - LOGIN_WINDOW_MS);
 }
 
-module.exports = { loginRateLimit, recordLoginFailure, recordLoginSuccess, forgetOldAttempts, clientIp };
+module.exports = { loginRateLimit, recordLoginSuccess, forgetOldAttempts, clientIp };

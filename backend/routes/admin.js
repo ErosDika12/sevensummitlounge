@@ -1,3 +1,4 @@
+const crypto = require('crypto');
 const { Router } = require('express');
 const db = require('../db');
 const storage = require('../storage');
@@ -5,7 +6,7 @@ const { removeUnreferencedFiles, galleryRowMedia } = require('../media-cleanup')
 const { hashPassword, verifyPassword } = require('../password');
 const { requireAdmin, createAdminToken, bumpTokenVersion } = require('../middleware/auth');
 const { requireMainAdmin, setSessionCookie, clearSessionCookie } = require('../middleware/adminRoles');
-const { loginRateLimit, recordLoginFailure, recordLoginSuccess } = require('../middleware/rateLimit');
+const { loginRateLimit, recordLoginSuccess } = require('../middleware/rateLimit');
 const { sameOriginGuard } = require('../middleware/csrf');
 const { asyncRouter } = require('../middleware/async');
 const { logAdminActivity, formatNotificationRow, importNotificationsRegistry } = require('../activity');
@@ -39,6 +40,8 @@ function findAdminByEmail(email) {
   return db.prepare('SELECT * FROM admins WHERE LOWER(email) = LOWER(?)').get(email.trim());
 }
 
+const UNKNOWN_EMAIL_HASH = hashPassword(crypto.randomBytes(16).toString('hex'));
+
 router.post('/login', loginRateLimit, async (req, res) => {
   const email = String(req.body?.email || '').trim().slice(0, 254);
   const password = String(req.body?.password || '').slice(0, 128);
@@ -46,26 +49,23 @@ router.post('/login', loginRateLimit, async (req, res) => {
     return res.status(400).json({ error: 'Shkruani email-in dhe fjalëkalimin.' });
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    await recordLoginFailure(req);
     return res.status(401).json({ error: GENERIC_LOGIN_ERROR });
   }
 
   const admin = await findAdminByEmail(email);
   if (!admin) {
-    await recordLoginFailure(req);
+    verifyPassword(password, UNKNOWN_EMAIL_HASH); // same time as a wrong password: does not reveal which emails exist
     return res.status(401).json({ error: GENERIC_LOGIN_ERROR });
   }
 
   const { valid, legacy } = verifyPassword(password, admin.password_hash);
   if (!valid) {
-    await recordLoginFailure(req);
     return res.status(401).json({ error: GENERIC_LOGIN_ERROR });
   }
 
   // Suspended accounts get the same generic error as a wrong password -
   // this does not confirm to an anonymous caller that the email exists.
   if (admin.status !== 'active') {
-    await recordLoginFailure(req);
     return res.status(401).json({ error: GENERIC_LOGIN_ERROR });
   }
 
