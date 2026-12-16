@@ -1,22 +1,17 @@
-@AGENTS.md
-
 # Seven Summits Lounge: notes for next time
 
-- Start with docs/progress.md, docs/decisions.md, docs/issues.md, docs/research.md.
-- v10: no admin, no database. All content is content/menu.json, events.json, site.json, read by lib/content.ts at build time (editing guide in README.md). Dish rule lives in isDishShown: visible + allergensConfirmed + no [CHECK]. Past events are hidden in the browser (useKosovoStamp), since pages are static.
-- The old Neon database still exists, untouched. Reservations stayed in it; never export or delete it without asking.
-- Unconfirmed facts live in lib/facts.ts (street, closing time) and content/site.json (whatsappEnabled); the owner checklist is MISSING_CONTENT.md; questions to send are docs/owner-questions.md.
-- Reviews: never retype review text. Only links to the official pages.
-- Photos: drop in assets/photos/raw named by slot (hero-, terrace-, interior-, food-, drinks-, evenings-, story-, team-), clips in assets/video, then `npm run media`. No upscaling, no generated images.
-- Instagram and Google Maps need a login; use Claude in Chrome (user's session) or ask the user for files.
-- `rm -rf` is blocked by permissions; avoid deletes. Escaping in heredoc/node -e scripts gets mangled: use Edit for code with regex or backslashes.
-- Lighthouse home TBT varies run to run (82-96); measure 3 times, alone, never while other heavy jobs run.
-- v4 photo slots: hero-, terrace-, riverside-, interior-, food-, summit-<slug> (slugs in lib/climb.ts), event-. Spelling: TARACA (one R).
-- Screenshot script must force content-visibility:visible and a static header, or sections render blank/overlapped.
-- Git Bash rewrites "/menu"-style args into Windows paths: prefix MSYS_NO_PATHCONV=1 when passing URL paths to scripts.
-- Photo layouts use the shared components/Card.tsx (4/5, Menata values in docs/menata-grid.md). Focus points live in lib/photo-focus.ts. Check duplicates with a checksum before adding photos (two raw files were identical once).
-- Class names are global: a new component class can collide with old CSS (the legacy `.card` did). grep site.css before naming.
-- v7 motion: GSAP only via dynamic import (climb, poster carousel); no `motion` package. Pinned ScrollTrigger needs memoised deps or a re-render rebuilds the pin. Never put content-visibility on the pinned climb.
-- Do not import content/*.json into a "use client" file: it ships the whole file to phones. Read it on the server and pass props.
-- Lighthouse: compare runs only at similar environment.benchmarkIndex (~1750 here); stop the local preview server first. Each Vercel preview needs its own share link/cookie.
-- Below-the-fold home sections sit in <Suspense> for chunked hydration; keep new heavy client sections inside one.
+- Start with docs/progress.md, docs/decisions.md, docs/issues.md, then README.md.
+- This is a port of the owner's reference restaurant site (outside the repo, folder `reference-*`, never change it). Keep layout and behaviour the same; the list of allowed differences is in docs/decisions.md. Never write the reference's name, texts or data in this repo.
+- The earlier custom site is kept in the tag v1-custom-design. The old Neon database `seven-summits-db` still holds reservations: never export or delete it without asking.
+- Production deploys from `main`: never merge or deploy there without the user's OK.
+- Never invent facts, dishes or prices. Unknown means [PLACEHOLDER] plus a line in MISSING_CONTENT.md.
+- Rules for texts: no em dashes, no emoji, no pill buttons, no purple, no fake reviews.
+- Files: the database keeps `/uploads/...`; backend/storage.js decides between disk (local) and Blob (Vercel). Vercel refuses bodies over 4.5 MB, so the browser uploads straight to the private store (frontend/src/api.js, backend/upload.js).
+- Nothing runs between requests on Vercel: background work needs waitUntil and must be resumable (backend/video-queue.js).
+- backend/database.js is an async layer over pg; every `.get/.all/.run` needs `await`.
+- Tests: `npm run db:local` in the background, then `npm test` (3 minutes). Each test makes its own database.
+- Windows on this PC blocks Rollup 4.71: install the frontend with `npm ci`, keep the lockfile's 4.61.1.
+- A new public Blob store needs its address in vercel.json (Content-Security-Policy).
+- `rm -rf` is blocked by permissions. Very long shell commands fail on Windows: write a script file first.
+- Git Bash rewrites "/menu"-style arguments into Windows paths: prefix MSYS_NO_PATHCONV=1.
+- Lighthouse varies run to run: measure 3 times, with nothing else running.

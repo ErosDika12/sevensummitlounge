@@ -1,5 +1,12 @@
 # Issues
 
+## Port (2026-12-16)
+- OPEN: `npm audit` in backend lists 4 "high" findings from zod, pulled in by a Vercel package, and multer 1.x is deprecated (local uploads only; on Vercel files go through Blob).
+- OPEN: the CSP in vercel.json names the public Blob store. Production needs the same store connected, or the address changed.
+- FIXED: Rollup 4.71 is blocked by Windows Application Control on this PC; the lockfile keeps 4.61.1.
+
+Everything below is from the earlier custom site.
+
 - OPEN: Instagram and Google Maps media need a login. Claude in Chrome was not connected on 29 Nov. Blocks real photos, video and menu.
 - OPEN: Migration 003 changes production data when v3-redesign is merged (hides reviews and categories, sets street and closing time, hero line, peak years). Merge only with the user's OK.
 - OPEN: The hero poster from a clip is assumed 16:9 (Sections.tsx). Fine for horizontal clips; revisit if a vertical hero clip is used.

@@ -16,14 +16,16 @@ const app = express();
 // style-src keeps 'unsafe-inline' as a narrow, documented exception. No
 // other directive allows inline or eval'd script.
 // On Vercel the pages themselves are served by the CDN with the same headers from vercel.json.
+// With the Blob stores the browser loads media from the public one and uploads straight to them.
+const mediaHost = storage.usesBlob ? ` ${storage.publicBase}` : '';
 const CSP = [
   "default-src 'self'",
   "script-src 'self'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
-  "media-src 'self' blob:",
+  `img-src 'self' data: blob:${mediaHost}`,
+  `media-src 'self' blob:${mediaHost}`,
   "font-src 'self'",
-  "connect-src 'self'",
+  `connect-src 'self'${mediaHost}${storage.usesBlob ? ' https://vercel.com https://*.blob.vercel-storage.com' : ''}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

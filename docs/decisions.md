@@ -32,3 +32,16 @@
 - WhatsApp switch moved from lib/facts.ts to content/site.json (whatsappEnabled), read only in server components.
 - Privacy/terms rewritten for a site with no forms; the 90-day retention section was removed rather than guessed.
 - Reservations, admins and rate limits were not exported; they stay in the untouched Neon database.
+
+## Port of the reference site (2026-12-16, branch the port branch)
+Everything above describes the earlier custom site (tag v1-custom-design) and no longer applies.
+Allowed differences from the reference:
+- Storage: SQLite on a disk became Postgres (Neon); local files became two Vercel Blob stores. Same tables and columns.
+- Originals, raw videos and backups are in a private store, so nobody can open them by guessing an address.
+- Backups: once a day to the private store, newest 30 kept, restore script.
+- The one-time script that rebuilt an old photo library was left out: this site starts without photos.
+- Optional price per menu item, small ratings block, both edited in the admin and hidden when empty.
+- Fixed: favicon, not-found page with status 404, location for directions, map and WhatsApp from the admin, homepage video choice, Settings link, 12-character rule in the form, empty gallery text.
+- Security: login attempts are counted before the password check; unknown emails take as long as known ones; a deleted admin is not created again by the activity log.
+- Heading font Laila Bold (SIL Open Font License), self-hosted. Colors by role in COLORS.md.
+- Menu categories are Mëngjesi, Dreka, Darka and Pijet, with one [PLACEHOLDER] item each.

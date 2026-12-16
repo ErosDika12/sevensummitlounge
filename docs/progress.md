@@ -1,4 +1,4 @@
-# Progress: menata-copy branch
+# Progress: port of the reference site
 
 Done
 - Backend on Postgres and Vercel Blob, own seed data, tests adapted (commit 01ae3ba).
