@@ -68,9 +68,17 @@ function injectSiteUrl() {
   };
 }
 
+// Vercel answers an unknown address with 404.html and status 404; React then shows the not-found page.
+function notFoundPage() {
+  return {
+    name: 'not-found-page',
+    closeBundle: () => fs.copyFileSync(path.join(__dirname, 'dist/index.html'), path.join(__dirname, 'dist/404.html'))
+  };
+}
+
 export default defineConfig({
   define: { __MEDIA_BASE__: JSON.stringify(mediaBase), __SITE_URL__: JSON.stringify(siteUrl) },
-  plugins: [react(), serveLocalUploads(), injectSiteUrl()],
+  plugins: [react(), serveLocalUploads(), injectSiteUrl(), notFoundPage()],
   server: {
     host: '0.0.0.0',
     port: 5173,

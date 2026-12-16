@@ -14,7 +14,6 @@
   --orange: #D9653B;
   --orange-soft: #E27A53;
   --on-orange: #081A2D;
-  
   --cream: #EAE4D8;
   --ink: #0E2A47;
   --muted: #566170;
@@ -3681,3 +3680,66 @@ main {
 .video-status--active, .video-status--waiting { color: #8a6d1a; }
 .video-status--ready { color: #1f6b3a; }
 .video-status--failed { color: #b42318; }
+
+/* ---------- Seven Summits additions (everything above is the original layout) ---------- */
+
+/* The footer row keeps its width; its navy background runs to both edges of the window. */
+.footer {
+  border-top: 0;
+  background: var(--navy);
+  box-shadow: 0 0 0 100vmax var(--navy);
+  clip-path: inset(0 -100vmax);
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.hours { white-space: pre-line; }
+
+/* Optional price: only rendered when the admin filled it in. */
+.menu-product-price { font-weight: 700; font-size: 0.95rem; color: var(--ink); }
+.home-menu-list .menu-item-price { display: block; margin-top: 4px; }
+.mv-card-body p.mv-card-price { font-weight: 700; color: var(--ink); }
+
+/* Ratings on the Contact page */
+.ratings { margin: 0; padding: 0; list-style: none; }
+.ratings li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  border-top: 1px solid var(--line);
+}
+.ratings li:first-child { border-top: 0; }
+.ratings a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.contact-block > p.ratings-checked { margin: 8px 0 0; font-size: 0.85rem; }
+
+/* Empty places for the owner's photos and videos */
+.hero-video-frame > .media-placeholder {
+  background: var(--navy);
+  border: 0;
+  color: #C3CDD8;
+}
+.home-story-empty {
+  position: relative;
+  width: 84%;
+  aspect-ratio: 4 / 3;
+  margin-inline: auto;
+  border-radius: var(--radius);
+}
+.gallery-card--empty { aspect-ratio: 2 / 3; cursor: default; }
+
+/* Not-found page */
+.not-found-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 32px; }

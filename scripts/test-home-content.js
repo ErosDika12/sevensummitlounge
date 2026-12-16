@@ -39,6 +39,13 @@ async function main() {
     ok((await settings()).ratings.length === 1, 'a rating without a link is not shown');
     ok((await save('kontakti', { rating_google_url: 'javascript:alert(1)' })).status === 400, 'a link must be http(s)');
 
+    const guesses = await Promise.all(Array.from({ length: 9 }, () => fetch(`${server.base}/api/admin/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Origin: server.base },
+      body: JSON.stringify({ email: 'guess@example.com', password: 'wrong-password-1' })
+    }).then((r) => r.status)));
+    ok(guesses.filter((s) => s === 401).length === 5 && guesses.filter((s) => s === 429).length === 4, '9 password guesses at once: 5 checked, 4 refused');
+
     for (const p of ['/api/nope', '/uploads/nope.jpg', '/.env', '/backend/db.js']) ok((await fetch(`${server.base}${p}`)).status === 404, `${p} answers 404`);
     for (const p of ['/', '/menu', '/gallery', '/about', '/contact', '/privacy', '/terms', '/admin', '/admin/menu']) ok((await fetch(`${server.base}${p}`)).status === 200, `${p} answers 200`);
     for (const p of ['/nuk-ekziston', '/menu/x']) ok((await fetch(`${server.base}${p}`)).status === 404, `${p} answers 404`);

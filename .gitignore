@@ -43,7 +43,6 @@ next-env.d.ts
 # local data
 /.data/
 /public/uploads/
-!.env.example
 
 .vercel
 .env*
@@ -67,3 +66,6 @@ dist/
 .vite/
 # Local Postgres data and local uploads
 .data/
+
+# The example has no values in it
+!.env.example

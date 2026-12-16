@@ -1750,3 +1750,6 @@
 .admin-list-row .menu-list-thumb .media-placeholder,
 .admin-list-row .menu-list-thumb .media-placeholder span { margin: 0; color: var(--navy); }
 .admin-list-row .menu-list-thumb .media-placeholder { padding: 4px; }
+
+.hero-video-preview--empty { position: relative; background: var(--cream); }
+.story-picker button { position: relative; }

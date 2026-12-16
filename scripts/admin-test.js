@@ -112,14 +112,11 @@ async function main() {
     results.contactInstagram = !!sq.instagram;
     results.contactMaps = !!sq.maps_url;
 
-    // Gallery upload test with tiny 1x1 PNG
-    const png = Buffer.from(
-      'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
-      'base64'
-    );
+    // Gallery upload test: a real 4:3 photo, large enough for the resolution check
+    const png = await require('../backend/node_modules/sharp')({ create: { width: 1600, height: 1200, channels: 3, background: '#0E2A47' } }).png().toBuffer();
     const fd = new FormData();
     fd.append('image', new Blob([png], { type: 'image/png' }), 'admin-test.png');
-    fd.append('format', 'square');
+    fd.append('format', 'landscape');
     fd.append('crop', JSON.stringify({ x: 0, y: 0, w: 1, h: 1 }));
     fd.append('category', 'food');
     fd.append('alt', 'Test foto admin');
