@@ -1753,3 +1753,7 @@
 
 .hero-video-preview--empty { position: relative; background: var(--cream); }
 .story-picker button { position: relative; }
+
+/* Crop window: the two button rows keep clear of the text below them. */
+.cropper-dialog > div:not(.cropper-area) { display: flex; flex-wrap: wrap; gap: 8px; }
+.cropper-dialog > .admin-hint { margin-top: 10px; }
