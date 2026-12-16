@@ -58,3 +58,12 @@ next-env.d.ts
 ADMIN_CREDENTIALS*
 *credentials*.txt
 /assets/photos/duplicates/
+
+# Build output, logs, temporary files
+node_modules/
+dist/
+*.log
+*.tmp
+.vite/
+# Local Postgres data and local uploads
+.data/

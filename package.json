@@ -1,33 +1,17 @@
 {
   "name": "seven-summits-lounge",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "media": "node scripts/media.mjs"
-  },
-  "dependencies": {
-    "@vercel/analytics": "^2.0.1",
-    "gsap": "^3.15.1",
-    "lucide-react": "^1.83.0",
-    "motion": "^14.14.0",
-    "next": "16.4.6",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "server-only": "^0.0.1",
-    "sharp": "^0.35.5"
+    "install:all": "npm --prefix backend ci && npm --prefix frontend ci",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix backend start",
+    "db:local": "node scripts/local-postgres.mjs",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "test": "node scripts/run-tests.mjs"
   },
   "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "d3-contour": "^4.0.3",
-    "eslint": "^9",
-    "eslint-config-next": "16.4.6",
-    "ffmpeg-static": "^5.2.0",
-    "typescript": "^5"
+    "embedded-postgres": "^19.0.0-beta.20"
   }
 }
