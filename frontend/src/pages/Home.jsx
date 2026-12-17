@@ -106,7 +106,7 @@ export default function Home() {
   const heroVideoRef = useRef(null);
   // Homepage videos chosen in Admin → Ballina play in that order and start again; with one uploaded
   // video, that one loops; with nothing chosen, every ready Gallery video plays, shuffled. No video
-  // at all: a labelled empty frame.
+  // at all: no frame, only the texts.
   const heroPlaylist = settings.hero_videos?.length
     ? settings.hero_videos.map(mediaUrl)
     : settings.hero_video
@@ -394,12 +394,10 @@ export default function Home() {
   return (
     <div className="home-scroll">
       {/* 1. Ballina: matches bottom nav */}
-      <section id="ballina" className="home-section hero">
+      <section id="ballina" className={`home-section hero${heroSrc ? '' : ' hero--no-media'}`}>
         <div className="hero-video-frame" ref={heroFrameRef}>
           {heroBackdrop && <img className="hero-video hero-backdrop is-visible" src={heroBackdrop} alt="" aria-hidden="true" />}
-          {!heroSrc ? (
-            <MediaPlaceholder type="video" size="viewer" lang={lang} text={t.videoFrame} />
-          ) : heroIsPhoto ? (
+          {!heroSrc ? null : heroIsPhoto ? (
             <img
               key={heroSrc}
               className={`hero-video hero-photo${heroVisible ? ' is-visible' : ''}`}
@@ -457,15 +455,7 @@ export default function Home() {
         <p className="home-section-desc">{galleryText}</p>
         {photos === null ? (
           <p className="home-loading">{tg.loading}</p>
-        ) : photos.length === 0 ? (
-          <div className="home-gallery-grid">
-            {Array.from({ length: GALLERY_SLOTS }, (_, i) => (
-              <div key={i} className="gallery-cell">
-                <MediaPlaceholder lang={lang} text={tg.frame} />
-              </div>
-            ))}
-          </div>
-        ) : (
+        ) : photos.length === 0 ? null : (
           // Nine fixed 4:5 frames; a new photo fades in over the old one.
           <div className="home-gallery-grid home-rotator" {...galleryHoldHandlers}>
             {gallerySlots.items.map((p, i) => {
@@ -550,7 +540,7 @@ export default function Home() {
           </Link>
           <p className="home-section-desc">{storyText}</p>
         </div>
-        <div className="home-about-grid">
+        <div className={`home-about-grid${storyImage ? '' : ' home-about-grid--no-photo'}`}>
           <div className="home-about-text">
             <div className="highlights">
               {highlights.map(({ title, text }, i) => {
@@ -567,13 +557,7 @@ export default function Home() {
               })}
             </div>
           </div>
-          {storyImage ? (
-            <img src={mediaUrl(storyImage)} alt="Seven Summits Lounge" loading="lazy" decoding="async" />
-          ) : (
-            <div className="home-story-empty">
-              <MediaPlaceholder size="viewer" lang={lang} text={t.storyFrame} />
-            </div>
-          )}
+          {storyImage && <img src={mediaUrl(storyImage)} alt="Seven Summits Lounge" loading="lazy" decoding="async" />}
         </div>
       </section>
 

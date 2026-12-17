@@ -32,9 +32,7 @@ export const ui = {
       drinks: 'Pijet',
       drinksText: 'Shikoji pijet te Menyja',
       draft: 'Birra draft',
-      draftText: 'Shikoji llojet te Menyja',
-      videoFrame: 'Vendi për videon e ballinës',
-      storyFrame: 'Vendi për një foto të historisë'
+      draftText: 'Shikoji llojet te Menyja'
     },
     menu: {
       title: 'Menyja',
@@ -67,7 +65,6 @@ export const ui = {
       loading: 'Duke e ngarkuar galerinë…',
       noVideos: 'Ende nuk ka video.',
       noPhotos: 'Ende nuk ka foto.',
-      frame: 'Vendi për foto',
       sections: { all: 'Të gjitha', food: 'Ushqimi', drinks: 'Pije', interior: 'Brenda', exterior: 'Jashtë', atmosphere: 'Atmosfera' },
       close: 'Mbyll',
       prevPhoto: 'Foto e mëparshme',
@@ -150,9 +147,7 @@ export const ui = {
       drinks: 'Drinks',
       drinksText: 'See the drinks in the Menu',
       draft: 'Draft beer',
-      draftText: 'See the kinds in the Menu',
-      videoFrame: 'Place for the homepage video',
-      storyFrame: 'Place for a photo of the story'
+      draftText: 'See the kinds in the Menu'
     },
     menu: {
       title: 'Menu',
@@ -185,7 +180,6 @@ export const ui = {
       loading: 'Loading gallery…',
       noVideos: 'No videos yet.',
       noPhotos: 'No photos yet.',
-      frame: 'Place for a photo',
       sections: { all: 'All', food: 'Food', drinks: 'Drinks', interior: 'Interior', exterior: 'Exterior', atmosphere: 'Atmosphere' },
       close: 'Close',
       prevPhoto: 'Previous photo',

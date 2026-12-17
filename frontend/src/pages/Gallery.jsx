@@ -3,7 +3,6 @@ import { ArrowUp, Play } from 'lucide-react';
 import { useLang } from '../i18n';
 import { apiGet } from '../api';
 import { ui } from '../translations';
-import MediaPlaceholder from '../components/MediaPlaceholder';
 import MediaViewer from '../components/MediaViewer';
 import { mediaUrl, galleryPhotoItem } from '../media';
 
@@ -158,18 +157,7 @@ export default function Gallery() {
       </div>
 
       {visible.length === 0 ? (
-        <>
-          <p className="gallery-empty">{mode === 'videos' ? t.noVideos : t.noPhotos}</p>
-          {mode !== 'videos' && (
-            <div className="gallery-grid gallery-grid--cards">
-              {Array.from({ length: 6 }, (_, i) => (
-                <div key={i} className="gallery-card gallery-card--empty">
-                  <MediaPlaceholder lang={lang} text={t.frame} />
-                </div>
-              ))}
-            </div>
-          )}
-        </>
+        <p className="gallery-empty">{mode === 'videos' ? t.noVideos : t.noPhotos}</p>
       ) : (
         <div className="gallery-grid gallery-grid--cards">
           {visible.map((m, i) => (

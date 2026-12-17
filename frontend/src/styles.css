@@ -3726,20 +3726,9 @@ main {
 }
 .contact-block > p.ratings-checked { margin: 8px 0 0; font-size: 0.85rem; }
 
-/* Empty places for the owner's photos and videos */
-.hero-video-frame > .media-placeholder {
-  background: var(--navy);
-  border: 0;
-  color: #C3CDD8;
-}
-.home-story-empty {
-  position: relative;
-  width: 84%;
-  aspect-ratio: 4 / 3;
-  margin-inline: auto;
-  border-radius: var(--radius);
-}
-.gallery-card--empty { aspect-ratio: 2 / 3; cursor: default; }
+/* No homepage video/photo or story photo yet: the texts close up, no empty frame */
+.hero.hero--no-media { min-height: 0; }
+.home-about-grid.home-about-grid--no-photo { grid-template-columns: 1fr; }
 
 /* Not-found page */
 .not-found-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 32px; }

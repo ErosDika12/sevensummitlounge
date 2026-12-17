@@ -42,6 +42,7 @@ Allowed differences from the reference:
 - The one-time script that rebuilt an old photo library was left out: this site starts without photos.
 - Optional price per menu item, small ratings block, both edited in the admin and hidden when empty.
 - Fixed: favicon, not-found page with status 404, location for directions, map and WhatsApp from the admin, homepage video choice, Settings link, 12-character rule in the form, empty gallery text.
+- Where no homepage video, gallery photo or story photo exists yet, the site shows no frame (2026-12-17, owner request). The area appears by itself after an upload.
 - Security: login attempts are counted before the password check; unknown emails take as long as known ones; a deleted admin is not created again by the activity log.
 - Heading font Laila Bold (SIL Open Font License), self-hosted. Colors by role in COLORS.md.
 - Menu categories are Mëngjesi, Dreka, Darka and Pijet, with one [PLACEHOLDER] item each.
